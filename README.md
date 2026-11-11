@@ -7,7 +7,7 @@ Projeto Interdisciplinar – IFBaiano, Campus Guanambi. Sistema web em PHP (POO,
 
 | Integrante | Responsabilidade principal | Entregas |
 |---|---|---|
-| Davi Fernandes de Sousa Santos | Repositório e organização do Git, README, template Bootstrap (layout, navbar, estilos) | 1, 2 |
+| Davi Fernandes de Sousa Santos | Repositório e organização do Git, README, template Bootstrap (layout, navbar, estilos) | 1 |
 | [Nome 2] | Banco de dados: script `database/schema.sql`, conexão (`Database`) e configuração | 2 |
-| [Nome 3] | Listagem e cadastro: Create e Read (Controller, Model e Views) e validação dos formulários | 3 |
+| [Luiz Fellipe de Almeida Lacerda] | Listagem e cadastro: Create e Read (Controller, Model e Views) e validação dos formulários | 3 |
 | [Nome 4] | Edição e exclusão: Update e Delete (Controller, Model e Views) | 4 |
