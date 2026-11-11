@@ -49,7 +49,10 @@
             <p class="eyebrow">Sua voz importa</p>
             <h2>Quer contar o que aconteceu?</h2>
             <p>Seu relato pode ser o primeiro passo de uma conversa. Você decide quando e como compartilhar.</p>
-            <a class="button button-dark" href="<?= url('user/create') ?>">Criar uma conta</a>
+            <div class="home-account-actions">
+                <a class="button button-dark" href="<?= url('user/create') ?>">Criar uma conta</a>
+                <a class="home-login-link" href="<?= url('auth/login') ?>">Já tenho cadastro</a>
+            </div>
         </aside>
     </section>
 

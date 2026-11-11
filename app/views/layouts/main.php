@@ -1,7 +1,9 @@
 <?php
 $isHome = ($title ?? '') === 'entrenós';
 $isSignup = !empty($isSignup);
-$usesHomeTheme = $isHome || $isSignup;
+$isLogin = !empty($isLogin);
+$isAuthenticated = !empty($isAuthenticated);
+$usesHomeTheme = $isHome || $isSignup || $isLogin;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -20,7 +22,7 @@ $usesHomeTheme = $isHome || $isSignup;
     <link rel="stylesheet" href="<?= asset('css/estilo.css') ?>">
 </head>
 
-<body class="<?= $usesHomeTheme ? 'home-body' : 'bg-light' ?><?= $isSignup ? ' signup-body' : '' ?>">
+<body class="<?= $usesHomeTheme ? 'home-body' : 'bg-light' ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
 
     <nav class="navbar navbar-expand-lg <?= $usesHomeTheme ? 'home-navbar navbar-light' : 'navbar-dark bg-primary' ?>">
         <div class="<?= $usesHomeTheme ? 'home-navbar-container' : 'container' ?>">
@@ -41,9 +43,24 @@ $usesHomeTheme = $isHome || $isSignup;
                         <li class="nav-item">
                             <a class="nav-link" href="#comunidade">A comunidade</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link home-nav-signup" href="<?= url('user/create') ?>">Entrar / cadastrar</a>
-                        </li>
+                        <?php if ($isAuthenticated): ?>
+                            <li class="nav-item">
+                                <span class="nav-link">Olá, <?= e($_SESSION['user_name'] ?? '') ?></span>
+                            </li>
+                            <li class="nav-item">
+                                <form method="post" action="<?= url('auth/logout') ?>">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <button type="submit" class="nav-link home-quick-exit">Sair</button>
+                                </form>
+                            </li>
+                        <?php else: ?>
+                            <li class="nav-item">
+                                <a class="nav-link home-nav-login" href="<?= url('auth/login') ?>">Entrar</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link home-nav-register" href="<?= url('user/create') ?>">Criar conta</a>
+                            </li>
+                        <?php endif; ?>
                         <li class="nav-item">
                             <a class="nav-link home-nav-share" href="#contar-relato">+ contar meu relato</a>
                         </li>
@@ -56,7 +73,18 @@ $usesHomeTheme = $isHome || $isSignup;
                 <?php elseif ($isSignup): ?>
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('home/index') ?>">Voltar para o início</a>
+                            <a class="nav-link" href="<?= url('auth/login') ?>">Já tem conta? Entrar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link home-quick-exit" href="https://www.google.com"
+                                onclick="window.location.replace(this.href); return false;"
+                                title="Sair rapidamente desta página">Saída rápida ×</a>
+                        </li>
+                    </ul>
+                <?php elseif ($isLogin): ?>
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= url('user/create') ?>">Criar conta</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
@@ -72,13 +100,21 @@ $usesHomeTheme = $isHome || $isSignup;
                         <li class="nav-item">
                             <a class="nav-link" href="<?= url('user/create') ?>">Novo usuário</a>
                         </li>
+                        <?php if ($isAuthenticated): ?>
+                            <li class="nav-item">
+                                <form method="post" action="<?= url('auth/logout') ?>">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <button type="submit" class="nav-link">Sair</button>
+                                </form>
+                            </li>
+                        <?php endif; ?>
                     </ul>
                 <?php endif; ?>
             </div>
         </div>
     </nav>
 
-    <main class="<?= $isHome ? 'home-main' : ($isSignup ? 'home-main signup-main' : 'container py-4') ?>">
+    <main class="<?= $isHome ? 'home-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : 'container py-4')) ?>">
         <?= $content ?>
     </main>
 

@@ -4,8 +4,44 @@ namespace App\Controllers;
 
 abstract class Controller
 {
+    protected function startSession(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start([
+                'cookie_httponly' => true,
+                'cookie_samesite' => 'Lax',
+                'cookie_secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+                'use_strict_mode' => true,
+            ]);
+        }
+    }
+
+    protected function csrfToken(): string
+    {
+        $this->startSession();
+
+        return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+    }
+
+    protected function checkCsrf(): void
+    {
+        $this->startSession();
+        $expected = $_SESSION['csrf'] ?? null;
+        $token = $_POST['csrf'] ?? '';
+
+        if (
+            !is_string($expected) || $expected === '' || !is_string($token)
+            || !hash_equals($expected, $token)
+        ) {
+            http_response_code(403);
+            exit('Token inválido');
+        }
+    }
+
     protected function render(string $view, array $data = []): void
     {
+        $this->startSession();
+
         $base = __DIR__ . '/../Views/';
 
         $renderFile = static function (string $__file, array $__data): string {
@@ -16,7 +52,11 @@ abstract class Controller
         };
 
         $content = $renderFile($base . $view . '.php', $data);
-        $vars = $data + ['content' => $content];
+        $vars = $data + [
+            'content' => $content,
+            'isAuthenticated' => isset($_SESSION['user_id']),
+            'csrf' => $this->csrfToken(),
+        ];
 
         echo $renderFile($base . 'layouts/main.php', $vars);
     }

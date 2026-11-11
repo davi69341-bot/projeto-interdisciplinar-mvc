@@ -2,6 +2,12 @@
 
 Projeto Interdisciplinar – IFBaiano, Campus Guanambi. Sistema web em PHP (POO, MVC), MySQL e Bootstrap com CRUDE.
 
+## Autenticação
+
+Antes de usar o cadastro e o login, aplique uma vez o script
+[`database/001_add_password_hash.sql`](database/001_add_password_hash.sql) no banco configurado.
+Contas existentes ficam sem senha após a migração e precisam ter uma senha definida pelo administrador antes de poderem entrar.
+
 
 ## Integrantes e Divisão de Tarefas
 

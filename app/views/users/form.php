@@ -9,7 +9,7 @@
         <div class="signup-card-heading">
             <p class="eyebrow">Cadastro</p>
             <h2>Seus dados</h2>
-            <p>Os campos abaixo são necessários para criar sua conta.</p>
+            <p>Crie sua senha com pelo menos 8 caracteres para concluir o cadastro.</p>
         </div>
 
         <form method="post" action="<?= url('user/store') ?>" data-validate novalidate>
@@ -55,11 +55,27 @@
                         value="<?= e($old['birth_date'] ?? '') ?>">
                     <div class="invalid-feedback"><?= e($errors['birth_date'] ?? '') ?></div>
                 </div>
+
+                <div class="signup-field">
+                    <label for="password" class="form-label">Senha</label>
+                    <input id="password" type="password" name="password" autocomplete="new-password"
+                        minlength="8" maxlength="72" required
+                        class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?>">
+                    <div class="invalid-feedback"><?= e($errors['password'] ?? '') ?></div>
+                </div>
+
+                <div class="signup-field">
+                    <label for="password_confirmation" class="form-label">Confirme a senha</label>
+                    <input id="password_confirmation" type="password" name="password_confirmation"
+                        autocomplete="new-password" minlength="8" maxlength="72" required
+                        class="form-control <?= isset($errors['password_confirmation']) ? 'is-invalid' : '' ?>">
+                    <div class="invalid-feedback"><?= e($errors['password_confirmation'] ?? '') ?></div>
+                </div>
             </div>
 
             <div class="signup-actions">
                 <button type="submit" class="button button-dark">Criar minha conta</button>
-                <a class="signup-cancel" href="<?= url('home/index') ?>">Voltar ao início</a>
+                <a class="signup-cancel" href="<?= url('auth/login') ?>">Já tenho cadastro</a>
             </div>
         </form>
     </div>

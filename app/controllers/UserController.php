@@ -5,7 +5,7 @@ namespace App\Controllers;
 use App\Models\User;
 use App\Validators\UserValidator;
 
-class UserController
+class UserController extends Controller
 {
     public function index(): void
     {
@@ -50,8 +50,8 @@ class UserController
 
         $this->checkCsrf();
 
-        $input = $this->userInput();
-        $errors = $this->validateUser($input);
+        $input = $this->registrationInput();
+        $errors = $this->validateRegistration($input);
 
         if ($errors) {
             http_response_code(422);
@@ -60,16 +60,24 @@ class UserController
                 'title' => 'Novo usuário',
                 'isSignup' => true,
                 'errors' => $errors,
-                'old' => $input,
+                'old' => array_diff_key($input, ['password' => true, 'password_confirmation' => true]),
                 'csrf' => $this->csrfToken(),
             ]);
 
             return;
         }
 
+        $passwordHash = password_hash($input['password'], PASSWORD_DEFAULT);
+        if ($passwordHash === false) {
+            throw new \RuntimeException('Não foi possível proteger a senha.');
+        }
+
+        $input['password_hash'] = $passwordHash;
+        unset($input['password'], $input['password_confirmation']);
+
         User::create($input);
 
-        header('Location: ' . url('user/index'));
+        header('Location: ' . url('auth/login?registered=1'));
         exit;
     }
 
@@ -142,6 +150,32 @@ class UserController
         ];
     }
 
+    private function registrationInput(): array
+    {
+        return $this->userInput() + [
+            'password' => $_POST['password'] ?? '',
+            'password_confirmation' => $_POST['password_confirmation'] ?? '',
+        ];
+    }
+
+    private function validateRegistration(array $input): array
+    {
+        $errors = $this->validateUser($input);
+        $password = $input['password'];
+
+        if (!is_string($password) || mb_strlen($password) < 8) {
+            $errors['password'] = 'A senha deve ter pelo menos 8 caracteres.';
+        } elseif (strlen($password) > 72) {
+            $errors['password'] = 'A senha deve ter no máximo 72 bytes.';
+        } elseif (strpos($password, "\0") !== false) {
+            $errors['password'] = 'A senha não pode conter caracteres nulos.';
+        } elseif ($password !== $input['password_confirmation']) {
+            $errors['password_confirmation'] = 'As senhas não conferem.';
+        }
+
+        return $errors;
+    }
+
     // Regras do validador + regras que dependem do banco
     private function validateUser(array $input, ?int $ignoreId = null): array
     {
@@ -158,37 +192,4 @@ class UserController
         return $errors;
     }
 
-    private function csrfToken(): string
-    {
-        session_status() === PHP_SESSION_NONE && session_start();
-
-        return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
-    }
-
-    private function checkCsrf(): void
-    {
-        session_status() === PHP_SESSION_NONE && session_start();
-
-        if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
-            http_response_code(403);
-            exit('Token inválido');
-        }
-    }
-
-    private function render(string $view, array $data = []): void
-    {
-        $base = __DIR__ . '/../Views/';
-
-        $renderFile = static function (string $__file, array $__data): string {
-            extract($__data, EXTR_SKIP);
-            ob_start();
-            require $__file;
-            return ob_get_clean();
-        };
-
-        $content = $renderFile($base . $view . '.php', $data);
-        $vars = $data + ['content' => $content];
-
-        echo $renderFile($base . 'layouts/main.php', $vars);
-    }
 }

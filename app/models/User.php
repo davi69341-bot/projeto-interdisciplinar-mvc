@@ -52,10 +52,19 @@ class User
         return (bool) $stmt->fetchColumn();
     }
 
+    public static function findByEmail(string $email): ?array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT id, name, email, password_hash FROM users WHERE email = ? LIMIT 1'
+        );
+        $stmt->execute([$email]);
+        return $stmt->fetch() ?: null;
+    }
+
     public static function create(array $data): int
     {
         $stmt = Database::connect()->prepare(
-            'INSERT INTO users (name, last_name, email, cpf, birth_date) VALUES (?, ?, ?, ?, ?)'
+            'INSERT INTO users (name, last_name, email, cpf, birth_date, password_hash) VALUES (?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             $data['name'],
@@ -63,6 +72,7 @@ class User
             $data['email'],
             $data['cpf'],
             $data['birth_date'],
+            $data['password_hash'],
         ]);
         return (int) Database::connect()->lastInsertId();
     }
