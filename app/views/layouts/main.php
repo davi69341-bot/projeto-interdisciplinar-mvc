@@ -1,5 +1,7 @@
 <?php
 $isHome = ($title ?? '') === 'entrenós';
+$isSignup = !empty($isSignup);
+$usesHomeTheme = $isHome || $isSignup;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -18,10 +20,10 @@ $isHome = ($title ?? '') === 'entrenós';
     <link rel="stylesheet" href="<?= asset('css/estilo.css') ?>">
 </head>
 
-<body class="<?= $isHome ? 'home-body' : 'bg-light' ?>">
+<body class="<?= $usesHomeTheme ? 'home-body' : 'bg-light' ?><?= $isSignup ? ' signup-body' : '' ?>">
 
-    <nav class="navbar navbar-expand-lg <?= $isHome ? 'home-navbar navbar-light' : 'navbar-dark bg-primary' ?>">
-        <div class="<?= $isHome ? 'home-navbar-container' : 'container' ?>">
+    <nav class="navbar navbar-expand-lg <?= $usesHomeTheme ? 'home-navbar navbar-light' : 'navbar-dark bg-primary' ?>">
+        <div class="<?= $usesHomeTheme ? 'home-navbar-container' : 'container' ?>">
             <a class="navbar-brand" href="<?= url('home/index') ?>">entre<span>nós</span></a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -51,6 +53,17 @@ $isHome = ($title ?? '') === 'entrenós';
                                 title="Sair rapidamente desta página">Saída rápida ×</a>
                         </li>
                     </ul>
+                <?php elseif ($isSignup): ?>
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= url('home/index') ?>">Voltar para o início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link home-quick-exit" href="https://www.google.com"
+                                onclick="window.location.replace(this.href); return false;"
+                                title="Sair rapidamente desta página">Saída rápida ×</a>
+                        </li>
+                    </ul>
                 <?php else: ?>
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
@@ -65,7 +78,7 @@ $isHome = ($title ?? '') === 'entrenós';
         </div>
     </nav>
 
-    <main class="<?= $isHome ? 'home-main' : 'container py-4' ?>">
+    <main class="<?= $isHome ? 'home-main' : ($isSignup ? 'home-main signup-main' : 'container py-4') ?>">
         <?= $content ?>
     </main>
 

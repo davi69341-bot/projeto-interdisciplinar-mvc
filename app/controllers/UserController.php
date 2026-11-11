@@ -34,6 +34,7 @@ class UserController
     {
         $this->render('users/form', [
             'title' => 'Novo usuário',
+            'isSignup' => true,
             'errors' => [],
             'old' => [],
             'csrf' => $this->csrfToken(),
@@ -57,6 +58,7 @@ class UserController
 
             $this->render('users/form', [
                 'title' => 'Novo usuário',
+                'isSignup' => true,
                 'errors' => $errors,
                 'old' => $input,
                 'csrf' => $this->csrfToken(),
