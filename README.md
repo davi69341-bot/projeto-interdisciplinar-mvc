@@ -1,12 +1,13 @@
 # Vozes Seguras
 
-Projeto Interdisciplinar – IFBaiano, Campus Guanambi. Sistema web em PHP (POO, MVC), MySQL e Bootstrap com CRUD.
+Projeto Interdisciplinar – IFBaiano, Campus Guanambi. Sistema web em PHP (POO, MVC), MySQL e Bootstrap com CRUDE.
 
-## Integrantes
 
-| Integrante | GitHub | Responsabilidade |
+## Integrantes e Divisão de Tarefas
+
+| Integrante | Responsabilidade principal | Entregas |
 |---|---|---|
-| Luiz Fellipe | [@usuario1] | [tarefa] |
-| Felipe de Oliveira Nunes | [@usuario2] | [tarefa] |
-| Davi Fernandes de Sousa Santos | @davi69341-bot | [tarefa] |
-| Lázaro  | [@usuario4] | [tarefa] |
+| Davi Fernandes de Sousa Santos | Repositório e organização do Git, README, template Bootstrap (layout, navbar, estilos) | 1, 2 |
+| [Nome 2] | Banco de dados: script `database/schema.sql`, conexão (`Database`) e configuração | 2 |
+| [Nome 3] | Listagem e cadastro: Create e Read (Controller, Model e Views) e validação dos formulários | 3 |
+| [Nome 4] | Edição e exclusão: Update e Delete (Controller, Model e Views) | 4 |
