@@ -1,85 +1,94 @@
-<!-- Saída rápida: leva a outro site sem deixar esta página no histórico "voltar" -->
-<a href="https://www.google.com"
-    onclick="window.location.replace(this.href); return false;"
-    class="btn btn-danger btn-sm position-fixed top-0 end-0 m-3 shadow"
-    style="z-index: 1030"
-    title="Sair rapidamente desta página">
-    Saída rápida ✕
-</a>
+<div class="home-page">
+    <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-hero-copy">
+            <p class="eyebrow">Uma comunidade de escuta</p>
+            <h1 id="home-title">O que você viveu também merece ser ouvido.</h1>
+            <p class="home-intro">
+                Um espaço para mulheres compartilharem experiências, encontrarem apoio
+                e lembrarem que não precisam passar por nada sozinhas.
+            </p>
+        </div>
 
-<!-- HERO: apresentação -->
-<section class="p-5 mb-4 bg-white border rounded-3 shadow-sm text-center">
-    <h1 class="display-5 fw-bold">Vozes Seguras</h1>
-    <p class="lead mx-auto" style="max-width: 640px">
-        Um espaço para informação, acolhimento e orientação sobre
-        violência doméstica e direitos das mulheres.
+        <aside class="home-welcome" id="comunidade">
+            <h2>Você está entre nós.</h2>
+            <p>Compartilhe no seu tempo. Use um nome anônimo. Leia com respeito.</p>
+        </aside>
+    </section>
+
+    <section class="community-layout" id="relatos" aria-labelledby="stories-title">
+        <div class="stories-column">
+            <div class="stories-heading">
+                <div>
+                    <p class="eyebrow">Histórias reais</p>
+                    <h2 id="stories-title">Relatos da comunidade</h2>
+                </div>
+
+                <form class="story-search" role="search" aria-label="Buscar relatos">
+                    <label class="visually-hidden" for="story-search">Buscar relatos</label>
+                    <span aria-hidden="true">⌕</span>
+                    <input id="story-search" type="search" placeholder="Buscar relato" disabled>
+                    <button type="button" disabled>Buscar</button>
+                </form>
+            </div>
+
+            <div class="story-topics" aria-label="Temas da comunidade">
+                <span class="topic-pill topic-pill-active">Todos</span>
+                <span class="topic-pill">Acolhimento</span>
+                <span class="topic-pill">Assédio</span>
+                <span class="topic-pill">Violência psicológica</span>
+                <span class="topic-pill">Rede de apoio</span>
+            </div>
+
+            <div class="stories-empty">
+                <p class="eyebrow">Um espaço seguro, no seu tempo</p>
+                <p>Os relatos da comunidade aparecerão aqui em breve.</p>
+            </div>
+        </div>
+
+        <aside class="share-card" id="contar-relato">
+            <p class="eyebrow">Sua voz importa</p>
+            <h2>Quer contar o que aconteceu?</h2>
+            <p>Seu relato pode ser o primeiro passo de uma conversa. Você decide quando e como compartilhar.</p>
+            <a class="button button-dark" href="<?= url('user/create') ?>">Criar uma conta</a>
+        </aside>
+    </section>
+
+    <section class="support-section" aria-labelledby="support-title">
+        <p class="eyebrow">Informação e apoio</p>
+        <h2 id="support-title">Você não precisa passar por isso sozinha.</h2>
+
+        <div class="support-grid">
+            <article class="support-card">
+                <h3>Fórum</h3>
+                <p>Faça perguntas, compartilhe experiências e encontre apoio em uma comunidade de mulheres.</p>
+                <a href="#">Acessar o fórum</a>
+            </article>
+            <article class="support-card">
+                <h3>Conteúdos</h3>
+                <p>Materiais confiáveis sobre violência doméstica, formas de pedir ajuda e canais de atendimento.</p>
+                <a href="#">Ver conteúdos</a>
+            </article>
+            <article class="support-card">
+                <h3>Seus direitos</h3>
+                <p>Entenda o que a Lei Maria da Penha garante e como ela pode proteger você.</p>
+                <a href="#">Saiba mais</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="urgent-help" aria-labelledby="urgent-title">
+        <div>
+            <h2 id="urgent-title">Precisa de ajuda agora?</h2>
+            <p>Se você está em risco imediato, ligue para a polícia. A ligação é gratuita.</p>
+        </div>
+        <div class="urgent-links">
+            <a href="tel:180">Ligue 180 · Central de Atendimento à Mulher</a>
+            <a href="tel:190">Ligue 190 · Emergência</a>
+        </div>
+    </section>
+
+    <p class="home-disclaimer">
+        Esta plataforma é um recurso complementar de informação e apoio. Ela não substitui
+        o atendimento psicológico, jurídico ou policial.
     </p>
-    <div class="d-flex flex-wrap justify-content-center gap-2">
-        <a class="btn btn-primary btn-lg" href="<?= url('user/create') ?>">Criar conta</a>
-        <!-- TODO: trocar o # pela página de login, quando existir -->
-        <a class="btn btn-outline-primary btn-lg" href="#">Entrar</a>
-    </div>
-</section>
-
-<!-- AJUDA IMEDIATA -->
-<div class="alert alert-danger d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4" role="alert">
-    <div>
-        <h2 class="h5 alert-heading mb-1">Precisa de ajuda agora?</h2>
-        <p class="mb-0">Se você está em risco imediato, ligue para a polícia. A ligação é gratuita.</p>
-    </div>
-    <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-danger" href="tel:180">Ligue 180 · Central de Atendimento à Mulher</a>
-        <a class="btn btn-outline-danger" href="tel:190">Ligue 190 · Emergência</a>
-    </div>
 </div>
-
-<!-- TRÊS CARDS -->
-<section class="row row-cols-1 row-cols-md-3 g-4 mb-4">
-    <div class="col">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body d-flex flex-column">
-                <h2 class="h5 card-title">Fórum</h2>
-                <p class="card-text">
-                    Faça perguntas, compartilhe experiências e encontre apoio
-                    em uma comunidade de mulheres.
-                </p>
-                <!-- TODO: trocar o # pela página do fórum, quando existir -->
-                <a href="#" class="btn btn-primary mt-auto">Acessar o fórum</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body d-flex flex-column">
-                <h2 class="h5 card-title">Conteúdos</h2>
-                <p class="card-text">
-                    Materiais confiáveis sobre violência doméstica, formas de
-                    pedir ajuda e canais de atendimento.
-                </p>
-                <!-- TODO: trocar o # pela página de conteúdos, quando existir -->
-                <a href="#" class="btn btn-primary mt-auto">Ver conteúdos</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body d-flex flex-column">
-                <h2 class="h5 card-title">Seus direitos</h2>
-                <p class="card-text">
-                    Entenda o que a Lei Maria da Penha (Lei nº 11.340/2006)
-                    garante e como ela pode proteger você.
-                </p>
-                <!-- TODO: trocar o # pela página de direitos, quando existir -->
-                <a href="#" class="btn btn-primary mt-auto">Saiba mais</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- AVISO -->
-<p class="text-center text-muted small mb-0">
-    Esta plataforma é um recurso complementar de informação e apoio. Ela não
-    substitui o atendimento psicológico, jurídico ou policial.
-</p>

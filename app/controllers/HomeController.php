@@ -6,6 +6,6 @@ class HomeController extends Controller
 {
     public function index(): void
     {
-        $this->render('home/index', ['title' => 'Vozes Seguras']);
+        $this->render('home/index', ['title' => 'entrenós']);
     }
 }

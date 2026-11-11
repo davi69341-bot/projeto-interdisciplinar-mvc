@@ -1,4 +1,4 @@
-# Vozes Seguras
+# entrenós
 
 Projeto Interdisciplinar – IFBaiano, Campus Guanambi. Sistema web em PHP (POO, MVC), MySQL e Bootstrap com CRUDE.
 
@@ -7,7 +7,7 @@ Projeto Interdisciplinar – IFBaiano, Campus Guanambi. Sistema web em PHP (POO,
 
 | Integrante | Responsabilidade principal | Entregas |
 |---|---|---|
-| Davi Fernandes de Sousa Santos | Repositório e organização do Git, README, template Bootstrap (layout, navbar, estilos) | 1 |
+| Davi Fernandes de Sousa Santos | Repositório e organização do Git, template Bootstrap (layout, navbar, estilos), criação da página inicial na pasta views, adicionei uns controllers novos: Controller e HomeController para página inicial, deixei a página inicial mais bonita e com informações novas para agregar o trabalho | 1 |
 | Lázaro Rodrigues Rocha | Banco de dados: script `database/schema.sql`, conexão (`Database`) e configuração | 2 |
 | [Luiz Fellipe de Almeida Lacerda] | Listagem e cadastro: Create e Read (Controller, Model e Views) e validação dos formulários | 3 |
 | Felipe de Oliveira Nunes | Edição e exclusão: Update e Delete (Controller, Model e Views) | 4 |
