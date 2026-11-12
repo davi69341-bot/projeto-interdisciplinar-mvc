@@ -45,7 +45,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                             <a class="nav-link" href="#feminicidio">Sobre o tema</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#forum">Fórum em breve</a>
+                            <a class="nav-link" href="<?= url('forum/index') ?>">Fórum</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#apoio">Encontrar apoio</a>
@@ -98,6 +98,9 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                     </ul>
                 <?php else: ?>
                     <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= url('forum/index') ?>">Fórum</a>
+                        </li>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= url('user/index') ?>">Usuários</a>
                         </li>

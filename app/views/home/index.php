@@ -86,10 +86,10 @@
             <h2 id="forum-title">Um fórum para conversar com respeito e no seu tempo.</h2>
             <p>
                 Estamos preparando um espaço para troca de experiências, perguntas e apoio entre mulheres.
-                A página inicial é informativa: as conversas e os comentários ficarão em uma página própria,
-                que será lançada futuramente.
+                A página do fórum já está disponível para conhecer alguns temas; publicações e comentários
+                ainda não estão habilitados.
             </p>
-            <a class="button button-light" href="<?= url('user/create') ?>">Criar uma conta <span aria-hidden="true">→</span></a>
+            <a class="button button-light" href="<?= url('forum/index') ?>">Acessar o fórum <span aria-hidden="true">→</span></a>
         </div>
         <div class="forum-preview" aria-label="Prévia do futuro fórum">
             <div class="forum-preview-header">
