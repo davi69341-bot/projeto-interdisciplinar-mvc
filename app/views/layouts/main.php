@@ -23,6 +23,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
 </head>
 
 <body class="<?= $usesHomeTheme ? 'home-body' : 'bg-light' ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
     <nav class="navbar navbar-expand-lg <?= $usesHomeTheme ? 'home-navbar navbar-light' : 'navbar-dark bg-primary' ?>">
         <div class="<?= $usesHomeTheme ? 'home-navbar-container' : 'container' ?>">
@@ -38,10 +39,16 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                 <?php if ($isHome): ?>
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                         <li class="nav-item">
-                            <a class="nav-link home-nav-active" href="#relatos">Relatos</a>
+                            <a class="nav-link home-nav-active" href="<?= url('home/index') ?>">Início</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#comunidade">A comunidade</a>
+                            <a class="nav-link" href="#feminicidio">Sobre o tema</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#forum">Fórum em breve</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#apoio">Encontrar apoio</a>
                         </li>
                         <?php if ($isAuthenticated): ?>
                             <li class="nav-item">
@@ -61,9 +68,6 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                                 <a class="nav-link home-nav-register" href="<?= url('user/create') ?>">Criar conta</a>
                             </li>
                         <?php endif; ?>
-                        <li class="nav-item">
-                            <a class="nav-link home-nav-share" href="#contar-relato">+ contar meu relato</a>
-                        </li>
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
                                 onclick="window.location.replace(this.href); return false;"
@@ -114,9 +118,40 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
         </div>
     </nav>
 
-    <main class="<?= $isHome ? 'home-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : 'container py-4')) ?>">
+    <main id="conteudo-principal" class="<?= $isHome ? 'home-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : 'container py-4')) ?>">
         <?= $content ?>
     </main>
+
+    <?php if ($isHome): ?>
+        <footer class="home-footer">
+            <div class="footer-main">
+                <div class="footer-about">
+                    <a class="footer-brand" href="<?= url('home/index') ?>">entre<span>nós</span></a>
+                    <p>Informação, acolhimento e caminhos de apoio para mulheres. Um projeto feito para aproximar conversas e fortalecer redes.</p>
+                    <span class="footer-project">Projeto Interdisciplinar · IF Baiano, Campus Guanambi</span>
+                </div>
+                <div class="footer-links">
+                    <h2>Explore</h2>
+                    <a href="<?= url('home/index') ?>">Página inicial</a>
+                    <a href="#feminicidio">Entenda o feminicídio</a>
+                    <a href="#forum">Sobre o futuro fórum</a>
+                    <a href="#sobre">Nossos princípios</a>
+                </div>
+                <div class="footer-links footer-support-links">
+                    <h2>Precisa de apoio?</h2>
+                    <a href="tel:180">Ligue 180 · Central da Mulher</a>
+                    <a href="tel:190">Ligue 190 · Emergência</a>
+                    <a href="https://www.gov.br/mulheres/pt-br/ligue180">Informações oficiais do Ligue 180 ↗</a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm">Lei 14.994/2024 ↗</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© <?= date('Y') ?> entrenós · Projeto acadêmico</span>
+                <span>Este site não substitui serviços profissionais ou de emergência.</span>
+                <a class="footer-top-link" href="#conteudo-principal">Voltar ao início ↑</a>
+            </div>
+        </footer>
+    <?php endif; ?>
 
     <!-- Bootstrap (JS): necessário para o menu do celular -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

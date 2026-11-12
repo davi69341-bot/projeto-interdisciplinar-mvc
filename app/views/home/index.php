@@ -1,97 +1,161 @@
 <div class="home-page">
     <section class="home-hero" aria-labelledby="home-title">
         <div class="home-hero-copy">
-            <p class="eyebrow">Uma comunidade de escuta</p>
-            <h1 id="home-title">O que você viveu também merece ser ouvido.</h1>
+            <p class="eyebrow">Informação, acolhimento e rede de apoio</p>
+            <h1 id="home-title">Ninguém deveria atravessar a violência sozinha.</h1>
             <p class="home-intro">
-                Um espaço para mulheres compartilharem experiências, encontrarem apoio
-                e lembrarem que não precisam passar por nada sozinhas.
+                O entrenós é um projeto para ampliar a conversa sobre violência contra a mulher,
+                compartilhar informação confiável e aproximar mulheres de caminhos de apoio.
+            </p>
+            <div class="home-hero-actions">
+                <a class="button button-dark" href="#feminicidio">Entenda o tema <span aria-hidden="true">↓</span></a>
+                <a class="home-text-link" href="#apoio">Encontrar ajuda agora</a>
+            </div>
+            <p class="home-hero-note"><span aria-hidden="true">✦</span> Um espaço pensado para escutar sem julgar.</p>
+        </div>
+
+        <div class="hero-illustration" role="img" aria-label="Ilustração abstrata com formas e uma mensagem de apoio">
+            <div class="hero-illustration-orbit hero-illustration-orbit-one"></div>
+            <div class="hero-illustration-orbit hero-illustration-orbit-two"></div>
+            <div class="hero-illustration-sun"></div>
+            <div class="hero-illustration-message">
+                <span class="illustration-mark" aria-hidden="true">✳</span>
+                <p>Escuta que acolhe.<br><strong>Informação que fortalece.</strong></p>
+                <span class="illustration-caption">ENTRE NÓS, HÁ CAMINHOS</span>
+            </div>
+            <span class="hero-illustration-star" aria-hidden="true">✦</span>
+        </div>
+    </section>
+
+    <section class="home-manifesto" aria-label="Propósito do projeto">
+        <span class="manifesto-mark" aria-hidden="true">“</span>
+        <p>Falar sobre violência é também abrir espaço para prevenção, proteção e recomeços.</p>
+        <span class="manifesto-caption">INFORMAÇÃO É UMA FORMA DE CUIDADO</span>
+    </section>
+
+    <section class="femicide-section" id="feminicidio" aria-labelledby="femicide-title">
+        <div class="section-heading">
+            <p class="eyebrow">Compreender para prevenir</p>
+            <h2 id="femicide-title">Feminicídio não começa no último ato.</h2>
+            <p>
+                Feminicídio é o assassinato de uma mulher por razões da condição do sexo feminino,
+                relacionado à violência doméstica e familiar ou ao menosprezo e à discriminação contra
+                mulheres. É uma violência extrema, mas sua prevenção começa antes: com informação,
+                proteção e uma rede que leva cada sinal a sério.
             </p>
         </div>
 
-        <aside class="home-welcome" id="comunidade">
-            <h2>Você está entre nós.</h2>
-            <p>Compartilhe no seu tempo. Use um nome anônimo. Leia com respeito.</p>
-        </aside>
-    </section>
-
-    <section class="community-layout" id="relatos" aria-labelledby="stories-title">
-        <div class="stories-column">
-            <div class="stories-heading">
-                <div>
-                    <p class="eyebrow">Histórias reais</p>
-                    <h2 id="stories-title">Relatos da comunidade</h2>
+        <div class="femicide-content">
+            <article class="femicide-quote">
+                <span class="quote-symbol" aria-hidden="true">✳</span>
+                <p>Violência não é só agressão física. Controle, humilhação, ameaça e isolamento também importam.</p>
+                <span class="quote-caption">RECONHECER É UM PRIMEIRO PASSO</span>
+            </article>
+            <div class="femicide-details">
+                <div class="femicide-detail">
+                    <span class="detail-number">01</span>
+                    <div>
+                        <h3>Preste atenção aos sinais</h3>
+                        <p>Ciúme usado para controlar, afastamento de pessoas queridas, ameaças e restrição de escolhas podem indicar uma relação abusiva.</p>
+                    </div>
                 </div>
-
-                <form class="story-search" role="search" aria-label="Buscar relatos">
-                    <label class="visually-hidden" for="story-search">Buscar relatos</label>
-                    <span aria-hidden="true">⌕</span>
-                    <input id="story-search" type="search" placeholder="Buscar relato" disabled>
-                    <button type="button" disabled>Buscar</button>
-                </form>
+                <div class="femicide-detail">
+                    <span class="detail-number">02</span>
+                    <div>
+                        <h3>Acolha sem culpar</h3>
+                        <p>Cada pessoa tem seu tempo e contexto. Escutar, acreditar e respeitar suas decisões ajuda a fortalecer a busca por apoio.</p>
+                    </div>
+                </div>
+                <div class="femicide-detail">
+                    <span class="detail-number">03</span>
+                    <div>
+                        <h3>Conheça os direitos</h3>
+                        <p>A Lei Maria da Penha prevê mecanismos de prevenção e proteção. Desde 2024, o feminicídio é um crime autônomo na legislação brasileira.</p>
+                    </div>
+                </div>
+                <a class="home-text-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm">
+                    Consultar a Lei 14.994/2024 <span aria-hidden="true">↗</span>
+                </a>
             </div>
-
-            <div class="story-topics" aria-label="Temas da comunidade">
-                <span class="topic-pill topic-pill-active">Todos</span>
-                <span class="topic-pill">Acolhimento</span>
-                <span class="topic-pill">Assédio</span>
-                <span class="topic-pill">Violência psicológica</span>
-                <span class="topic-pill">Rede de apoio</span>
-            </div>
-
-            <div class="stories-empty">
-                <p class="eyebrow">Um espaço seguro, no seu tempo</p>
-                <p>Os relatos da comunidade aparecerão aqui em breve.</p>
-            </div>
-        </div>
-
-        <aside class="share-card" id="contar-relato">
-            <p class="eyebrow">Sua voz importa</p>
-            <h2>Quer contar o que aconteceu?</h2>
-            <p>Seu relato pode ser o primeiro passo de uma conversa. Você decide quando e como compartilhar.</p>
-            <div class="home-account-actions">
-                <a class="button button-dark" href="<?= url('user/create') ?>">Criar uma conta</a>
-                <a class="home-login-link" href="<?= url('auth/login') ?>">Já tenho cadastro</a>
-            </div>
-        </aside>
-    </section>
-
-    <section class="support-section" aria-labelledby="support-title">
-        <p class="eyebrow">Informação e apoio</p>
-        <h2 id="support-title">Você não precisa passar por isso sozinha.</h2>
-
-        <div class="support-grid">
-            <article class="support-card">
-                <h3>Fórum</h3>
-                <p>Faça perguntas, compartilhe experiências e encontre apoio em uma comunidade de mulheres.</p>
-                <a href="#">Acessar o fórum</a>
-            </article>
-            <article class="support-card">
-                <h3>Conteúdos</h3>
-                <p>Materiais confiáveis sobre violência doméstica, formas de pedir ajuda e canais de atendimento.</p>
-                <a href="#">Ver conteúdos</a>
-            </article>
-            <article class="support-card">
-                <h3>Seus direitos</h3>
-                <p>Entenda o que a Lei Maria da Penha garante e como ela pode proteger você.</p>
-                <a href="#">Saiba mais</a>
-            </article>
         </div>
     </section>
 
-    <section class="urgent-help" aria-labelledby="urgent-title">
-        <div>
-            <h2 id="urgent-title">Precisa de ajuda agora?</h2>
-            <p>Se você está em risco imediato, ligue para a polícia. A ligação é gratuita.</p>
+    <section class="forum-section" id="forum" aria-labelledby="forum-title">
+        <div class="forum-copy">
+            <p class="eyebrow">Uma comunidade em construção</p>
+            <h2 id="forum-title">Um fórum para conversar com respeito e no seu tempo.</h2>
+            <p>
+                Estamos preparando um espaço para troca de experiências, perguntas e apoio entre mulheres.
+                A página inicial é informativa: as conversas e os comentários ficarão em uma página própria,
+                que será lançada futuramente.
+            </p>
+            <a class="button button-light" href="<?= url('user/create') ?>">Criar uma conta <span aria-hidden="true">→</span></a>
         </div>
-        <div class="urgent-links">
-            <a href="tel:180">Ligue 180 · Central de Atendimento à Mulher</a>
-            <a href="tel:190">Ligue 190 · Emergência</a>
+        <div class="forum-preview" aria-label="Prévia do futuro fórum">
+            <div class="forum-preview-header">
+                <span class="forum-preview-dot"></span>
+                <span class="forum-preview-dot"></span>
+                <span class="forum-preview-dot"></span>
+                <span class="forum-preview-label">FÓRUM ENTRENÓS</span>
+            </div>
+            <div class="forum-preview-content">
+                <span class="forum-preview-tag">UM ESPAÇO SEGURO, NO SEU TEMPO</span>
+                <p>Histórias, perguntas e apoio.<br><strong>Sem pressa. Sem julgamento.</strong></p>
+                <div class="forum-preview-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <span class="forum-preview-status"><span aria-hidden="true">✦</span> Estamos preparando esse espaço</span>
+        </div>
+    </section>
+
+    <section class="values-section" id="sobre" aria-labelledby="values-title">
+        <div class="section-heading values-heading">
+            <p class="eyebrow">O que guia este espaço</p>
+            <h2 id="values-title">Acolher também é respeitar o tempo de cada uma.</h2>
+        </div>
+        <div class="values-grid">
+            <article class="value-card">
+                <span class="value-icon" aria-hidden="true">♡</span>
+                <h3>Escuta sem julgamento</h3>
+                <p>Ninguém precisa provar o que sente para merecer respeito e acolhimento.</p>
+            </article>
+            <article class="value-card">
+                <span class="value-icon" aria-hidden="true">✳</span>
+                <h3>Informação responsável</h3>
+                <p>Conteúdo para orientar, sem substituir atendimento especializado ou impor decisões.</p>
+            </article>
+            <article class="value-card">
+                <span class="value-icon" aria-hidden="true">↗</span>
+                <h3>Mais caminhos de apoio</h3>
+                <p>Conhecer serviços e direitos pode ajudar cada mulher a encontrar o próximo passo possível.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="urgent-help" id="apoio" aria-labelledby="urgent-title">
+        <div class="urgent-copy">
+            <p class="eyebrow">Você não precisa resolver tudo agora</p>
+            <h2 id="urgent-title">Precisa de ajuda ou quer orientar alguém?</h2>
+            <p>Há serviços gratuitos disponíveis em todo o Brasil. Se puder, procure um lugar seguro e fale com alguém de confiança.</p>
+        </div>
+        <div class="urgent-resources">
+            <a class="urgent-resource urgent-resource-featured" href="tel:180">
+                <span class="resource-number">180</span>
+                <span><strong>Central de Atendimento à Mulher</strong><small>Orientação e denúncia, gratuita e disponível 24 horas.</small></span>
+                <span class="resource-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="urgent-resource" href="tel:190">
+                <span class="resource-number">190</span>
+                <span><strong>Emergência policial</strong><small>Se houver perigo imediato, ligue para a Polícia Militar.</small></span>
+                <span class="resource-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="urgent-more" href="https://www.gov.br/mulheres/pt-br/ligue180">
+                Conheça o Ligue 180 no portal oficial <span aria-hidden="true">↗</span>
+            </a>
         </div>
     </section>
 
     <p class="home-disclaimer">
-        Esta plataforma é um recurso complementar de informação e apoio. Ela não substitui
-        o atendimento psicológico, jurídico ou policial.
+        O entrenós é um projeto informativo e de apoio comunitário. Não substitui atendimento psicológico,
+        jurídico, de saúde ou de emergência. Em risco imediato, ligue 190.
     </p>
 </div>
