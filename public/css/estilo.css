@@ -435,13 +435,6 @@ body {
   color: #fff;
 }
 
-.home-disclaimer {
-  margin: 22px 0 0;
-  color: #8d858b;
-  font-size: 0.85rem;
-  text-align: center;
-}
-
 .signup-main {
   width: min(100% - 48px, 1120px);
   padding-top: 54px;
@@ -1498,15 +1491,6 @@ body {
   text-underline-offset: 3px;
 }
 
-.home-disclaimer {
-  max-width: 860px;
-  margin: 24px auto 0;
-  color: #817882;
-  font-size: 0.84rem;
-  line-height: 1.6;
-  text-align: center;
-}
-
 .home-footer {
   background: #171519;
   color: #f5eff4;
@@ -1613,6 +1597,42 @@ body {
 
 .home-navbar .home-nav-register {
   padding: 0.6rem 1rem;
+}
+
+.home-navbar a.home-quick-exit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #efd6dc;
+  border-radius: 999px;
+  background: #fff6f7;
+  color: #943c52;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.55rem 0.85rem;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.home-navbar a.home-quick-exit span {
+  font-size: 0.95rem;
+  transition: transform 160ms ease;
+}
+
+.home-navbar a.home-quick-exit:hover {
+  border-color: #b94f68;
+  background: #b94f68;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.home-navbar a.home-quick-exit:hover span {
+  transform: translate(2px, -2px);
+}
+
+.home-navbar a.home-quick-exit:focus-visible {
+  outline: 3px solid rgb(185 79 104 / 35%);
+  outline-offset: 3px;
 }
 
 @media (max-width: 991.98px) {

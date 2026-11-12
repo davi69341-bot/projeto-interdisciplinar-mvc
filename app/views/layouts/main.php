@@ -71,7 +71,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
                                 onclick="window.location.replace(this.href); return false;"
-                                title="Sair rapidamente desta página">Saída rápida ×</a>
+                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página">Saída rápida <span aria-hidden="true">↗</span></a>
                         </li>
                     </ul>
                 <?php elseif ($isSignup): ?>
@@ -82,7 +82,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
                                 onclick="window.location.replace(this.href); return false;"
-                                title="Sair rapidamente desta página">Saída rápida ×</a>
+                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página">Saída rápida <span aria-hidden="true">↗</span></a>
                         </li>
                     </ul>
                 <?php elseif ($isLogin): ?>
@@ -93,7 +93,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
                                 onclick="window.location.replace(this.href); return false;"
-                                title="Sair rapidamente desta página">Saída rápida ×</a>
+                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página">Saída rápida <span aria-hidden="true">↗</span></a>
                         </li>
                     </ul>
                 <?php else: ?>

@@ -154,8 +154,4 @@
         </div>
     </section>
 
-    <p class="home-disclaimer">
-        O entrenós é um projeto informativo e de apoio comunitário. Não substitui atendimento psicológico,
-        jurídico, de saúde ou de emergência. Em risco imediato, ligue 190.
-    </p>
 </div>
