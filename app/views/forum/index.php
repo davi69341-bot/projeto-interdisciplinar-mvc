@@ -36,5 +36,33 @@
         </div>
     </div>
 
+    <section class="mt-4" aria-labelledby="comentarios-titulo">
+        <h2 class="h4" id="comentarios-titulo">Comentários</h2>
+        <p class="text-muted">Conversa sobre: Como reconhecer sinais de uma relação abusiva?</p>
+
+        <div class="card">
+            <div class="card-body">
+                <article class="mb-3">
+                    <h3 class="h6 mb-1">Exemplo 1</h3>
+                    <p class="mb-0">Controle excessivo e afastamento de pessoas próximas podem ser sinais importantes.</p>
+                </article>
+
+                <article class="mb-3">
+                    <h3 class="h6 mb-1">Exemplo 2</h3>
+                    <p class="mb-0">Cada situação é diferente. Conversar com alguém de confiança pode ajudar.</p>
+                </article>
+
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label" for="novo-comentario">Deixe seu comentário</label>
+                        <textarea class="form-control" id="novo-comentario" name="comentario" rows="3"
+                            placeholder="Escreva com respeito e acolhimento..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="button">Comentar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
     <p class="mt-4"><a href="<?= url('home/index') ?>">Voltar para a página inicial</a></p>
 </section>
