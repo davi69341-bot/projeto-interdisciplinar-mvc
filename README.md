@@ -8,6 +8,13 @@ Antes de usar o cadastro e o login, aplique uma vez o script
 [`database/001_add_password_hash.sql`](database/001_add_password_hash.sql) no banco configurado.
 Contas existentes ficam sem senha após a migração e precisam ter uma senha definida pelo administrador antes de poderem entrar.
 
+## Comentários do fórum
+
+Depois de criar a tabela `users` e aplicar a migração de autenticação, aplique
+[`database/002_create_forum_comments.sql`](database/002_create_forum_comments.sql)
+para habilitar o armazenamento dos comentários. Somente contas cadastradas e
+autenticadas podem publicar.
+
 
 ## Integrantes e Divisão de Tarefas
 

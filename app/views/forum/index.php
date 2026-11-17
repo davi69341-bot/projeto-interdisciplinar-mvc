@@ -2,7 +2,7 @@
     <div class="mb-4">
         <h1>Fórum entrenós</h1>
         <p class="lead">Um espaço para informação, acolhimento e troca respeitosa.</p>
-        <p>Esta página é uma apresentação inicial. Publicações e comentários ainda não estão disponíveis.</p>
+        <p>Compartilhe ideias com respeito. Para comentar, é necessário ter uma conta e entrar no site.</p>
     </div>
 
     <h2 class="h4 mb-3">Temas para conversar</h2>
@@ -42,24 +42,43 @@
 
         <div class="card">
             <div class="card-body">
-                <article class="mb-3">
-                    <h3 class="h6 mb-1">Exemplo 1</h3>
-                    <p class="mb-0">Controle excessivo e afastamento de pessoas próximas podem ser sinais importantes.</p>
-                </article>
+                <?php if ($comments): ?>
+                    <?php foreach ($comments as $comment): ?>
+                        <article class="mb-3">
+                            <h3 class="h6 mb-1"><?= e(trim($comment['name'] . ' ' . $comment['last_name'])) ?></h3>
+                            <p class="mb-1"><?= nl2br(e($comment['body'])) ?></p>
+                            <time class="text-muted" datetime="<?= e($comment['created_at']) ?>">
+                                <?= e(date('d/m/Y H:i', strtotime($comment['created_at']))) ?>
+                            </time>
+                        </article>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p>Nenhum comentário ainda. Seja a primeira pessoa a participar.</p>
+                <?php endif; ?>
 
-                <article class="mb-3">
-                    <h3 class="h6 mb-1">Exemplo 2</h3>
-                    <p class="mb-0">Cada situação é diferente. Conversar com alguém de confiança pode ajudar.</p>
-                </article>
+                <?php if ($isAuthenticated): ?>
+                    <?php if (isset($errors['comentario'])): ?>
+                        <p class="text-danger" role="alert"><?= e($errors['comentario']) ?></p>
+                    <?php endif; ?>
 
-                <form>
-                    <div class="mb-3">
-                        <label class="form-label" for="novo-comentario">Deixe seu comentário</label>
-                        <textarea class="form-control" id="novo-comentario" name="comentario" rows="3"
-                            placeholder="Escreva com respeito e acolhimento..."></textarea>
-                    </div>
-                    <button class="btn btn-primary" type="button">Comentar</button>
-                </form>
+                    <form method="post" action="<?= url('forum/storeComment') ?>">
+                        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                        <div class="mb-3">
+                            <label class="form-label" for="novo-comentario">
+                                Deixe seu comentário, <?= e($userName) ?>
+                            </label>
+                            <textarea class="form-control" id="novo-comentario" name="comentario" rows="3"
+                                maxlength="2000" required
+                                placeholder="Escreva com respeito e acolhimento..."><?= e($oldComment) ?></textarea>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Comentar</button>
+                    </form>
+                <?php else: ?>
+                    <p class="mb-0">
+                        <a href="<?= url('auth/login') ?>">Entre na sua conta</a>
+                        ou <a href="<?= url('user/create') ?>">cadastre-se</a> para comentar.
+                    </p>
+                <?php endif; ?>
             </div>
         </div>
     </section>
