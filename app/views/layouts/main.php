@@ -2,8 +2,9 @@
 $isHome = ($title ?? '') === 'entrenós';
 $isSignup = !empty($isSignup);
 $isLogin = !empty($isLogin);
+$isForum = ($title ?? '') === 'Fórum';
 $isAuthenticated = !empty($isAuthenticated);
-$usesHomeTheme = $isHome || $isSignup || $isLogin;
+$usesHomeTheme = $isHome || $isSignup || $isLogin || $isForum;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -49,6 +50,38 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#apoio">Encontrar apoio</a>
+                        </li>
+                        <?php if ($isAuthenticated): ?>
+                            <li class="nav-item">
+                                <span class="nav-link">Olá, <?= e($_SESSION['user_name'] ?? '') ?></span>
+                            </li>
+                            <li class="nav-item">
+                                <form method="post" action="<?= url('auth/logout') ?>">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <button type="submit" class="nav-link home-quick-exit">Sair</button>
+                                </form>
+                            </li>
+                        <?php else: ?>
+                            <li class="nav-item">
+                                <a class="nav-link home-nav-login" href="<?= url('auth/login') ?>">Entrar</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link home-nav-register" href="<?= url('user/create') ?>">Criar conta</a>
+                            </li>
+                        <?php endif; ?>
+                        <li class="nav-item">
+                            <a class="nav-link home-quick-exit" href="https://www.google.com"
+                                onclick="window.location.replace(this.href); return false;"
+                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página">Saída rápida <span aria-hidden="true">↗</span></a>
+                        </li>
+                    </ul>
+                <?php elseif ($isForum): ?>
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= url('home/index') ?>">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link home-nav-active" href="<?= url('forum/index') ?>">Fórum</a>
                         </li>
                         <?php if ($isAuthenticated): ?>
                             <li class="nav-item">
@@ -121,7 +154,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
         </div>
     </nav>
 
-    <main id="conteudo-principal" class="<?= $isHome ? 'home-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : 'container py-4')) ?>">
+    <main id="conteudo-principal" class="<?= $isHome ? 'home-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : 'container py-4'))) ?>">
         <?= $content ?>
     </main>
 

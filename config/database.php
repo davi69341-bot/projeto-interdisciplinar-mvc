@@ -2,7 +2,7 @@
 return [
     'host' => 'localhost',
     'name' => 'meu_mvc',
-    'user' => 'meu_mvc_app',
-    'pass' => '1234',
+    'user' => 'root',
+    'pass' => '',
     'charset' => 'utf8mb4',
 ];
