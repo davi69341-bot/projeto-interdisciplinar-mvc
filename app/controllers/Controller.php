@@ -41,6 +41,11 @@ abstract class Controller
     protected function render(string $view, array $data = []): void
     {
         $this->startSession();
+        
+        $data += [
+            'isAuthenticated' => isset($_SESSION['user_id']),
+            'csrf' => $this->csrfToken(),
+        ];
 
         $base = __DIR__ . '/../Views/';
 
@@ -52,11 +57,7 @@ abstract class Controller
         };
 
         $content = $renderFile($base . $view . '.php', $data);
-        $vars = $data + [
-            'content' => $content,
-            'isAuthenticated' => isset($_SESSION['user_id']),
-            'csrf' => $this->csrfToken(),
-        ];
+        $vars = $data + ['content' => $content];
 
         echo $renderFile($base . 'layouts/main.php', $vars);
     }
