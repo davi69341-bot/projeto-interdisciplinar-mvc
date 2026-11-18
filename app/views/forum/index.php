@@ -1,40 +1,54 @@
-<section class="container py-4">
-    <div class="mb-4">
-        <h1>Fórum entrenós</h1>
-        <p class="lead">Um espaço para informação, acolhimento e troca respeitosa.</p>
-        <p>Compartilhe ideias com respeito. Para comentar, é necessário ter uma conta e entrar no site.</p>
-    </div>
+<section class="forum-page">
+    <header class="forum-hero">
+        <div class="forum-hero-copy">
+            <p class="eyebrow">Comunidade entrenós</p>
+            <h1>Fórum para conversar, acolher e compartilhar.</h1>
+            <p>Um espaço para trocar informações com respeito e encontrar apoio sem julgamento.</p>
+        </div>
+        <aside class="forum-guideline" aria-label="Regras de participação">
+            <span aria-hidden="true">♡</span>
+            <p><strong>Antes de participar</strong><br>Escute com cuidado, respeite limites e cuide da privacidade de todos.</p>
+        </aside>
+    </header>
 
-    <h2 class="h4 mb-3">Temas para conversar</h2>
-    <div class="row g-3">
-        <div class="col-md-6">
-            <article class="card h-100">
-                <div class="card-body">
-                    <span class="badge text-bg-secondary mb-2">Informação</span>
-                    <h3 class="h5 card-title">Como reconhecer sinais de uma relação abusiva?</h3>
-                    <p class="card-text">Controle, ameaças e isolamento também são formas de violência.</p>
+    <section aria-labelledby="forum-temas-titulo">
+        <div class="forum-section-heading">
+            <div>
+                <p class="eyebrow">Comece por aqui</p>
+                <h2 id="forum-temas-titulo">Temas para conversar</h2>
+            </div>
+            <p>Escolha uma conversa sobre cuidado, direitos e rede de apoio.</p>
+        </div>
+        <div class="forum-topic-grid">
+            <article class="forum-topic-card">
+                <span class="forum-topic-index">01</span>
+                <div>
+                    <p class="forum-topic-category">Informação</p>
+                    <h3>Como reconhecer sinais de uma relação abusiva?</h3>
+                    <p>Controle, ameaças e isolamento também são formas de violência.</p>
                 </div>
+                <span class="forum-topic-arrow" aria-hidden="true">→</span>
+            </article>
+            <article class="forum-topic-card">
+                <span class="forum-topic-index">02</span>
+                <div>
+                    <p class="forum-topic-category">Rede de apoio</p>
+                    <h3>Como apoiar alguém sem julgar?</h3>
+                    <p>Escutar e respeitar o tempo de cada pessoa pode fazer diferença.</p>
+                </div>
+                <span class="forum-topic-arrow" aria-hidden="true">→</span>
+            </article>
+            <article class="forum-topic-card forum-topic-card-wide">
+                <span class="forum-topic-index">03</span>
+                <div>
+                    <p class="forum-topic-category">Direitos</p>
+                    <h3>Onde buscar orientação e ajuda?</h3>
+                    <p>Conheça serviços de atendimento e informações confiáveis.</p>
+                </div>
+                <span class="forum-topic-arrow" aria-hidden="true">→</span>
             </article>
         </div>
-        <div class="col-md-6">
-            <article class="card h-100">
-                <div class="card-body">
-                    <span class="badge text-bg-secondary mb-2">Rede de apoio</span>
-                    <h3 class="h5 card-title">Como apoiar alguém sem julgar?</h3>
-                    <p class="card-text">Escutar e respeitar o tempo de cada pessoa pode fazer diferença.</p>
-                </div>
-            </article>
-        </div>
-        <div class="col-md-6">
-            <article class="card h-100">
-                <div class="card-body">
-                    <span class="badge text-bg-secondary mb-2">Direitos</span>
-                    <h3 class="h5 card-title">Onde buscar orientação e ajuda?</h3>
-                    <p class="card-text">Conheça serviços de atendimento e informações confiáveis.</p>
-                </div>
-            </article>
-        </div>
-    </div>
+    </section>
 
     <section class="mt-4" aria-labelledby="comentarios-titulo">
         <h2 class="h4" id="comentarios-titulo">Comentários</h2>
