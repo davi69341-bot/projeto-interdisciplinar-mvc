@@ -1568,6 +1568,9 @@ html.site-motion .support-card,
 html.site-motion .value-card,
 html.site-motion .forum-topic-card,
 html.site-motion .forum-help-card,
+html.site-motion .forum-welcome-card,
+html.site-motion .femicide-quote,
+html.site-motion .urgent-resource,
 html.site-motion .login-card,
 html.site-motion .signup-card,
 html.site-motion .card {
@@ -1583,6 +1586,9 @@ html.site-motion .support-card::before,
 html.site-motion .value-card::before,
 html.site-motion .forum-topic-card::before,
 html.site-motion .forum-help-card::before,
+html.site-motion .forum-welcome-card::before,
+html.site-motion .femicide-quote::before,
+html.site-motion .urgent-resource::before,
 html.site-motion .login-card::before,
 html.site-motion .signup-card::before,
 html.site-motion .card::before {
@@ -1618,7 +1624,12 @@ html.site-motion select {
   html.site-motion .support-card:hover,
   html.site-motion .value-card:hover,
   html.site-motion .forum-topic-card:hover,
-  html.site-motion .forum-help-card:hover {
+  html.site-motion .forum-help-card:hover,
+  html.site-motion .forum-welcome-card:hover,
+  html.site-motion .femicide-quote:hover,
+  html.site-motion .urgent-resource:hover,
+  html.site-motion .login-card:hover,
+  html.site-motion .signup-card:hover {
     box-shadow: 0 18px 42px rgb(48 40 51 / 14%);
   }
 
@@ -1627,6 +1638,11 @@ html.site-motion select {
   html.site-motion .value-card:hover::before,
   html.site-motion .forum-topic-card:hover::before,
   html.site-motion .forum-help-card:hover::before,
+  html.site-motion .forum-welcome-card:hover::before,
+  html.site-motion .femicide-quote:hover::before,
+  html.site-motion .urgent-resource:hover::before,
+  html.site-motion .login-card:hover::before,
+  html.site-motion .signup-card:hover::before,
   html.site-motion .login-card:focus-within::before,
   html.site-motion .signup-card:focus-within::before {
     transform: scaleX(1);
@@ -1644,7 +1660,7 @@ html.site-motion select {
   }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
   html.site-motion .navbar-nav .nav-link:hover {
     transform: translateY(-2px);
   }
@@ -1660,7 +1676,12 @@ html.site-motion select {
   html.site-motion .support-card:hover,
   html.site-motion .value-card:hover,
   html.site-motion .forum-topic-card:hover,
-  html.site-motion .forum-help-card:hover {
+  html.site-motion .forum-help-card:hover,
+  html.site-motion .forum-welcome-card:hover,
+  html.site-motion .femicide-quote:hover,
+  html.site-motion .urgent-resource:hover,
+  html.site-motion .login-card:hover,
+  html.site-motion .signup-card:hover {
     transform: translateY(-7px) scale(1.012);
   }
 }
@@ -1749,21 +1770,6 @@ html.site-motion .support-section.is-visible > h2::after {
   }
   50% {
     transform: scale(1.07);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
   }
 }
 
