@@ -1,15 +1,15 @@
 <div class="forum-page">
     <section class="forum-hero" aria-labelledby="forum-title">
         <div class="forum-hero-copy">
-            <p class="forum-eyebrow"><span aria-hidden="true">✳</span> Um espaço em construção</p>
+            <p class="forum-eyebrow"><span aria-hidden="true">✳</span> Informação e acolhimento</p>
             <h1 id="forum-title">Entre nós, a conversa pode <em>começar.</em></h1>
             <p class="forum-intro">
                 Um lugar para compartilhar informação, encontrar acolhimento e conversar
-                com respeito — cada pessoa no seu tempo.
+                com respeito. A comunidade já pode participar.
             </p>
             <div class="forum-hero-note">
                 <span class="forum-note-mark" aria-hidden="true">♡</span>
-                <span>Publicações e comentários ainda não estão habilitados.</span>
+                <span>Leia e compartilhe comentários com respeito e cuidado.</span>
             </div>
         </div>
         <div class="forum-hero-art" aria-hidden="true">
@@ -75,7 +75,7 @@
                 <span class="forum-sidebar-symbol" aria-hidden="true">♡</span>
                 <p class="forum-sidebar-label">Um lembrete importante</p>
                 <h2>Você não precisa compartilhar nada para pertencer.</h2>
-                <p>Este espaço está sendo preparado com cuidado. Quando estiver aberto, participar será sempre uma escolha sua.</p>
+                <p>Compartilhe apenas o que se sentir confortável. A conversa deve acolher diferentes histórias, sem julgamentos.</p>
                 <span class="forum-card-caption">NO SEU TEMPO, DO SEU JEITO</span>
             </section>
 
@@ -99,6 +99,79 @@
             </a>
         </aside>
     </div>
+
+    <section class="forum-comments" id="comentarios" aria-labelledby="comentarios-titulo">
+        <header class="forum-comments-heading">
+            <div>
+                <p class="forum-eyebrow">Conversa da comunidade</p>
+                <h2 id="comentarios-titulo">Um espaço para trocar ideias</h2>
+                <p>Comentários sobre: <strong>Como reconhecer sinais de uma relação abusiva?</strong></p>
+            </div>
+            <span class="forum-comment-count">
+                <?= count($comments) ?> <?= count($comments) === 1 ? 'comentário' : 'comentários' ?>
+            </span>
+        </header>
+
+        <div class="forum-comments-layout">
+            <div class="forum-comment-list">
+                <?php if ($comments): ?>
+                    <?php foreach ($comments as $comment): ?>
+                        <article class="forum-comment">
+                            <span class="forum-comment-avatar" aria-hidden="true">
+                                <?= e(mb_strtoupper(mb_substr($comment['name'], 0, 1, 'UTF-8'), 'UTF-8')) ?>
+                            </span>
+                            <div class="forum-comment-content">
+                                <header>
+                                    <h3><?= e(trim($comment['name'] . ' ' . $comment['last_name'])) ?></h3>
+                                    <time datetime="<?= e($comment['created_at']) ?>">
+                                        <?= e(date('d/m/Y \à\s H:i', strtotime($comment['created_at']))) ?>
+                                    </time>
+                                </header>
+                                <p><?= nl2br(e($comment['body'])) ?></p>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="forum-comments-empty">
+                        <span aria-hidden="true">♡</span>
+                        <h3>A conversa começa com acolhimento.</h3>
+                        <p>Ainda não há comentários neste tema. Se quiser, você pode iniciar a conversa.</p>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <aside class="forum-comment-compose">
+                <p class="forum-eyebrow">Sua voz importa</p>
+                <h3>Deixe um comentário</h3>
+
+                <?php if ($isAuthenticated): ?>
+                    <?php if (isset($errors['comentario'])): ?>
+                        <p class="forum-comment-error" role="alert"><?= e($errors['comentario']) ?></p>
+                    <?php endif; ?>
+
+                    <form method="post" action="<?= url('forum/storeComment') ?>">
+                        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                        <label for="novo-comentario">
+                            Escreva com respeito e acolhimento, <?= e($userName) ?>.
+                        </label>
+                        <textarea id="novo-comentario" name="comentario" rows="5"
+                            maxlength="2000" required
+                            placeholder="Compartilhe uma reflexão ou palavra de apoio..."><?= e($oldComment) ?></textarea>
+                        <div class="forum-comment-form-footer">
+                            <span>Até 2.000 caracteres</span>
+                            <button type="submit">Publicar comentário <span aria-hidden="true">→</span></button>
+                        </div>
+                    </form>
+                <?php else: ?>
+                    <p class="forum-comment-login-copy">
+                        Entre na sua conta para participar da conversa. Ainda não tem uma conta?
+                    </p>
+                    <a class="forum-comment-login-button" href="<?= url('auth/login') ?>">Entrar para comentar <span aria-hidden="true">→</span></a>
+                    <a class="forum-comment-signup" href="<?= url('user/create') ?>">Criar uma conta</a>
+                <?php endif; ?>
+            </aside>
+        </div>
+    </section>
 
     <div class="forum-back-link">
         <a href="<?= url('home/index') ?>"><span aria-hidden="true">←</span> Voltar para a página inicial</a>
