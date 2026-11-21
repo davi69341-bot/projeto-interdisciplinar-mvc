@@ -2,6 +2,7 @@
 $isHome = ($title ?? '') === 'entrenós';
 $isSignup = !empty($isSignup);
 $isLogin = !empty($isLogin);
+$isForum = ($title ?? '') === 'Fórum';
 $isAuthenticated = !empty($isAuthenticated);
 $usesHomeTheme = $isHome || $isSignup || $isLogin;
 ?>
@@ -22,10 +23,10 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
     <link rel="stylesheet" href="<?= asset('css/estilo.css') ?>">
 </head>
 
-<body class="<?= $usesHomeTheme ? 'home-body' : 'bg-light' ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
+<body class="<?= $usesHomeTheme ? 'home-body' : ($isForum ? 'forum-body' : 'bg-light') ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
     <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-    <nav class="navbar navbar-expand-lg <?= $usesHomeTheme ? 'home-navbar navbar-light' : 'navbar-dark bg-primary' ?>">
+    <nav class="navbar navbar-expand-lg <?= $usesHomeTheme ? 'home-navbar navbar-light' : ($isForum ? 'forum-navbar navbar-light' : 'navbar-dark bg-primary') ?>">
         <div class="<?= $usesHomeTheme ? 'home-navbar-container' : 'container' ?>">
             <a class="navbar-brand" href="<?= url('home/index') ?>">entre<span>nós</span></a>
 
@@ -121,7 +122,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
         </div>
     </nav>
 
-    <main id="conteudo-principal" class="<?= $isHome ? 'home-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : 'container py-4')) ?>">
+    <main id="conteudo-principal" class="<?= $isHome ? 'home-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : 'container py-4'))) ?>">
         <?= $content ?>
     </main>
 
