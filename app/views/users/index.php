@@ -30,6 +30,12 @@
                                 href="<?= url('user/show/' . (int) $u['id']) ?>">Ver</a>
                             <a class="btn btn-sm btn-primary"
                                 href="<?= url('user/edit/' . (int) $u['id']) ?>">Editar</a>
+                            <form class="d-inline" method="post"
+                                action="<?= url('user/destroy/' . (int) $u['id']) ?>"
+                                onsubmit="return confirm('Tem certeza de que deseja excluir este usuário?');">
+                                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                            </form>
                         </td>
                     </tr>
                 <?php endforeach; ?>

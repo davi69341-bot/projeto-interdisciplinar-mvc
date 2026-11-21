@@ -145,6 +145,41 @@ class UserController extends Controller
         exit;
     }
 
+    public function destroy(string $id = ''): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido');
+        }
+
+        $this->requireAuthentication();
+        $this->checkCsrf();
+
+        $userId = (int) $id;
+        $user = User::find($userId);
+
+        if (!$user) {
+            http_response_code(404);
+            exit('Usuário não encontrado');
+        }
+
+        $isCurrentUser = $userId === (int) $_SESSION['user_id'];
+
+        if (!User::delete($userId)) {
+            throw new \RuntimeException('Não foi possível excluir o usuário.');
+        }
+
+        if ($isCurrentUser) {
+            $_SESSION = [];
+            session_regenerate_id(true);
+            header('Location: ' . url('home/index'));
+            exit;
+        }
+
+        header('Location: ' . url('user/index'));
+        exit;
+    }
+
     private function requireAuthentication(): void
     {
         $this->startSession();

@@ -93,4 +93,10 @@ class User
             $id,
         ]);
     }
+
+    public static function delete(int $id): bool
+    {
+        $stmt = Database::connect()->prepare('DELETE FROM users WHERE id = ?');
+        return $stmt->execute([$id]) && $stmt->rowCount() > 0;
+    }
 }
