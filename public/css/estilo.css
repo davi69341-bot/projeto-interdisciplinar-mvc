@@ -1452,6 +1452,165 @@ body {
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+html.site-motion .navbar {
+  animation: motion-enter-down 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html.site-motion main {
+  animation: motion-enter 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html.site-motion .motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--motion-delay, 0ms);
+}
+
+html.site-motion .motion-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html.site-motion .navbar a,
+html.site-motion main a,
+html.site-motion .home-footer a {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+html.site-motion .button,
+html.site-motion .btn,
+html.site-motion .login-submit,
+html.site-motion button.nav-link {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+html.site-motion input,
+html.site-motion textarea,
+html.site-motion select {
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.site-motion .button:hover,
+  html.site-motion .btn:hover,
+  html.site-motion .login-submit:hover,
+  html.site-motion button.nav-link:hover {
+    transform: translateY(-2px);
+  }
+
+  html.site-motion .card:hover,
+  html.site-motion .support-card:hover,
+  html.site-motion .value-card:hover,
+  html.site-motion .forum-topic-card:hover,
+  html.site-motion .forum-help-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgb(48 40 51 / 10%);
+  }
+
+  html.site-motion .forum-topic-card:hover {
+    border-color: #dfc5cc;
+  }
+}
+
+html.site-motion .hero-illustration-message {
+  animation: illustration-float 5.5s ease-in-out 650ms infinite;
+}
+
+html.site-motion .forum-art-message {
+  animation: forum-message-float 5.5s ease-in-out 650ms infinite;
+}
+
+html.site-motion .hero-illustration-sun,
+html.site-motion .forum-art-sun {
+  animation: sun-breathe 7s ease-in-out 800ms infinite;
+}
+
+@keyframes motion-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes motion-enter-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes illustration-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+}
+
+@keyframes forum-message-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+@keyframes sun-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .skip-link {
   position: absolute;
   z-index: 20;
