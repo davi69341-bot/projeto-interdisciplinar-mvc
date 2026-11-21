@@ -43,7 +43,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                             <a class="nav-link home-nav-active" href="<?= url('home/index') ?>">Início</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#feminicidio">Sobre o tema</a>
+                            <a class="nav-link" href="<?= url('user/index') ?>">Comunidade</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= url('forum/index') ?>">Fórum</a>
@@ -103,7 +103,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
                             <a class="nav-link" href="<?= url('forum/index') ?>">Fórum</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/index') ?>">Usuários</a>
+                            <a class="nav-link" href="<?= url('user/index') ?>">Comunidade</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= url('user/create') ?>">Novo usuário</a>

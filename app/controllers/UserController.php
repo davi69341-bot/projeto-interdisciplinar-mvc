@@ -9,14 +9,18 @@ class UserController extends Controller
 {
     public function index(): void
     {
+        $this->requireAuthentication();
+
         $this->render('users/index', [
-            'title' => 'Usuários',
+            'title' => 'Comunidade',
             'users' => User::all(),
         ]);
     }
 
     public function show(string $id = ''): void
     {
+        $this->requireAuthentication();
+
         $user = User::find((int) $id);
 
         if (!$user) {
@@ -83,6 +87,8 @@ class UserController extends Controller
 
     public function edit(string $id = ''): void
     {
+        $this->requireAuthentication();
+
         $user = User::find((int) $id);
 
         if (!$user) {
@@ -106,6 +112,7 @@ class UserController extends Controller
             exit('Método não permitido');
         }
 
+        $this->requireAuthentication();
         $this->checkCsrf();
 
         $user = User::find((int) $id);
@@ -136,6 +143,16 @@ class UserController extends Controller
 
         header('Location: ' . url('user/index'));
         exit;
+    }
+
+    private function requireAuthentication(): void
+    {
+        $this->startSession();
+
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: ' . url('auth/login'));
+            exit;
+        }
     }
 
     // Lê e normaliza os campos do formulário
