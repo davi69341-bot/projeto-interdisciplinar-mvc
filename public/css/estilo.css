@@ -1456,26 +1456,47 @@ html {
   scroll-behavior: smooth;
 }
 
+.scroll-progress {
+  position: fixed;
+  z-index: 2000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #b94f68 0%, #e8a18e 52%, #756084 100%);
+  box-shadow: 0 1px 8px rgb(75 47 67 / 24%);
+  pointer-events: none;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+}
+
+html.site-motion .scroll-progress {
+  transition: transform 140ms linear;
+}
+
 html.site-motion .navbar {
-  animation: motion-enter-down 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: motion-enter-down 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 html.site-motion main {
-  animation: motion-enter 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: motion-enter 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 html.site-motion .motion-reveal {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  filter: blur(4px);
+  transform: translate3d(0, 34px, 0) scale(0.985);
   transition:
-    opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--motion-delay, 0ms);
 }
 
 html.site-motion .motion-reveal.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 html.site-motion .navbar a,
@@ -1492,12 +1513,61 @@ html.site-motion .button,
 html.site-motion .btn,
 html.site-motion .login-submit,
 html.site-motion button.nav-link {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease;
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 260ms ease,
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+html.site-motion .button::after,
+html.site-motion .btn::after,
+html.site-motion .login-submit::after,
+html.site-motion button.nav-link::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgb(255 255 255 / 28%) 48%, transparent 72%);
+  content: "";
+  pointer-events: none;
+  transform: translateX(-120%);
+}
+
+html.site-motion .support-card,
+html.site-motion .value-card,
+html.site-motion .forum-topic-card,
+html.site-motion .forum-help-card,
+html.site-motion .login-card,
+html.site-motion .signup-card,
+html.site-motion .card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 320ms ease,
+    border-color 260ms ease;
+}
+
+html.site-motion .support-card::before,
+html.site-motion .value-card::before,
+html.site-motion .forum-topic-card::before,
+html.site-motion .forum-help-card::before,
+html.site-motion .login-card::before,
+html.site-motion .signup-card::before,
+html.site-motion .card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #b94f68, #e8a18e 55%, #756084);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.site-motion input,
@@ -1509,12 +1579,12 @@ html.site-motion select {
     box-shadow 180ms ease;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
   html.site-motion .button:hover,
   html.site-motion .btn:hover,
   html.site-motion .login-submit:hover,
   html.site-motion button.nav-link:hover {
-    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(48 40 51 / 18%);
   }
 
   html.site-motion .card:hover,
@@ -1522,8 +1592,24 @@ html.site-motion select {
   html.site-motion .value-card:hover,
   html.site-motion .forum-topic-card:hover,
   html.site-motion .forum-help-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 36px rgb(48 40 51 / 10%);
+    box-shadow: 0 18px 42px rgb(48 40 51 / 14%);
+  }
+
+  html.site-motion .card:hover::before,
+  html.site-motion .support-card:hover::before,
+  html.site-motion .value-card:hover::before,
+  html.site-motion .forum-topic-card:hover::before,
+  html.site-motion .forum-help-card:hover::before,
+  html.site-motion .login-card:focus-within::before,
+  html.site-motion .signup-card:focus-within::before {
+    transform: scaleX(1);
+  }
+
+  html.site-motion .button:hover::after,
+  html.site-motion .btn:hover::after,
+  html.site-motion .login-submit:hover::after,
+  html.site-motion button.nav-link:hover::after {
+    transform: translateX(120%);
   }
 
   html.site-motion .forum-topic-card:hover {
@@ -1531,12 +1617,29 @@ html.site-motion select {
   }
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.site-motion .button:hover,
+  html.site-motion .btn:hover,
+  html.site-motion .login-submit:hover,
+  html.site-motion button.nav-link:hover {
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  html.site-motion .card:hover,
+  html.site-motion .support-card:hover,
+  html.site-motion .value-card:hover,
+  html.site-motion .forum-topic-card:hover,
+  html.site-motion .forum-help-card:hover {
+    transform: translateY(-7px) scale(1.012);
+  }
+}
+
 html.site-motion .hero-illustration-message {
-  animation: illustration-float 5.5s ease-in-out 650ms infinite;
+  animation: illustration-float 4.8s ease-in-out 650ms infinite;
 }
 
 html.site-motion .forum-art-message {
-  animation: forum-message-float 5.5s ease-in-out 650ms infinite;
+  animation: forum-message-float 4.8s ease-in-out 650ms infinite;
 }
 
 html.site-motion .hero-illustration-sun,
@@ -1544,14 +1647,36 @@ html.site-motion .forum-art-sun {
   animation: sun-breathe 7s ease-in-out 800ms infinite;
 }
 
+html.site-motion .section-heading h2::after,
+html.site-motion .forum-section-heading h2::after,
+html.site-motion .stories-heading h2::after,
+html.site-motion .support-section > h2::after {
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin-top: 13px;
+  background: linear-gradient(90deg, #b94f68, #e8a18e);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.site-motion .section-heading.is-visible h2::after,
+html.site-motion .forum-section-heading.is-visible h2::after,
+html.site-motion .stories-heading.is-visible h2::after,
+html.site-motion .support-section.is-visible > h2::after {
+  transform: scaleX(1);
+}
+
 @keyframes motion-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 18px, 0) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -1572,7 +1697,7 @@ html.site-motion .forum-art-sun {
     transform: translateY(0) rotate(-3deg);
   }
   50% {
-    transform: translateY(-8px) rotate(-3deg);
+    transform: translateY(-13px) rotate(-3deg);
   }
 }
 
@@ -1582,7 +1707,7 @@ html.site-motion .forum-art-sun {
     transform: translateY(0) rotate(-2deg);
   }
   50% {
-    transform: translateY(-8px) rotate(-2deg);
+    transform: translateY(-13px) rotate(-2deg);
   }
 }
 
