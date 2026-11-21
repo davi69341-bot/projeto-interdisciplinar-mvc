@@ -1509,6 +1509,33 @@ html.site-motion .home-footer a {
     box-shadow 180ms ease;
 }
 
+html.site-motion .navbar-nav .nav-link {
+  position: relative;
+  transition:
+    color 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html.site-motion .navbar-nav .nav-link:not(.home-nav-register):not(.home-nav-login):not(.home-quick-exit)::before {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.2rem;
+  left: 0.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, #b94f68, #e8a18e);
+  content: "";
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.site-motion .navbar-nav .nav-link:not(.home-nav-register):not(.home-nav-login):not(.home-quick-exit):hover::before,
+html.site-motion .navbar-nav .nav-link:not(.home-nav-register):not(.home-nav-login):not(.home-quick-exit):focus-visible::before,
+html.site-motion .navbar-nav .nav-link:not(.home-nav-register):not(.home-nav-login):not(.home-quick-exit).home-nav-active::before {
+  transform: scaleX(1);
+}
+
 html.site-motion .button,
 html.site-motion .btn,
 html.site-motion .login-submit,
@@ -1618,6 +1645,10 @@ html.site-motion select {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.site-motion .navbar-nav .nav-link:hover {
+    transform: translateY(-2px);
+  }
+
   html.site-motion .button:hover,
   html.site-motion .btn:hover,
   html.site-motion .login-submit:hover,

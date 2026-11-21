@@ -126,36 +126,34 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin;
         <?= $content ?>
     </main>
 
-    <?php if ($isHome): ?>
-        <footer class="home-footer">
-            <div class="footer-main">
-                <div class="footer-about">
-                    <a class="footer-brand" href="<?= url('home/index') ?>">entre<span>nós</span></a>
-                    <p>Informação, acolhimento e caminhos de apoio para mulheres. Um projeto feito para aproximar conversas e fortalecer redes.</p>
-                    <span class="footer-project">Projeto Interdisciplinar · IF Baiano, Campus Guanambi</span>
-                </div>
-                <div class="footer-links">
-                    <h2>Explore</h2>
-                    <a href="<?= url('home/index') ?>">Página inicial</a>
-                    <a href="#feminicidio">Entenda o feminicídio</a>
-                    <a href="#forum">Sobre o futuro fórum</a>
-                    <a href="#sobre">Nossos princípios</a>
-                </div>
-                <div class="footer-links footer-support-links">
-                    <h2>Precisa de apoio?</h2>
-                    <a href="tel:180">Ligue 180 · Central da Mulher</a>
-                    <a href="tel:190">Ligue 190 · Emergência</a>
-                    <a href="https://www.gov.br/mulheres/pt-br/ligue180">Informações oficiais do Ligue 180 ↗</a>
-                    <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm">Lei 14.994/2024 ↗</a>
-                </div>
+    <footer class="home-footer">
+        <div class="footer-main">
+            <div class="footer-about">
+                <a class="footer-brand" href="<?= url('home/index') ?>">entre<span>nós</span></a>
+                <p>Informação, acolhimento e caminhos de apoio para mulheres. Um projeto feito para aproximar conversas e fortalecer redes.</p>
+                <span class="footer-project">Projeto Interdisciplinar · IF Baiano, Campus Guanambi</span>
             </div>
-            <div class="footer-bottom">
-                <span>© <?= date('Y') ?> entrenós · Projeto acadêmico</span>
-                <span>Este site não substitui serviços profissionais ou de emergência.</span>
-                <a class="footer-top-link" href="#conteudo-principal">Voltar ao início ↑</a>
+            <div class="footer-links">
+                <h2>Explore</h2>
+                <a href="<?= url('home/index') ?>">Página inicial</a>
+                <a href="<?= url('home/index#feminicidio') ?>">Entenda o feminicídio</a>
+                <a href="<?= url('home/index#forum') ?>">Sobre o futuro fórum</a>
+                <a href="<?= url('home/index#sobre') ?>">Nossos princípios</a>
             </div>
-        </footer>
-    <?php endif; ?>
+            <div class="footer-links footer-support-links">
+                <h2>Precisa de apoio?</h2>
+                <a href="tel:180">Ligue 180 · Central da Mulher</a>
+                <a href="tel:190">Ligue 190 · Emergência</a>
+                <a href="https://www.gov.br/mulheres/pt-br/ligue180">Informações oficiais do Ligue 180 ↗</a>
+                <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm">Lei 14.994/2024 ↗</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© <?= date('Y') ?> entrenós · Projeto acadêmico</span>
+            <span>Este site não substitui serviços profissionais ou de emergência.</span>
+            <a class="footer-top-link" href="#conteudo-principal">Voltar ao início ↑</a>
+        </div>
+    </footer>
 
     <!-- Bootstrap (JS): necessário para o menu do celular -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
