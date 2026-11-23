@@ -2,18 +2,24 @@
 
 Projeto Interdisciplinar – IFBaiano, Campus Guanambi. Sistema web em PHP (POO, MVC), MySQL e Bootstrap com CRUDE.
 
-## Autenticação
+## Banco de dados
 
-Antes de usar o cadastro e o login, aplique uma vez o script
-[`database/001_add_password_hash.sql`](database/001_add_password_hash.sql) no banco configurado.
-Contas existentes ficam sem senha após a migração e precisam ter uma senha definida pelo administrador antes de poderem entrar.
+O PHP usa o esquema `meu_mvc`: `usuario` para contas, `publicacao` para tópicos,
+`categoria` para categorias e `comentario` para respostas. O cadastro e o login
+usam `usuario.senha_hash`; as telas mantêm nomes de campos independentes dos
+nomes físicos do banco.
 
-## Comentários do fórum
+Configure a conexão em `config/database.php`. Também é possível informar
+`DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` e `DB_CHARSET` no ambiente do PHP;
+quando definidos, esses valores substituem a configuração do arquivo.
+O usuário MySQL precisa de permissões de leitura e gravação no esquema `meu_mvc`.
 
-Depois de criar a tabela `users` e aplicar a migração de autenticação, aplique
-[`database/002_create_forum_comments.sql`](database/002_create_forum_comments.sql)
-para habilitar o armazenamento dos comentários. Somente contas cadastradas e
-autenticadas podem publicar.
+Os scripts `database/001_add_password_hash.sql` e
+`database/002_create_forum_comments.sql` pertencem ao esquema antigo (`users` e
+`forum_comments`) e não devem ser aplicados ao esquema atual. Os comentários do
+fórum são vinculados a uma publicação ativa da categoria `acolhimento`; se ainda
+não existir uma, a página continua acessível, mas a publicação de comentários
+fica indisponível até que um tópico ativo seja cadastrado.
 
 
 ## Integrantes e Divisão de Tarefas

@@ -145,23 +145,29 @@
                 <h3>Deixe um comentário</h3>
 
                 <?php if ($isAuthenticated): ?>
-                    <?php if (isset($errors['comentario'])): ?>
+                    <?php if (isset($errors['forum'])): ?>
+                        <p class="forum-comment-error" role="status"><?= e($errors['forum']) ?></p>
+                    <?php elseif (isset($errors['comentario'])): ?>
                         <p class="forum-comment-error" role="alert"><?= e($errors['comentario']) ?></p>
                     <?php endif; ?>
 
-                    <form method="post" action="<?= url('forum/storeComment') ?>">
-                        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                        <label for="novo-comentario">
-                            Escreva com respeito e acolhimento, <?= e($userName) ?>.
-                        </label>
-                        <textarea id="novo-comentario" name="comentario" rows="5"
-                            maxlength="2000" required
-                            placeholder="Compartilhe uma reflexão ou palavra de apoio..."><?= e($oldComment) ?></textarea>
-                        <div class="forum-comment-form-footer">
-                            <span>Até 2.000 caracteres</span>
-                            <button type="submit">Publicar comentário <span aria-hidden="true">→</span></button>
-                        </div>
-                    </form>
+                    <?php if ($canComment): ?>
+                        <form method="post" action="<?= url('forum/storeComment') ?>">
+                            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                            <label for="novo-comentario">
+                                Escreva com respeito e acolhimento, <?= e($userName) ?>.
+                            </label>
+                            <textarea id="novo-comentario" name="comentario" rows="5"
+                                maxlength="2000" required
+                                placeholder="Compartilhe uma reflexão ou palavra de apoio..."><?= e($oldComment) ?></textarea>
+                            <div class="forum-comment-form-footer">
+                                <span>Até 2.000 caracteres</span>
+                                <button type="submit">Publicar comentário <span aria-hidden="true">→</span></button>
+                            </div>
+                        </form>
+                    <?php else: ?>
+                        <p>Esta conversa ainda não tem uma publicação ativa para receber comentários.</p>
+                    <?php endif; ?>
                 <?php else: ?>
                     <p class="forum-comment-login-copy">
                         Entre na sua conta para participar da conversa. Ainda não tem uma conta?

@@ -1,8 +1,8 @@
 <?php
 return [
     'host' => 'localhost',
-    'name' => '',
-    'user' => '',
+    'name' => 'meu_mvc',
+    'user' => 'meu_mvc_app',
     'pass' => '',
     'charset' => 'utf8mb4',
 ];

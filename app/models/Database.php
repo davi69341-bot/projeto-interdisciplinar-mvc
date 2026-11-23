@@ -11,11 +11,18 @@ class Database
     public static function connect(): PDO
     {
         $db = require __DIR__ . '/../../config/database.php';
+        $host = getenv('DB_HOST');
+        $name = getenv('DB_NAME');
+        $user = getenv('DB_USER');
+        $pass = getenv('DB_PASS');
+        $charset = getenv('DB_CHARSET');
 
         return self::$pdo ??= new PDO(
-            "mysql:host={$db['host']};dbname={$db['name']};charset={$db['charset']}",
-            $db['user'],
-            $db['pass'],
+            'mysql:host=' . ($host !== false && $host !== '' ? $host : $db['host'])
+                . ';dbname=' . ($name !== false && $name !== '' ? $name : $db['name'])
+                . ';charset=' . ($charset !== false && $charset !== '' ? $charset : $db['charset']),
+            $user !== false ? $user : $db['user'],
+            $pass !== false ? $pass : $db['pass'],
             [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

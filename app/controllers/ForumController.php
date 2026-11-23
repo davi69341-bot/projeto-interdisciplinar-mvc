@@ -46,7 +46,17 @@ class ForumController extends Controller
             return;
         }
 
-        ForumComment::create((int) $_SESSION['user_id'], $comment);
+        $publicationId = ForumComment::discussionPublicationId();
+        if ($publicationId === null) {
+            http_response_code(409);
+            $this->renderIndex([
+                'errors' => ['forum' => 'Ainda não há uma publicação ativa para receber comentários.'],
+                'oldComment' => $comment,
+            ]);
+            return;
+        }
+
+        ForumComment::create($publicationId, (int) $_SESSION['user_id'], $comment);
 
         header('Location: ' . url('forum/index#comentarios'));
         exit;
@@ -55,10 +65,12 @@ class ForumController extends Controller
     private function renderIndex(array $formData = []): void
     {
         $this->startSession();
+        $publicationId = ForumComment::discussionPublicationId();
 
         $this->render('forum/index', array_merge([
             'title' => 'Fórum',
-            'comments' => ForumComment::all(),
+            'comments' => $publicationId === null ? [] : ForumComment::all($publicationId),
+            'canComment' => $publicationId !== null,
             'isAuthenticated' => isset($_SESSION['user_id']),
             'userName' => $_SESSION['user_name'] ?? '',
             'csrf' => $this->csrfToken(),
