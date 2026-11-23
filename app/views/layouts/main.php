@@ -28,187 +28,104 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
 <body class="<?= $usesHomeTheme ? 'home-body' : ($isForum ? 'forum-body' : 'bg-light') ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
     <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-    <nav class="navbar navbar-expand-lg <?= $usesHomeTheme ? 'home-navbar navbar-light' : ($isForum ? 'forum-navbar navbar-light' : 'navbar-dark bg-primary') ?>">
-        <div class="<?= $usesHomeTheme ? 'home-navbar-container' : 'container' ?>">
-            <a class="navbar-brand" href="<?= url('home/index') ?>">entre<span>nós</span></a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#menu" aria-controls="menu" aria-expanded="false"
-                aria-label="Abrir menu">
-                <span class="navbar-toggler-icon"></span>
+    <nav class="navbar site-header home-navbar navbar-light">
+        <div class="home-navbar-container site-header-inner">
+            <button class="navbar-brand site-dashboard-trigger" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#site-dashboard"
+                aria-controls="site-dashboard" aria-label="Abrir painel do entrenós">
+                entre<span>nós</span>
             </button>
 
-            <div class="collapse navbar-collapse" id="menu">
-                <?php if ($isHome): ?>
-                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                        <li class="nav-item">
-                            <a class="nav-link home-nav-active" href="<?= url('home/index') ?>"><i class="bi bi-house" aria-hidden="true"></i> Início</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/index') ?>"><i class="bi bi-people" aria-hidden="true"></i> Comunidade</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('forum/index') ?>"><i class="bi bi-chat-square-heart" aria-hidden="true"></i> Fórum</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('central/index') ?>"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento</a>
-                        </li>
-                        <li class="nav-item home-nav-search-item">
-                            <div class="home-nav-search" role="search" aria-label="Busca no site">
-                                <i class="bi bi-search" aria-hidden="true"></i>
-                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
-                            </div>
-                        </li>
-                        <?php if ($isAuthenticated): ?>
-                            <li class="nav-item">
-                                <span class="nav-link">Olá, <?= e($_SESSION['user_name'] ?? '') ?></span>
-                            </li>
-                            <li class="nav-item">
-                                <form method="post" action="<?= url('auth/logout') ?>">
-                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                                    <button type="submit" class="nav-link home-quick-exit">Sair</button>
-                                </form>
-                            </li>
-                        <?php else: ?>
-                            <li class="nav-item">
-                                <a class="nav-link home-nav-login" href="<?= url('auth/login') ?>">Entrar</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link home-nav-register" href="<?= url('user/create') ?>">Criar conta</a>
-                            </li>
-                        <?php endif; ?>
-                        <li class="nav-item">
-                            <a class="nav-link home-quick-exit" href="https://www.google.com"
-                                onclick="window.location.replace(this.href); return false;"
-                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida</a>
-                        </li>
-                    </ul>
-                <?php elseif ($isForum): ?>
-                    <ul class="navbar-nav me-auto align-items-lg-center gap-lg-2">
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('home/index') ?>"><i class="bi bi-house" aria-hidden="true"></i> Início</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/index') ?>"><i class="bi bi-people" aria-hidden="true"></i> Comunidade</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link forum-nav-active" href="<?= url('forum/index') ?>" aria-current="page"><i class="bi bi-chat-square-heart" aria-hidden="true"></i> Fórum</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('central/index') ?>"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento</a>
-                        </li>
-                        <li class="nav-item home-nav-search-item">
-                            <div class="home-nav-search" role="search" aria-label="Busca no site">
-                                <i class="bi bi-search" aria-hidden="true"></i>
-                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
-                            </div>
-                        </li>
-                        <?php if ($isAuthenticated): ?>
-                            <li class="nav-item">
-                                <form method="post" action="<?= url('auth/logout') ?>">
-                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                                    <button type="submit" class="nav-link"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair</button>
-                                </form>
-                            </li>
-                        <?php else: ?>
-                            <li class="nav-item">
-                                <a class="nav-link" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta</a>
-                            </li>
-                        <?php endif; ?>
-                    </ul>
-                <?php elseif ($isCentral): ?>
-                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('home/index') ?>"><i class="bi bi-house" aria-hidden="true"></i> Página inicial</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link home-nav-active" href="<?= url('central/index') ?>" aria-current="page"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('central/index#direitos') ?>"><i class="bi bi-shield-check" aria-hidden="true"></i> Seus direitos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('central/index#atendimento-especializado') ?>"><i class="bi bi-hospital" aria-hidden="true"></i> Atendimento especializado</a>
-                        </li>
-                        <li class="nav-item home-nav-search-item">
-                            <div class="home-nav-search" role="search" aria-label="Busca no site">
-                                <i class="bi bi-search" aria-hidden="true"></i>
-                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link home-quick-exit" href="https://www.google.com"
-                                onclick="window.location.replace(this.href); return false;"
-                                aria-label="Sair rapidamente desta página" title="Saída rápida; isso não apaga o histórico do navegador"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida</a>
-                        </li>
-                    </ul>
-                <?php elseif ($isSignup): ?>
-                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Já tem conta? Entrar</a>
-                        </li>
-                        <li class="nav-item home-nav-search-item">
-                            <div class="home-nav-search" role="search" aria-label="Busca no site">
-                                <i class="bi bi-search" aria-hidden="true"></i>
-                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link home-quick-exit" href="https://www.google.com"
-                                onclick="window.location.replace(this.href); return false;"
-                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida</a>
-                        </li>
-                    </ul>
-                <?php elseif ($isLogin): ?>
-                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta</a>
-                        </li>
-                        <li class="nav-item home-nav-search-item">
-                            <div class="home-nav-search" role="search" aria-label="Busca no site">
-                                <i class="bi bi-search" aria-hidden="true"></i>
-                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link home-quick-exit" href="https://www.google.com"
-                                onclick="window.location.replace(this.href); return false;"
-                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida</a>
-                        </li>
-                    </ul>
+            <div class="site-search" role="search" aria-label="Busca no site">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
+            </div>
+
+            <div class="site-header-actions">
+                <?php if ($isAuthenticated): ?>
+                    <div class="site-profile">
+                        <i class="bi bi-person-circle" aria-hidden="true"></i>
+                        <span><?= e($_SESSION['user_name'] ?? '') ?></span>
+                    </div>
                 <?php else: ?>
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('forum/index') ?>"><i class="bi bi-chat-square-heart" aria-hidden="true"></i> Fórum</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/index') ?>"><i class="bi bi-people" aria-hidden="true"></i> Comunidade</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Novo usuário</a>
-                        </li>
-                        <li class="nav-item home-nav-search-item">
-                            <div class="home-nav-search" role="search" aria-label="Busca no site">
-                                <i class="bi bi-search" aria-hidden="true"></i>
-                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
-                            </div>
-                        </li>
-                        <?php if ($isAuthenticated): ?>
-                            <li class="nav-item">
-                                <form method="post" action="<?= url('auth/logout') ?>">
-                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                                    <button type="submit" class="nav-link"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair</button>
-                                </form>
-                            </li>
-                        <?php endif; ?>
-                    </ul>
+                    <a class="site-auth-link" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar</a>
+                    <a class="site-auth-link site-auth-register" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta</a>
                 <?php endif; ?>
             </div>
         </div>
     </nav>
+
+    <div class="offcanvas offcanvas-start site-dashboard" tabindex="-1" id="site-dashboard"
+        aria-labelledby="site-dashboard-title">
+        <div class="site-dashboard-header">
+            <div>
+                <p class="site-dashboard-kicker">ENTRENÓS</p>
+                <h2 id="site-dashboard-title">Seu espaço</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar painel"></button>
+        </div>
+
+        <div class="offcanvas-body site-dashboard-body">
+            <p class="site-dashboard-label">Navegação</p>
+            <nav class="site-dashboard-nav" aria-label="Navegação principal">
+                <a class="site-dashboard-link<?= $isHome ? ' is-active' : '' ?>" href="<?= url('home/index') ?>" data-bs-dismiss="offcanvas"<?= $isHome ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-house" aria-hidden="true"></i> Início
+                </a>
+                <a class="site-dashboard-link" href="<?= url('user/index') ?>" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-people" aria-hidden="true"></i> Comunidade
+                </a>
+                <a class="site-dashboard-link<?= $isForum ? ' is-active' : '' ?>" href="<?= url('forum/index') ?>" data-bs-dismiss="offcanvas"<?= $isForum ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-chat-square-heart" aria-hidden="true"></i> Fórum
+                </a>
+                <a class="site-dashboard-link<?= $isCentral ? ' is-active' : '' ?>" href="<?= url('central/index') ?>" data-bs-dismiss="offcanvas"<?= $isCentral ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento
+                </a>
+                <a class="site-dashboard-link" href="<?= url('home/index#apoio') ?>" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-telephone" aria-hidden="true"></i> Encontrar apoio
+                </a>
+                <?php if ($isCentral): ?>
+                    <a class="site-dashboard-link site-dashboard-sub-link" href="<?= url('central/index#direitos') ?>" data-bs-dismiss="offcanvas">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i> Seus direitos
+                    </a>
+                    <a class="site-dashboard-link site-dashboard-sub-link" href="<?= url('central/index#atendimento-especializado') ?>" data-bs-dismiss="offcanvas">
+                        <i class="bi bi-hospital" aria-hidden="true"></i> Atendimento especializado
+                    </a>
+                <?php endif; ?>
+            </nav>
+
+            <div class="site-dashboard-account">
+                <p class="site-dashboard-label">Conta</p>
+                <?php if ($isAuthenticated): ?>
+                    <div class="site-dashboard-user">
+                        <i class="bi bi-person-circle" aria-hidden="true"></i>
+                        <span><?= e($_SESSION['user_name'] ?? '') ?></span>
+                    </div>
+                    <form method="post" action="<?= url('auth/logout') ?>">
+                        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                        <button class="site-dashboard-logout" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair da conta</button>
+                    </form>
+                <?php else: ?>
+                    <div class="site-dashboard-auth-actions">
+                        <a class="site-dashboard-link" href="<?= url('auth/login') ?>" data-bs-dismiss="offcanvas">
+                            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar
+                        </a>
+                        <a class="site-dashboard-link" href="<?= url('user/create') ?>" data-bs-dismiss="offcanvas">
+                            <i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta
+                        </a>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <?php if ($isHome || $isCentral || $isSignup || $isLogin): ?>
+                <a class="site-dashboard-quick-exit" href="https://www.google.com"
+                    onclick="window.location.replace(this.href); return false;"
+                    data-bs-dismiss="offcanvas" aria-label="Sair rapidamente desta página"
+                    title="Saída rápida; isso não apaga o histórico do navegador">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
 
     <main id="conteudo-principal" class="<?= $isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : 'container py-4')))) ?>">
         <?= $content ?>
