@@ -6,8 +6,8 @@
             Se estiver vivendo uma situação difícil, você merece ser ouvida com respeito.
             Esta central reúne caminhos para buscar ajuda, no seu tempo e de acordo com o que for seguro para você.
         </p>
-        <a class="central-primary-link" href="#canais-oficiais">Ver canais oficiais de ajuda <span aria-hidden="true">↓</span></a>
-        <a class="central-primary-link" href="#atendimento-especializado">Como buscar atendimento <span aria-hidden="true">↓</span></a>
+        <a class="central-primary-link" href="#canais-oficiais"><i class="bi bi-telephone" aria-hidden="true"></i> Ver canais oficiais de ajuda</a>
+        <a class="central-primary-link" href="#atendimento-especializado"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Como buscar atendimento</a>
     </section>
 
     <section class="central-urgent" aria-labelledby="urgent-help-title">
@@ -18,12 +18,12 @@
                 Se for seguro, vá para um local onde se sinta protegida e avise alguém de confiança.
                 Você não precisa explicar ou decidir tudo neste momento.
             </p>
-            <a class="central-urgent-health" href="tel:192">Urgência de saúde: ligue 192 (SAMU) <span aria-hidden="true">↗</span></a>
+            <a class="central-urgent-health" href="tel:192"><i class="bi bi-hospital" aria-hidden="true"></i> Urgência de saúde: ligue 192 (SAMU)</a>
         </div>
         <a class="central-emergency-link" href="tel:190" aria-label="Ligar para o 190, emergência policial">
             <span class="central-number">190</span>
             <span>Emergência policial</span>
-            <span class="central-link-hint">Ligar agora <span aria-hidden="true">↗</span></span>
+            <span class="central-link-hint"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Ligar agora</span>
         </a>
     </section>
 
@@ -42,12 +42,12 @@
                     Oferece orientação sobre direitos e serviços da rede de atendimento, além de receber e encaminhar denúncias.
                     Atendimento gratuito, todos os dias, 24 horas.
                 </p>
-                <a href="tel:180">Ligar para o 180 <span aria-hidden="true">↗</span></a>
+                <a href="tel:180"><i class="bi bi-telephone" aria-hidden="true"></i> Ligar para o 180</a>
                 <a href="https://www.gov.br/mulheres/pt-br/ligue180" target="_blank" rel="noopener noreferrer">
-                    Informações no portal oficial <span aria-hidden="true">↗</span>
+                    <i class="bi bi-globe2" aria-hidden="true"></i> Informações no portal oficial
                 </a>
                 <a href="https://wa.me/556196100180" target="_blank" rel="noopener noreferrer">
-                    WhatsApp: (61) 9610-0180 <span aria-hidden="true">↗</span>
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp: (61) 9610-0180
                 </a>
                 <a href="mailto:central180@mulheres.gov.br">E-mail: central180@mulheres.gov.br</a>
             </div>
@@ -69,7 +69,7 @@
             </article>
         </div>
         <a class="central-network-link" href="https://www.gov.br/mulheres/pt-br/ligue180/painel-da-rede-de-atendimento" target="_blank" rel="noopener noreferrer">
-            Encontrar serviços da rede de atendimento no portal oficial <span aria-hidden="true">↗</span>
+            <i class="bi bi-geo-alt" aria-hidden="true"></i> Encontrar serviços da rede de atendimento no portal oficial
         </a>
         <p class="central-emergency-note">
             O Ligue 180 oferece orientação e encaminhamentos; em uma emergência ou perigo imediato, ligue 190.
@@ -109,7 +109,7 @@
             </article>
         </div>
         <a class="central-law-link" href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm" target="_blank" rel="noopener noreferrer">
-            Consulte o texto da Lei Maria da Penha no portal do Planalto <span aria-hidden="true">↗</span>
+            <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Consulte o texto da Lei Maria da Penha no portal do Planalto
         </a>
         <p class="central-emergency-note">Estas informações são gerais e não substituem orientação jurídica ou atendimento especializado.</p>
     </section>
@@ -146,7 +146,7 @@
                     Você também pode consultar o painel oficial.
                 </p>
                 <a href="https://www.gov.br/mulheres/pt-br/ligue180/painel-da-rede-de-atendimento" target="_blank" rel="noopener noreferrer">
-                    Consultar serviços por região <span aria-hidden="true">↗</span>
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i> Consultar serviços por região
                 </a>
             </article>
         </div>

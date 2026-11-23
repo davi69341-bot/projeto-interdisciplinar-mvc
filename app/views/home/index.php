@@ -8,8 +8,8 @@
                 compartilhar informação confiável e aproximar mulheres de caminhos de apoio.
             </p>
             <div class="home-hero-actions">
-                <a class="button button-dark" href="#feminicidio">Entenda o tema <span aria-hidden="true">↓</span></a>
-                <a class="home-text-link" href="#apoio">Encontrar ajuda agora</a>
+                <a class="button button-dark" href="#feminicidio"><i class="bi bi-book" aria-hidden="true"></i> Entenda o tema</a>
+                <a class="home-text-link" href="#apoio"><i class="bi bi-life-preserver" aria-hidden="true"></i> Encontrar ajuda agora</a>
             </div>
             <p class="home-hero-note"><span aria-hidden="true">✦</span> Um espaço pensado para escutar sem julgar.</p>
         </div>
@@ -74,7 +74,7 @@
                     </div>
                 </div>
                 <a class="home-text-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm">
-                    Consultar a Lei 14.994/2024 <span aria-hidden="true">↗</span>
+                    <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Consultar a Lei 14.994/2024
                 </a>
             </div>
         </div>
@@ -89,7 +89,7 @@
                 A página do fórum já está disponível para conhecer alguns temas; publicações e comentários
                 ainda não estão habilitados.
             </p>
-            <a class="button button-light" href="<?= url('forum/index') ?>">Acessar o fórum <span aria-hidden="true">→</span></a>
+            <a class="button button-light" href="<?= url('forum/index') ?>"><i class="bi bi-chat-heart" aria-hidden="true"></i> Acessar o fórum</a>
         </div>
         <div class="forum-preview" aria-label="Prévia do futuro fórum">
             <div class="forum-preview-header">
@@ -124,7 +124,7 @@
                 <p>Conteúdo para orientar, sem substituir atendimento especializado ou impor decisões.</p>
             </article>
             <article class="value-card">
-                <span class="value-icon" aria-hidden="true">↗</span>
+                <span class="value-icon" aria-hidden="true"><i class="bi bi-signpost-2"></i></span>
                 <h3>Mais caminhos de apoio</h3>
                 <p>Conhecer serviços e direitos pode ajudar cada mulher a encontrar o próximo passo possível.</p>
             </article>
@@ -141,15 +141,15 @@
             <a class="urgent-resource urgent-resource-featured" href="tel:180">
                 <span class="resource-number">180</span>
                 <span><strong>Central de Atendimento à Mulher</strong><small>Orientação e denúncia, gratuita e disponível 24 horas.</small></span>
-                <span class="resource-arrow" aria-hidden="true">↗</span>
+                <span class="resource-arrow" aria-hidden="true"><i class="bi bi-telephone"></i></span>
             </a>
             <a class="urgent-resource" href="tel:190">
                 <span class="resource-number">190</span>
                 <span><strong>Emergência policial</strong><small>Se houver perigo imediato, ligue para a Polícia Militar.</small></span>
-                <span class="resource-arrow" aria-hidden="true">↗</span>
+                <span class="resource-arrow" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
             </a>
             <a class="urgent-more" href="https://www.gov.br/mulheres/pt-br/ligue180">
-                Conheça o Ligue 180 no portal oficial <span aria-hidden="true">↗</span>
+                <i class="bi bi-link-45deg" aria-hidden="true"></i> Conheça o Ligue 180 no portal oficial
             </a>
         </div>
     </section>

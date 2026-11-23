@@ -43,7 +43,6 @@
                         <p>Controle, ameaças e isolamento também são formas de violência. Reconhecer esses sinais pode ser um primeiro passo.</p>
                         <span class="forum-topic-prompt"><span aria-hidden="true">✳</span> Tema para reflexão</span>
                     </div>
-                    <span class="forum-topic-arrow" aria-hidden="true">↗</span>
                 </article>
 
                 <article class="forum-topic-card forum-topic-card-lilac">
@@ -54,7 +53,6 @@
                         <p>Escutar, acreditar e respeitar o tempo de cada pessoa pode fazer diferença na construção de caminhos possíveis.</p>
                         <span class="forum-topic-prompt"><span aria-hidden="true">✳</span> Tema para reflexão</span>
                     </div>
-                    <span class="forum-topic-arrow" aria-hidden="true">↗</span>
                 </article>
 
                 <article class="forum-topic-card forum-topic-card-sand">
@@ -65,7 +63,6 @@
                         <p>Conhecer serviços de atendimento e informações confiáveis ajuda a encontrar apoio de forma segura.</p>
                         <span class="forum-topic-prompt"><span aria-hidden="true">✳</span> Tema para reflexão</span>
                     </div>
-                    <span class="forum-topic-arrow" aria-hidden="true">↗</span>
                 </article>
             </div>
         </section>
@@ -95,7 +92,7 @@
                     <strong>Precisa de apoio?</strong>
                     <small>Central de Atendimento à Mulher · gratuita, 24 horas</small>
                 </span>
-                <span class="forum-help-arrow" aria-hidden="true">↗</span>
+                <span class="forum-help-arrow" aria-hidden="true"><i class="bi bi-telephone"></i></span>
             </a>
         </aside>
     </div>
@@ -162,7 +159,7 @@
                                 placeholder="Compartilhe uma reflexão ou palavra de apoio..."><?= e($oldComment) ?></textarea>
                             <div class="forum-comment-form-footer">
                                 <span>Até 2.000 caracteres</span>
-                                <button type="submit">Publicar comentário <span aria-hidden="true">→</span></button>
+                                <button type="submit"><i class="bi bi-send" aria-hidden="true"></i> Publicar comentário</button>
                             </div>
                         </form>
                     <?php else: ?>
@@ -172,7 +169,7 @@
                     <p class="forum-comment-login-copy">
                         Entre na sua conta para participar da conversa. Ainda não tem uma conta?
                     </p>
-                    <a class="forum-comment-login-button" href="<?= url('auth/login') ?>">Entrar para comentar <span aria-hidden="true">→</span></a>
+                    <a class="forum-comment-login-button" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar para comentar</a>
                     <a class="forum-comment-signup" href="<?= url('user/create') ?>">Criar uma conta</a>
                 <?php endif; ?>
             </aside>
@@ -180,7 +177,7 @@
     </section>
 
     <div class="forum-back-link">
-        <a href="<?= url('home/index') ?>"><span aria-hidden="true">←</span> Voltar para a página inicial</a>
+        <a href="<?= url('home/index') ?>"><i class="bi bi-house" aria-hidden="true"></i> Voltar para a página inicial</a>
         <span>Informação, acolhimento e caminhos de apoio.</span>
     </div>
 </div>

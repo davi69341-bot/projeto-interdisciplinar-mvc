@@ -38,6 +38,22 @@
             <button type="submit" class="login-submit">Entrar na comunidade</button>
         </form>
 
+        <section class="social-auth" aria-labelledby="login-social-title">
+            <h3 id="login-social-title" class="social-auth-title">Ou entre com</h3>
+            <div class="social-auth-options">
+                <button class="social-auth-button social-auth-twitter" type="button" disabled>
+                    <i class="bi bi-twitter-x" aria-hidden="true"></i> Twitter
+                </button>
+                <button class="social-auth-button social-auth-google" type="button" disabled>
+                    <i class="bi bi-google" aria-hidden="true"></i> Google
+                </button>
+                <button class="social-auth-button social-auth-facebook" type="button" disabled>
+                    <i class="bi bi-facebook" aria-hidden="true"></i> Facebook
+                </button>
+            </div>
+            <p class="social-auth-note">Opções ilustrativas; o acesso por redes sociais ainda não está disponível.</p>
+        </section>
+
         <p class="login-signup">Ainda não tem uma conta? <a href="<?= url('user/create') ?>">Criar conta</a></p>
     </div>
 </section>

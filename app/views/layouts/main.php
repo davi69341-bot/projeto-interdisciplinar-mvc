@@ -19,6 +19,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
 
     <!-- Bootstrap 5.3 (CSS) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <!-- O Nosso CSS depois do Bootstrap, para poder sobrescrever -->
     <link rel="stylesheet" href="<?= asset('css/estilo.css') ?>">
@@ -41,19 +42,19 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                 <?php if ($isHome): ?>
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                         <li class="nav-item">
-                            <a class="nav-link home-nav-active" href="<?= url('home/index') ?>">Início</a>
+                            <a class="nav-link home-nav-active" href="<?= url('home/index') ?>"><i class="bi bi-house" aria-hidden="true"></i> Início</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/index') ?>">Comunidade</a>
+                            <a class="nav-link" href="<?= url('user/index') ?>"><i class="bi bi-people" aria-hidden="true"></i> Comunidade</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('forum/index') ?>">Fórum</a>
+                            <a class="nav-link" href="<?= url('forum/index') ?>"><i class="bi bi-chat-square-heart" aria-hidden="true"></i> Fórum</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('central/index') ?>">Central de acolhimento</a>
+                            <a class="nav-link" href="<?= url('central/index') ?>"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#apoio">Encontrar apoio</a>
+                            <a class="nav-link" href="#apoio"><i class="bi bi-telephone" aria-hidden="true"></i> Encontrar apoio</a>
                         </li>
                         <?php if ($isAuthenticated): ?>
                             <li class="nav-item">
@@ -76,7 +77,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
                                 onclick="window.location.replace(this.href); return false;"
-                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página">Saída rápida <span aria-hidden="true">↗</span></a>
+                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida</a>
                         </li>
                     </ul>
                 <?php elseif ($isCentral): ?>
@@ -96,7 +97,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
                                 onclick="window.location.replace(this.href); return false;"
-                                aria-label="Sair rapidamente desta página" title="Saída rápida; isso não apaga o histórico do navegador">Saída rápida <span aria-hidden="true">↗</span></a>
+                                aria-label="Sair rapidamente desta página" title="Saída rápida; isso não apaga o histórico do navegador"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida</a>
                         </li>
                     </ul>
                 <?php elseif ($isSignup): ?>
@@ -107,7 +108,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
                                 onclick="window.location.replace(this.href); return false;"
-                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página">Saída rápida <span aria-hidden="true">↗</span></a>
+                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida</a>
                         </li>
                     </ul>
                 <?php elseif ($isLogin): ?>
@@ -118,7 +119,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
                                 onclick="window.location.replace(this.href); return false;"
-                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página">Saída rápida <span aria-hidden="true">↗</span></a>
+                                aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida</a>
                         </li>
                     </ul>
                 <?php else: ?>
@@ -168,14 +169,14 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                 <h2>Precisa de apoio?</h2>
                 <a href="tel:180">Ligue 180 · Central da Mulher</a>
                 <a href="tel:190">Ligue 190 · Emergência</a>
-                <a href="https://www.gov.br/mulheres/pt-br/ligue180">Informações oficiais do Ligue 180 ↗</a>
-                <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm">Lei 14.994/2024 ↗</a>
+                <a href="https://www.gov.br/mulheres/pt-br/ligue180"><i class="bi bi-link-45deg" aria-hidden="true"></i> Informações oficiais do Ligue 180</a>
+                <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm"><i class="bi bi-link-45deg" aria-hidden="true"></i> Lei 14.994/2024</a>
             </div>
         </div>
         <div class="footer-bottom">
             <span>© <?= date('Y') ?> entrenós · Projeto acadêmico</span>
             <span>Este site não substitui serviços profissionais ou de emergência.</span>
-            <a class="footer-top-link" href="#conteudo-principal">Voltar ao início ↑</a>
+            <a class="footer-top-link" href="#conteudo-principal"><i class="bi bi-arrow-up" aria-hidden="true"></i> Voltar ao início</a>
         </div>
     </footer>
 

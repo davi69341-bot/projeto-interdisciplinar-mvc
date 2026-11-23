@@ -69,5 +69,21 @@
                 <a class="signup-cancel" href="<?= url('auth/login') ?>">Já tenho cadastro</a>
             </div>
         </form>
+
+        <section class="social-auth" aria-labelledby="signup-social-title">
+            <h3 id="signup-social-title" class="social-auth-title">Ou cadastre-se com</h3>
+            <div class="social-auth-options">
+                <button class="social-auth-button social-auth-twitter" type="button" disabled>
+                    <i class="bi bi-twitter-x" aria-hidden="true"></i> Twitter
+                </button>
+                <button class="social-auth-button social-auth-google" type="button" disabled>
+                    <i class="bi bi-google" aria-hidden="true"></i> Google
+                </button>
+                <button class="social-auth-button social-auth-facebook" type="button" disabled>
+                    <i class="bi bi-facebook" aria-hidden="true"></i> Facebook
+                </button>
+            </div>
+            <p class="social-auth-note">Opções ilustrativas; o cadastro por redes sociais ainda não está disponível.</p>
+        </section>
     </div>
 </section>

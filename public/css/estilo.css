@@ -437,7 +437,10 @@ body {
 
 .signup-main {
   width: min(100% - 48px, 1120px);
-  padding-top: 54px;
+}
+
+.home-main.signup-main {
+  padding-top: 40px;
 }
 
 .signup-page {
@@ -622,6 +625,67 @@ body {
 .signup-cancel:hover {
   color: #b94f68;
   text-decoration: underline;
+}
+
+.social-auth {
+  margin-top: 25px;
+  border-top: 1px solid #eee8e4;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.social-auth-title {
+  margin: 0 0 14px;
+  color: #766d74;
+  font-family: Arial, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+
+.social-auth-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.social-auth-button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e8dfda;
+  border-radius: 3px;
+  background: #fff;
+  color: #514950;
+  font-family: Arial, sans-serif;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.social-auth-button:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.social-auth-twitter i {
+  color: #141414;
+}
+
+.social-auth-google i {
+  color: #4285f4;
+}
+
+.social-auth-facebook i {
+  color: #1877f2;
+}
+
+.social-auth-note {
+  margin: 12px 0 0;
+  color: #8a8188;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.45;
 }
 
 .login-body {
@@ -2236,8 +2300,8 @@ html.site-motion .support-section.is-visible > h2::after {
   min-height: 48px;
 }
 
-.home-hero-note {
-  margin: 24px 0 0;
+.home-page .home-hero-note {
+  margin: 16px 0 0;
   color: #827982;
   font-family: Arial, sans-serif;
   font-size: 0.84rem;
@@ -2845,6 +2909,10 @@ html.site-motion .support-section.is-visible > h2::after {
 .footer-top-link {
   flex-shrink: 0;
   color: #e899a7;
+}
+
+.bi {
+  vertical-align: -0.08em;
 }
 
 .home-body .home-navbar {
