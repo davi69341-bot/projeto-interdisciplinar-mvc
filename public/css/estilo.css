@@ -3131,6 +3131,69 @@ html.site-motion .support-section.is-visible > h2::after {
   font-size: 0.9rem;
 }
 
+.central-network-grid,
+.central-rights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.central-network-card,
+.central-right-card {
+  border: 1px solid #eee5e0;
+  border-radius: 16px;
+  background: #fff;
+  padding: 22px;
+}
+
+.central-network-card h3,
+.central-right-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.central-network-card p,
+.central-right-card p {
+  margin-bottom: 0;
+  color: var(--central-muted);
+  line-height: 1.7;
+}
+
+.central-network-link,
+.central-law-link {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--central-accent);
+  font-weight: 700;
+  line-height: 1.6;
+  text-underline-offset: 3px;
+}
+
+.central-rights {
+  padding-top: 68px;
+}
+
+.central-rights-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.central-right-number {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--central-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 991.98px) {
+  .central-rights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 767.98px) {
   .central-main {
     width: min(100% - 32px, 560px);
@@ -3167,5 +3230,14 @@ html.site-motion .support-section.is-visible > h2::after {
     grid-template-columns: 1fr;
     gap: 8px;
     padding: 22px;
+  }
+
+  .central-network-grid,
+  .central-rights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .central-rights {
+    padding-top: 48px;
   }
 }
