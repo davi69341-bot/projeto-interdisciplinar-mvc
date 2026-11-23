@@ -53,8 +53,11 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                         <li class="nav-item">
                             <a class="nav-link" href="<?= url('central/index') ?>"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#apoio"><i class="bi bi-telephone" aria-hidden="true"></i> Encontrar apoio</a>
+                        <li class="nav-item home-nav-search-item">
+                            <div class="home-nav-search" role="search" aria-label="Busca no site">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
+                            </div>
                         </li>
                         <?php if ($isAuthenticated): ?>
                             <li class="nav-item">
@@ -79,6 +82,36 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                                 onclick="window.location.replace(this.href); return false;"
                                 aria-label="Sair rapidamente desta página" title="Sair rapidamente desta página"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida</a>
                         </li>
+                    </ul>
+                <?php elseif ($isForum): ?>
+                    <ul class="navbar-nav me-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= url('home/index') ?>"><i class="bi bi-house" aria-hidden="true"></i> Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= url('user/index') ?>"><i class="bi bi-people" aria-hidden="true"></i> Comunidade</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link forum-nav-active" href="<?= url('forum/index') ?>" aria-current="page"><i class="bi bi-chat-square-heart" aria-hidden="true"></i> Fórum</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= url('central/index') ?>"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento</a>
+                        </li>
+                        <?php if ($isAuthenticated): ?>
+                            <li class="nav-item">
+                                <form method="post" action="<?= url('auth/logout') ?>">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <button type="submit" class="nav-link"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair</button>
+                                </form>
+                            </li>
+                        <?php else: ?>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta</a>
+                            </li>
+                        <?php endif; ?>
                     </ul>
                 <?php elseif ($isCentral): ?>
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
@@ -125,19 +158,19 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                 <?php else: ?>
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('forum/index') ?>">Fórum</a>
+                            <a class="nav-link" href="<?= url('forum/index') ?>"><i class="bi bi-chat-square-heart" aria-hidden="true"></i> Fórum</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/index') ?>">Comunidade</a>
+                            <a class="nav-link" href="<?= url('user/index') ?>"><i class="bi bi-people" aria-hidden="true"></i> Comunidade</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/create') ?>">Novo usuário</a>
+                            <a class="nav-link" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Novo usuário</a>
                         </li>
                         <?php if ($isAuthenticated): ?>
                             <li class="nav-item">
                                 <form method="post" action="<?= url('auth/logout') ?>">
                                     <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                                    <button type="submit" class="nav-link">Sair</button>
+                                    <button type="submit" class="nav-link"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair</button>
                                 </form>
                             </li>
                         <?php endif; ?>

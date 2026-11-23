@@ -36,7 +36,7 @@
 
             <div class="forum-topic-list">
                 <article class="forum-topic-card forum-topic-card-rose">
-                    <span class="forum-topic-icon" aria-hidden="true">01</span>
+                    <span class="forum-topic-icon" aria-hidden="true"><i class="bi bi-shield-exclamation"></i></span>
                     <div class="forum-topic-copy">
                         <span class="forum-topic-category">Informação</span>
                         <h3>Como reconhecer sinais de uma relação abusiva?</h3>
@@ -46,7 +46,7 @@
                 </article>
 
                 <article class="forum-topic-card forum-topic-card-lilac">
-                    <span class="forum-topic-icon" aria-hidden="true">02</span>
+                    <span class="forum-topic-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
                     <div class="forum-topic-copy">
                         <span class="forum-topic-category">Rede de apoio</span>
                         <h3>Como apoiar alguém sem julgar?</h3>
@@ -56,7 +56,7 @@
                 </article>
 
                 <article class="forum-topic-card forum-topic-card-sand">
-                    <span class="forum-topic-icon" aria-hidden="true">03</span>
+                    <span class="forum-topic-icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
                     <div class="forum-topic-copy">
                         <span class="forum-topic-category">Direitos e serviços</span>
                         <h3>Onde buscar orientação e ajuda?</h3>
