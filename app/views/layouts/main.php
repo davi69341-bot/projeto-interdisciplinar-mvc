@@ -97,6 +97,12 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                         <li class="nav-item">
                             <a class="nav-link" href="<?= url('central/index') ?>"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento</a>
                         </li>
+                        <li class="nav-item home-nav-search-item">
+                            <div class="home-nav-search" role="search" aria-label="Busca no site">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
+                            </div>
+                        </li>
                         <?php if ($isAuthenticated): ?>
                             <li class="nav-item">
                                 <form method="post" action="<?= url('auth/logout') ?>">
@@ -116,16 +122,22 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                 <?php elseif ($isCentral): ?>
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('home/index') ?>">Página inicial</a>
+                            <a class="nav-link" href="<?= url('home/index') ?>"><i class="bi bi-house" aria-hidden="true"></i> Página inicial</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link home-nav-active" href="<?= url('central/index') ?>" aria-current="page">Central de acolhimento</a>
+                            <a class="nav-link home-nav-active" href="<?= url('central/index') ?>" aria-current="page"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('central/index#direitos') ?>">Seus direitos</a>
+                            <a class="nav-link" href="<?= url('central/index#direitos') ?>"><i class="bi bi-shield-check" aria-hidden="true"></i> Seus direitos</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('central/index#atendimento-especializado') ?>">Atendimento especializado</a>
+                            <a class="nav-link" href="<?= url('central/index#atendimento-especializado') ?>"><i class="bi bi-hospital" aria-hidden="true"></i> Atendimento especializado</a>
+                        </li>
+                        <li class="nav-item home-nav-search-item">
+                            <div class="home-nav-search" role="search" aria-label="Busca no site">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
+                            </div>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
@@ -136,7 +148,13 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                 <?php elseif ($isSignup): ?>
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('auth/login') ?>">Já tem conta? Entrar</a>
+                            <a class="nav-link" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Já tem conta? Entrar</a>
+                        </li>
+                        <li class="nav-item home-nav-search-item">
+                            <div class="home-nav-search" role="search" aria-label="Busca no site">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
+                            </div>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
@@ -147,7 +165,13 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                 <?php elseif ($isLogin): ?>
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= url('user/create') ?>">Criar conta</a>
+                            <a class="nav-link" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta</a>
+                        </li>
+                        <li class="nav-item home-nav-search-item">
+                            <div class="home-nav-search" role="search" aria-label="Busca no site">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
+                            </div>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
@@ -165,6 +189,12 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Novo usuário</a>
+                        </li>
+                        <li class="nav-item home-nav-search-item">
+                            <div class="home-nav-search" role="search" aria-label="Busca no site">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
+                            </div>
                         </li>
                         <?php if ($isAuthenticated): ?>
                             <li class="nav-item">
