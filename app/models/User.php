@@ -11,7 +11,7 @@ class User
         return Database::connect()
             ->query(
                 'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
-                        email, cpf, data_nascimento AS birth_date
+                        email
                  FROM usuario
                  ORDER BY nome'
             )
@@ -22,7 +22,7 @@ class User
     {
         $stmt = Database::connect()->prepare(
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
-                    email, cpf, data_nascimento AS birth_date
+                    email
              FROM usuario
              WHERE id_usuario = ?'
         );
@@ -34,21 +34,6 @@ class User
     {
         $sql = 'SELECT 1 FROM usuario WHERE email = ?';
         $params = [$email];
-
-        if ($ignoreId !== null) {
-            $sql .= ' AND id_usuario <> ?';
-            $params[] = $ignoreId;
-        }
-
-        $stmt = Database::connect()->prepare($sql);
-        $stmt->execute($params);
-        return (bool) $stmt->fetchColumn();
-    }
-
-    public static function cpfExists(string $cpf, ?int $ignoreId = null): bool
-    {
-        $sql = 'SELECT 1 FROM usuario WHERE cpf = ?';
-        $params = [$cpf];
 
         if ($ignoreId !== null) {
             $sql .= ' AND id_usuario <> ?';
@@ -76,15 +61,13 @@ class User
     public static function create(array $data): int
     {
         $stmt = Database::connect()->prepare(
-            'INSERT INTO usuario (nome, sobrenome, email, cpf, data_nascimento, senha_hash)
-             VALUES (?, ?, ?, ?, ?, ?)'
+            'INSERT INTO usuario (nome, sobrenome, email, senha_hash)
+             VALUES (?, ?, ?, ?)'
         );
         $stmt->execute([
             $data['name'],
             $data['last_name'],
             $data['email'],
-            $data['cpf'],
-            $data['birth_date'],
             $data['password_hash'],
         ]);
         return (int) Database::connect()->lastInsertId();
@@ -94,15 +77,13 @@ class User
     {
         $stmt = Database::connect()->prepare(
             'UPDATE usuario
-             SET nome = ?, sobrenome = ?, email = ?, cpf = ?, data_nascimento = ?
+             SET nome = ?, sobrenome = ?, email = ?
              WHERE id_usuario = ?'
         );
         return $stmt->execute([
             $data['name'],
             $data['last_name'],
             $data['email'],
-            $data['cpf'],
-            $data['birth_date'],
             $id,
         ]);
     }

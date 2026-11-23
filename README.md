@@ -4,22 +4,37 @@ Projeto Interdisciplinar – IFBaiano, Campus Guanambi. Sistema web em PHP (POO,
 
 ## Banco de dados
 
-O PHP usa o esquema `meu_mvc`: `usuario` para contas, `publicacao` para tópicos,
-`categoria` para categorias e `comentario` para respostas. O cadastro e o login
-usam `usuario.senha_hash`; as telas mantêm nomes de campos independentes dos
-nomes físicos do banco.
+O esquema `meu_mvc` é definido em [`database/schema.sql`](database/schema.sql) e
+contém `usuario`, `categoria`, `publicacao`, `comentario` e `denuncia`. O arquivo
+também insere as seis categorias iniciais. Os dados de cadastro são nome,
+sobrenome, e-mail e senha; a senha é armazenada em `usuario.senha_hash`.
 
-Configure a conexão em `config/database.php`. Também é possível informar
-`DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` e `DB_CHARSET` no ambiente do PHP;
-quando definidos, esses valores substituem a configuração do arquivo.
-O usuário MySQL precisa de permissões de leitura e gravação no esquema `meu_mvc`.
+### Criar o banco
 
-Os scripts `database/001_add_password_hash.sql` e
-`database/002_create_forum_comments.sql` pertencem ao esquema antigo (`users` e
-`forum_comments`) e não devem ser aplicados ao esquema atual. Os comentários do
-fórum são vinculados a uma publicação ativa da categoria `acolhimento`; se ainda
-não existir uma, a página continua acessível, mas a publicação de comentários
-fica indisponível até que um tópico ativo seja cadastrado.
+1. Inicie o MySQL pelo XAMPP.
+2. No Prompt de Comando, a partir da pasta do projeto, importe o script:
+
+   ```bat
+   C:\xampp\mysql\bin\mysql.exe --default-character-set=utf8mb4 -u root -p < database\schema.sql
+   ```
+
+   O script cria o banco `meu_mvc`, as cinco tabelas e as categorias. Se o
+   usuário `root` não tiver senha, remova `-p`.
+3. Configure `host`, `name`, `user` e `pass` em `config/database.php`. O usuário
+   configurado precisa de permissões de leitura e gravação no banco `meu_mvc`.
+   Também é possível usar `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` e
+   `DB_CHARSET` no ambiente do PHP; quando definidos, substituem os valores do
+   arquivo.
+
+Esse script é para criar uma instalação nova. Em um banco existente, faça
+backup antes de qualquer alteração; `CREATE TABLE IF NOT EXISTS` não migra
+tabelas que já existam. Em bancos antigos, `cpf` e `data_nascimento` podem
+continuar como colunas extras; o site não as utiliza.
+
+Comentários do fórum são vinculados a uma publicação ativa da categoria
+`acolhimento`. Se ainda não houver uma, a página continua acessível, mas a
+publicação de comentários fica indisponível até que um tópico ativo seja
+cadastrado.
 
 
 ## Integrantes e Divisão de Tarefas

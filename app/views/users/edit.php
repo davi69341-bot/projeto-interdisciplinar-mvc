@@ -32,22 +32,6 @@
                         <div class="invalid-feedback"><?= e($errors['email'] ?? '') ?></div>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="cpf" class="form-label">CPF</label>
-                        <input id="cpf" name="cpf" maxlength="14" placeholder="000.000.000-00"
-                            class="form-control <?= isset($errors['cpf']) ? 'is-invalid' : '' ?>"
-                            value="<?= e(format_cpf($old['cpf'] ?? '')) ?>">
-                        <div class="invalid-feedback"><?= e($errors['cpf'] ?? '') ?></div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="birth_date" class="form-label">Data de nascimento</label>
-                        <input id="birth_date" type="date" name="birth_date"
-                            class="form-control <?= isset($errors['birth_date']) ? 'is-invalid' : '' ?>"
-                            value="<?= e($old['birth_date'] ?? '') ?>">
-                        <div class="invalid-feedback"><?= e($errors['birth_date'] ?? '') ?></div>
-                    </div>
-
                     <button type="submit" class="btn btn-primary">Salvar alterações</button>
                     <a class="btn btn-outline-secondary" href="<?= url('user/index') ?>">Cancelar</a>
                 </form>

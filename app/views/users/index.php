@@ -13,8 +13,6 @@
                 <tr>
                     <th>Nome completo</th>
                     <th>E-mail</th>
-                    <th>CPF</th>
-                    <th>Nascimento</th>
                     <th class="text-end">Ações</th>
                 </tr>
             </thead>
@@ -23,8 +21,6 @@
                     <tr>
                         <td><?= e($u['name'] . ' ' . $u['last_name']) ?></td>
                         <td><?= e($u['email']) ?></td>
-                        <td><?= e(format_cpf($u['cpf'])) ?></td>
-                        <td><?= e(format_date($u['birth_date'])) ?></td>
                         <td class="text-end">
                             <a class="btn btn-sm btn-outline-secondary"
                                 href="<?= url('user/show/' . (int) $u['id']) ?>">Ver</a>

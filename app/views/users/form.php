@@ -41,22 +41,6 @@
                 </div>
 
                 <div class="signup-field">
-                    <label for="cpf" class="form-label">CPF</label>
-                    <input id="cpf" name="cpf" maxlength="14" placeholder="000.000.000-00"
-                        class="form-control <?= isset($errors['cpf']) ? 'is-invalid' : '' ?>"
-                        value="<?= e(format_cpf($old['cpf'] ?? '')) ?>">
-                    <div class="invalid-feedback"><?= e($errors['cpf'] ?? '') ?></div>
-                </div>
-
-                <div class="signup-field">
-                    <label for="birth_date" class="form-label">Data de nascimento</label>
-                    <input id="birth_date" type="date" name="birth_date"
-                        class="form-control <?= isset($errors['birth_date']) ? 'is-invalid' : '' ?>"
-                        value="<?= e($old['birth_date'] ?? '') ?>">
-                    <div class="invalid-feedback"><?= e($errors['birth_date'] ?? '') ?></div>
-                </div>
-
-                <div class="signup-field">
                     <label for="password" class="form-label">Senha</label>
                     <input id="password" type="password" name="password" autocomplete="new-password"
                         minlength="8" maxlength="72" required

@@ -197,8 +197,6 @@ class UserController extends Controller
             'name' => trim($_POST['name'] ?? ''),
             'last_name' => trim($_POST['last_name'] ?? ''),
             'email' => trim($_POST['email'] ?? ''),
-            'cpf' => preg_replace('/\D/', '', $_POST['cpf'] ?? ''),
-            'birth_date' => trim($_POST['birth_date'] ?? ''),
         ];
     }
 
@@ -235,10 +233,6 @@ class UserController extends Controller
 
         if (!isset($errors['email']) && User::emailExists($input['email'], $ignoreId)) {
             $errors['email'] = 'Este e-mail já está cadastrado.';
-        }
-
-        if (!isset($errors['cpf']) && User::cpfExists($input['cpf'], $ignoreId)) {
-            $errors['cpf'] = 'Este CPF já está cadastrado.';
         }
 
         return $errors;
