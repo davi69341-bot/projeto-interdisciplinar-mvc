@@ -3049,11 +3049,20 @@ html.site-motion .support-section.is-visible > h2::after {
   letter-spacing: -0.035em;
 }
 
-.central-urgent-copy > p:last-child {
+.central-urgent-description {
   max-width: 660px;
   margin-bottom: 0;
   color: #76565a;
   line-height: 1.7;
+}
+
+.central-urgent-health {
+  display: inline-flex;
+  gap: 7px;
+  margin-top: 15px;
+  color: #832f42;
+  font-weight: 700;
+  text-underline-offset: 3px;
 }
 
 .central-emergency-link {
@@ -3188,8 +3197,61 @@ html.site-motion .support-section.is-visible > h2::after {
   letter-spacing: 0.12em;
 }
 
+.central-specialized {
+  padding-top: 68px;
+}
+
+.central-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.central-service-card,
+.central-first-visit {
+  border: 1px solid #eee5e0;
+  border-radius: 16px;
+  background: #fff;
+  padding: 22px;
+}
+
+.central-service-card h3,
+.central-first-visit h3 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.central-service-card p,
+.central-first-visit li {
+  color: var(--central-muted);
+  line-height: 1.7;
+}
+
+.central-service-card p {
+  margin-bottom: 12px;
+}
+
+.central-service-card a {
+  color: var(--central-accent);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.central-first-visit {
+  margin-top: 20px;
+  background: #f8f4f1;
+}
+
+.central-first-visit ul {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}
+
 @media (max-width: 991.98px) {
-  .central-rights-grid {
+  .central-rights-grid,
+  .central-service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -3233,11 +3295,13 @@ html.site-motion .support-section.is-visible > h2::after {
   }
 
   .central-network-grid,
-  .central-rights-grid {
+  .central-rights-grid,
+  .central-service-grid {
     grid-template-columns: 1fr;
   }
 
-  .central-rights {
+  .central-rights,
+  .central-specialized {
     padding-top: 48px;
   }
 }

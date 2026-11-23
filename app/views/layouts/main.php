@@ -91,6 +91,9 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                             <a class="nav-link" href="<?= url('central/index#direitos') ?>">Seus direitos</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link" href="<?= url('central/index#atendimento-especializado') ?>">Atendimento especializado</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link home-quick-exit" href="https://www.google.com"
                                 onclick="window.location.replace(this.href); return false;"
                                 aria-label="Sair rapidamente desta página" title="Saída rápida; isso não apaga o histórico do navegador">Saída rápida <span aria-hidden="true">↗</span></a>

@@ -7,16 +7,18 @@
             Esta central reúne caminhos para buscar ajuda, no seu tempo e de acordo com o que for seguro para você.
         </p>
         <a class="central-primary-link" href="#canais-oficiais">Ver canais oficiais de ajuda <span aria-hidden="true">↓</span></a>
+        <a class="central-primary-link" href="#atendimento-especializado">Como buscar atendimento <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="central-urgent" aria-labelledby="urgent-help-title">
         <div class="central-urgent-copy">
             <p class="central-eyebrow">Se você precisa de ajuda agora</p>
             <h2 id="urgent-help-title">Em perigo imediato, ligue 190.</h2>
-            <p>
+            <p class="central-urgent-description">
                 Se for seguro, vá para um local onde se sinta protegida e avise alguém de confiança.
                 Você não precisa explicar ou decidir tudo neste momento.
             </p>
+            <a class="central-urgent-health" href="tel:192">Urgência de saúde: ligue 192 (SAMU) <span aria-hidden="true">↗</span></a>
         </div>
         <a class="central-emergency-link" href="tel:190" aria-label="Ligar para o 190, emergência policial">
             <span class="central-number">190</span>
@@ -110,5 +112,53 @@
             Consulte o texto da Lei Maria da Penha no portal do Planalto <span aria-hidden="true">↗</span>
         </a>
         <p class="central-emergency-note">Estas informações são gerais e não substituem orientação jurídica ou atendimento especializado.</p>
+    </section>
+
+    <section class="central-specialized" id="atendimento-especializado" aria-labelledby="specialized-title">
+        <div class="central-section-heading">
+            <p class="central-eyebrow">Você pode começar pelo próximo passo possível</p>
+            <h2 id="specialized-title">Como buscar atendimento especializado.</h2>
+            <p>Não é preciso saber tudo de antemão. Escolha um serviço que faça sentido para sua necessidade ou peça ajuda para encontrar um.</p>
+        </div>
+
+        <div class="central-service-grid">
+            <article class="central-service-card">
+                <span class="central-right-number" aria-hidden="true">SAÚDE</span>
+                <h3>Unidade de saúde, UPA ou hospital</h3>
+                <p>
+                    Procure atendimento de saúde se precisar de cuidados físicos ou emocionais.
+                    Em uma urgência médica, ligue para o SAMU pelo 192.
+                </p>
+            </article>
+            <article class="central-service-card">
+                <span class="central-right-number" aria-hidden="true">ACOLHIMENTO</span>
+                <h3>Centro de Referência ou Casa da Mulher Brasileira</h3>
+                <p>
+                    Esses serviços especializados podem oferecer acolhimento e encaminhamentos.
+                    A disponibilidade e os serviços variam de acordo com a cidade.
+                </p>
+            </article>
+            <article class="central-service-card">
+                <span class="central-right-number" aria-hidden="true">ORIENTAÇÃO</span>
+                <h3>Ligue 180 para localizar um serviço</h3>
+                <p>
+                    A Central informa onde encontrar os serviços da rede e como buscar atendimento na sua região.
+                    Você também pode consultar o painel oficial.
+                </p>
+                <a href="https://www.gov.br/mulheres/pt-br/ligue180/painel-da-rede-de-atendimento" target="_blank" rel="noopener noreferrer">
+                    Consultar serviços por região <span aria-hidden="true">↗</span>
+                </a>
+            </article>
+        </div>
+
+        <div class="central-first-visit">
+            <h3>Para o primeiro contato</h3>
+            <ul>
+                <li>Se não souber por onde começar, ligue 180 e pergunte qual serviço atende sua necessidade e região.</li>
+                <li>Você pode dizer apenas que precisa de acolhimento e orientação. Compartilhe o que se sentir confortável em contar.</li>
+                <li>Se for seguro e estiver à mão, leve documentos ou registros importantes; não se coloque em risco para reuni-los.</li>
+                <li>Se desejar, peça a alguém de confiança para acompanhar você. Pense no que é mais seguro para chegar e voltar.</li>
+            </ul>
+        </div>
     </section>
 </div>
