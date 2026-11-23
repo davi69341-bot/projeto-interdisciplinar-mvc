@@ -1,8 +1,33 @@
 <section class="signup-page" aria-labelledby="signup-title">
     <div class="signup-intro">
+        <div class="signup-intro-art" aria-hidden="true">
+            <span class="signup-art-spark signup-art-spark-one">✦</span>
+            <span class="signup-art-orbit">
+                entre<br><strong>nós</strong>
+            </span>
+            <span class="signup-art-spark signup-art-spark-two">♡</span>
+        </div>
         <p class="eyebrow">Um espaço de acolhimento</p>
         <h1 id="signup-title">Vamos criar seu espaço por aqui.</h1>
-        <p>Preencha seus dados para fazer parte da comunidade. Você pode compartilhar no seu tempo.</p>
+        <p class="signup-intro-copy">Um lugar para encontrar informação, conhecer as conversas da comunidade e participar no seu próprio ritmo.</p>
+        <ul class="signup-benefits">
+            <li>
+                <span class="signup-benefit-number">01</span>
+                <span><strong>Explore novos conteúdos</strong><small>Encontre conversas e informação para o seu dia a dia.</small></span>
+            </li>
+            <li>
+                <span class="signup-benefit-number">02</span>
+                <span><strong>Participe no seu tempo</strong><small>Compartilhe apenas o que desejar, quando se sentir à vontade.</small></span>
+            </li>
+            <li>
+                <span class="signup-benefit-number">03</span>
+                <span><strong>Conte com informação</strong><small>Acesse caminhos de apoio e orientações úteis.</small></span>
+            </li>
+        </ul>
+        <div class="signup-intro-note">
+            <span aria-hidden="true">✳</span>
+            <span>Seu espaço começa com um passo de cada vez.</span>
+        </div>
     </div>
 
     <div class="signup-card">

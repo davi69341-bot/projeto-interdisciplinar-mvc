@@ -448,7 +448,72 @@ body {
 }
 
 .signup-intro {
-  padding-top: 34px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  align-self: stretch;
+  border: 1px solid #f0e2e4;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #f8ecef 0%, #fbf7f4 74%);
+  padding: clamp(26px, 3.5vw, 42px);
+}
+
+.signup-intro::before {
+  position: absolute;
+  z-index: -1;
+  top: -105px;
+  right: -100px;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgb(185 79 104 / 12%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgb(185 79 104 / 4%), 0 0 0 48px rgb(185 79 104 / 3%);
+  content: "";
+}
+
+.signup-intro-art {
+  display: flex;
+  align-items: center;
+  height: 96px;
+  margin-bottom: 24px;
+}
+
+.signup-art-orbit {
+  display: grid;
+  width: 82px;
+  height: 82px;
+  align-content: center;
+  border: 1px solid rgb(163 62 82 / 22%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 75%);
+  color: #806b76;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  line-height: 1.05;
+  text-align: center;
+  transform: rotate(-7deg);
+}
+
+.signup-art-orbit strong {
+  color: #a33e52;
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.signup-art-spark {
+  color: #b94f68;
+  font-size: 1.25rem;
+}
+
+.signup-art-spark-one {
+  align-self: flex-start;
+  margin: 4px 12px 0 0;
+}
+
+.signup-art-spark-two {
+  align-self: flex-end;
+  margin: 0 0 4px 12px;
+  font-size: 1.7rem;
 }
 
 .signup-intro h1 {
@@ -460,12 +525,74 @@ body {
   line-height: 1;
 }
 
-.signup-intro > p:last-child {
+.signup-intro-copy {
   max-width: 390px;
-  margin: 0;
+  margin: 0 0 24px;
   color: #766d74;
   font-size: 1.12rem;
   line-height: 1.6;
+}
+
+.signup-benefits {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.signup-benefits li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  border-top: 1px solid rgb(163 62 82 / 15%);
+  padding: 15px 0;
+}
+
+.signup-benefit-number {
+  color: #a33e52;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding-top: 3px;
+}
+
+.signup-benefits strong,
+.signup-benefits small {
+  display: block;
+}
+
+.signup-benefits strong {
+  margin-bottom: 4px;
+  color: #3c3039;
+  font-size: 0.95rem;
+}
+
+.signup-benefits small {
+  color: #766d74;
+  font-family: Arial, sans-serif;
+  font-size: 0.81rem;
+  line-height: 1.5;
+}
+
+.signup-intro-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 70%);
+  color: #6e5260;
+  font-family: Arial, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  padding: 12px 14px;
+}
+
+.signup-intro-note > span:first-child {
+  color: #a33e52;
+  font-size: 1.1rem;
 }
 
 .signup-card {
@@ -833,11 +960,11 @@ body {
   }
 
   .signup-intro {
-    padding-top: 0;
+    padding: 24px 20px;
   }
 
   .signup-intro h1 {
-    font-size: clamp(2.8rem, 12vw, 4rem);
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
   }
 
   .signup-card {
