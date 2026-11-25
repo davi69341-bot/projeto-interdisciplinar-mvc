@@ -207,6 +207,12 @@ body {
   font-family: Arial, sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
+  text-decoration: none;
+}
+
+.site-profile:hover,
+.site-profile:focus-visible {
+  color: #943c52;
 }
 
 .site-profile i {

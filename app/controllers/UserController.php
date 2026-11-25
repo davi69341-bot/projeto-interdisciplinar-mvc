@@ -7,6 +7,23 @@ use App\Validators\UserValidator;
 
 class UserController extends Controller
 {
+    public function profile(): void
+    {
+        $this->requireAuthentication();
+
+        $user = User::find((int) $_SESSION['user_id']);
+
+        if (!$user) {
+            http_response_code(404);
+            exit('Usuário não encontrado');
+        }
+
+        $this->render('users/profile', [
+            'title' => 'Meu perfil',
+            'user' => $user,
+        ]);
+    }
+
     public function index(): void
     {
         $this->requireAuthentication();

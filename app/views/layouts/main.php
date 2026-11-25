@@ -44,10 +44,10 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
 
             <div class="site-header-actions">
                 <?php if ($isAuthenticated): ?>
-                    <div class="site-profile">
+                    <a class="site-profile" href="<?= url('user/profile') ?>" aria-label="Abrir meu perfil">
                         <i class="bi bi-person-circle" aria-hidden="true"></i>
                         <span><?= e($_SESSION['user_name'] ?? '') ?></span>
-                    </div>
+                    </a>
                 <?php else: ?>
                     <a class="site-auth-link" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar</a>
                     <a class="site-auth-link site-auth-register" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta</a>
