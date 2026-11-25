@@ -8,6 +8,7 @@ $isCentral = ($title ?? '') === 'Central de acolhimento';
 $isSettings = ($title ?? '') === 'Configurações';
 $isAuthenticated = !empty($isAuthenticated);
 $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
+$ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isForum ? 'forum' : ($isSignup ? 'signup' : ($isLogin ? 'login' : ($isSettings ? 'settings' : 'account')))));
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -133,6 +134,13 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
     </div>
 
     <main id="conteudo-principal" class="<?= $isProfile ? 'profile-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4')))))) ?>">
+        <?php if (!$isProfile): ?>
+            <div class="site-page-ornaments site-page-ornaments--<?= e($ornamentTheme) ?>" aria-hidden="true">
+                <span class="site-page-ornament site-page-ornament-flower"></span>
+                <span class="site-page-ornament site-page-ornament-branch"></span>
+                <span class="site-page-ornament site-page-ornament-glow"></span>
+            </div>
+        <?php endif; ?>
         <?= $content ?>
     </main>
 

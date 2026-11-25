@@ -4711,3 +4711,157 @@ html[data-motion="reduced"] .motion-reveal {
     margin: 0;
   }
 }
+
+main:not(.profile-main) {
+  position: relative;
+  isolation: isolate;
+}
+
+.site-page-ornaments {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-page-ornament {
+  position: absolute;
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.site-page-ornament-flower {
+  width: clamp(280px, 36vw, 460px);
+  aspect-ratio: 420 / 640;
+  background-image: url("../img/profile-flower.svg");
+  opacity: 0.075;
+}
+
+.site-page-ornament-branch {
+  width: clamp(260px, 32vw, 410px);
+  aspect-ratio: 420 / 640;
+  background-image: url("../img/site/botanical-branch.svg");
+  opacity: 0.13;
+}
+
+.site-page-ornament-glow {
+  width: clamp(260px, 35vw, 450px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(232 190 190 / 35%), rgb(232 190 190 / 0%) 70%);
+  filter: blur(16px);
+}
+
+.site-page-ornaments--home .site-page-ornament-flower {
+  top: 65px;
+  left: -180px;
+  transform: rotate(-24deg);
+}
+
+.site-page-ornaments--home .site-page-ornament-branch {
+  top: 670px;
+  right: -170px;
+  transform: rotate(12deg);
+}
+
+.site-page-ornaments--home .site-page-ornament-glow {
+  top: 420px;
+  right: 12%;
+}
+
+.site-page-ornaments--central .site-page-ornament-branch {
+  top: 170px;
+  left: -190px;
+  transform: rotate(-18deg);
+}
+
+.site-page-ornaments--central .site-page-ornament-flower {
+  top: 760px;
+  right: -205px;
+  transform: scaleX(-1) rotate(15deg);
+}
+
+.site-page-ornaments--central .site-page-ornament-glow {
+  top: 340px;
+  left: 42%;
+  background: radial-gradient(circle, rgb(236 198 174 / 30%), rgb(236 198 174 / 0%) 70%);
+}
+
+.site-page-ornaments--forum .site-page-ornament-flower {
+  top: 360px;
+  right: -200px;
+  transform: scaleX(-1) rotate(-17deg);
+}
+
+.site-page-ornaments--forum .site-page-ornament-branch {
+  top: 35px;
+  left: -210px;
+  transform: rotate(-8deg);
+}
+
+.site-page-ornaments--forum .site-page-ornament-glow {
+  top: 780px;
+  left: 35%;
+  background: radial-gradient(circle, rgb(203 191 220 / 30%), rgb(203 191 220 / 0%) 70%);
+}
+
+.site-page-ornaments--signup .site-page-ornament-flower,
+.site-page-ornaments--login .site-page-ornament-flower {
+  top: 390px;
+  left: -205px;
+  transform: rotate(-12deg);
+}
+
+.site-page-ornaments--signup .site-page-ornament-branch,
+.site-page-ornaments--login .site-page-ornament-branch {
+  top: 25px;
+  right: -195px;
+  transform: scaleX(-1) rotate(16deg);
+}
+
+.site-page-ornaments--signup .site-page-ornament-glow,
+.site-page-ornaments--login .site-page-ornament-glow {
+  top: 320px;
+  right: 18%;
+}
+
+.site-page-ornaments--settings .site-page-ornament-flower,
+.site-page-ornaments--account .site-page-ornament-flower {
+  top: 10px;
+  right: -210px;
+  transform: scaleX(-1) rotate(20deg);
+}
+
+.site-page-ornaments--settings .site-page-ornament-branch,
+.site-page-ornaments--account .site-page-ornament-branch {
+  top: 430px;
+  left: -205px;
+  transform: rotate(-14deg);
+}
+
+.site-page-ornaments--settings .site-page-ornament-glow,
+.site-page-ornaments--account .site-page-ornament-glow {
+  top: 250px;
+  left: 36%;
+  background: radial-gradient(circle, rgb(224 197 213 / 32%), rgb(224 197 213 / 0%) 70%);
+}
+
+@media (max-width: 767.98px) {
+  .site-page-ornament-flower {
+    width: 290px;
+    opacity: 0.06;
+  }
+
+  .site-page-ornament-branch {
+    width: 250px;
+    opacity: 0.1;
+  }
+
+  .site-page-ornament-glow {
+    width: 300px;
+    opacity: 0.65;
+  }
+}
