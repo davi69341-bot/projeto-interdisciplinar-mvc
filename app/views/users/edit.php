@@ -1,3 +1,11 @@
+<?php
+$profilePhoto = !empty($user['profile_photo'])
+    ? asset($user['profile_photo'])
+    : asset('img/profile-avatar.svg');
+$bannerPhoto = !empty($user['banner_photo'])
+    ? asset($user['banner_photo'])
+    : asset('img/site/perfil-conversa.jpg');
+?>
 <section class="profile-edit-page" aria-labelledby="profile-edit-title">
     <header class="profile-edit-heading">
         <a class="profile-edit-back" href="<?= url('user/profile') ?>">
@@ -15,14 +23,14 @@
 
         <section class="profile-edit-banner-card" aria-labelledby="profile-banner-title">
             <div class="profile-edit-banner-preview">
-                <img src="<?= asset('img/site/perfil-conversa.jpg') ?>"
+                <img src="<?= e($bannerPhoto) ?>"
                     alt="" data-profile-preview="banner">
                 <div class="profile-edit-banner-overlay">
                     <p class="profile-edit-banner-label">PRÉVIA DO SEU PERFIL</p>
                     <h2 id="profile-banner-title">Uma imagem para dar boas-vindas.</h2>
                 </div>
                 <span class="profile-edit-avatar-preview" aria-hidden="true">
-                    <img src="<?= asset('img/profile-avatar.svg') ?>" alt=""
+                    <img src="<?= e($profilePhoto) ?>" alt=""
                         data-profile-preview="profile">
                 </span>
             </div>
@@ -33,9 +41,11 @@
                     <p>Uma foto horizontal funciona melhor neste espaço.</p>
                 </div>
                 <input id="banner_photo" name="banner_photo" type="file"
-                    class="form-control" accept="image/jpeg,image/png,image/webp"
+                    class="form-control <?= isset($errors['banner_photo']) ? 'is-invalid' : '' ?>"
+                    accept="image/jpeg,image/png,image/webp"
                     data-profile-image-input="banner" aria-describedby="banner-photo-help">
-                <small id="banner-photo-help">JPG, PNG ou WebP. A prévia é temporária; o envio será conectado ao armazenamento de imagens depois.</small>
+                <div class="invalid-feedback"><?= e($errors['banner_photo'] ?? '') ?></div>
+                <small id="banner-photo-help">JPG, PNG ou WebP, até 2 MB.</small>
             </div>
         </section>
 
@@ -52,21 +62,23 @@
 
                     <div class="profile-edit-avatar-control">
                         <div class="profile-edit-avatar-preview profile-edit-avatar-preview-large">
-                            <img src="<?= asset('img/profile-avatar.svg') ?>" alt=""
+                            <img src="<?= e($profilePhoto) ?>" alt=""
                                 data-profile-preview="profile">
                         </div>
                         <div class="profile-edit-file-control">
                             <label for="profile_photo">Foto de perfil</label>
                             <input id="profile_photo" name="profile_photo" type="file"
-                                class="form-control" accept="image/jpeg,image/png,image/webp"
+                                class="form-control <?= isset($errors['profile_photo']) ? 'is-invalid' : '' ?>"
+                                accept="image/jpeg,image/png,image/webp"
                                 data-profile-image-input="profile" aria-describedby="profile-photo-help">
-                            <small id="profile-photo-help">Prefira uma imagem quadrada. JPG, PNG ou WebP.</small>
+                            <div class="invalid-feedback"><?= e($errors['profile_photo'] ?? '') ?></div>
+                            <small id="profile-photo-help">Prefira uma imagem quadrada. JPG, PNG ou WebP, até 2 MB.</small>
                         </div>
                     </div>
 
                     <p class="profile-edit-note">
                         <i class="bi bi-info-circle" aria-hidden="true"></i>
-                        As imagens selecionadas aparecem como prévia nesta tela. O salvamento delas depende da integração de upload no servidor.
+                        As imagens serão salvas no seu perfil ao enviar o formulário.
                     </p>
                 </section>
 
@@ -123,7 +135,7 @@
 
                 <section class="profile-edit-help-card">
                     <h2><i class="bi bi-shield-check" aria-hidden="true"></i> Sobre suas imagens</h2>
-                    <p>Os campos já estão preparados para receber arquivos junto com o formulário. A validação e o armazenamento seguros no servidor ainda precisam ser implementados.</p>
+                    <p>São aceitos arquivos JPG, PNG ou WebP de até 2 MB cada.</p>
                 </section>
             </aside>
         </div>

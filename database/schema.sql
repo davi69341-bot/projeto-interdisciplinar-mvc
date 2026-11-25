@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS usuario (
     nome VARCHAR(100) NOT NULL,
     sobrenome VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL,
+    foto_perfil VARCHAR(255) DEFAULT NULL,
+    banner_perfil VARCHAR(255) DEFAULT NULL,
     senha_hash VARCHAR(255) NOT NULL,
     perfil VARCHAR(20) NOT NULL DEFAULT 'usuaria',
     data_cadastro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

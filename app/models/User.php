@@ -22,7 +22,8 @@ class User
     {
         $stmt = Database::connect()->prepare(
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
-                    email, perfil AS role, data_cadastro AS registered_at
+                    email, perfil AS role, data_cadastro AS registered_at,
+                    foto_perfil AS profile_photo, banner_perfil AS banner_photo
              FROM usuario
              WHERE id_usuario = ?'
         );
@@ -77,13 +78,17 @@ class User
     {
         $stmt = Database::connect()->prepare(
             'UPDATE usuario
-             SET nome = ?, sobrenome = ?, email = ?
+             SET nome = ?, sobrenome = ?, email = ?,
+                 foto_perfil = COALESCE(?, foto_perfil),
+                 banner_perfil = COALESCE(?, banner_perfil)
              WHERE id_usuario = ?'
         );
         return $stmt->execute([
             $data['name'],
             $data['last_name'],
             $data['email'],
+            $data['profile_photo'] ?? null,
+            $data['banner_photo'] ?? null,
             $id,
         ]);
     }

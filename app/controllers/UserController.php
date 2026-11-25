@@ -18,6 +18,7 @@ class UserController extends Controller
             exit('Usuário não encontrado');
         }
 
+
         $this->render('users/profile', [
             'title' => 'Meu perfil',
             'isProfile' => true,
@@ -148,6 +149,23 @@ class UserController extends Controller
 
         $input = $this->userInput();
         $errors = $this->validateUser($input, (int) $user['id']);
+        $profilePhotoError = $this->validateImageUpload(
+            'profile_photo',
+            'foto de perfil',
+            2 * 1024 * 1024
+        );
+        $bannerPhotoError = $this->validateImageUpload(
+            'banner_photo',
+            'banner',
+            2 * 1024 * 1024
+        );
+
+        if ($profilePhotoError !== null) {
+            $errors['profile_photo'] = $profilePhotoError;
+        }
+        if ($bannerPhotoError !== null) {
+            $errors['banner_photo'] = $bannerPhotoError;
+        }
 
         if ($errors) {
             http_response_code(422);
@@ -163,11 +181,51 @@ class UserController extends Controller
             return;
         }
 
-        User::update((int) $user['id'], $input);
+        $newProfilePhoto = null;
+        $newBannerPhoto = null;
+        $storedImages = [];
+
+        try {
+            $newProfilePhoto = $this->storeImageUpload('profile_photo');
+            if ($newProfilePhoto !== null) {
+                $storedImages[] = $newProfilePhoto;
+            }
+
+            $newBannerPhoto = $this->storeImageUpload('banner_photo');
+            if ($newBannerPhoto !== null) {
+                $storedImages[] = $newBannerPhoto;
+            }
+
+            if (!User::update((int) $user['id'], $input + [
+                'profile_photo' => $newProfilePhoto,
+                'banner_photo' => $newBannerPhoto,
+            ])) {
+                throw new \RuntimeException('Não foi possível atualizar o perfil.');
+            }
+        } catch (\Throwable $error) {
+            foreach ($storedImages as $imagePath) {
+                $this->removeStoredImage($imagePath);
+            }
+
+            throw $error;
+        }
+
+        if ($newProfilePhoto !== null) {
+            $this->removeStoredImage($user['profile_photo'] ?? null);
+        }
+        if ($newBannerPhoto !== null) {
+            $this->removeStoredImage($user['banner_photo'] ?? null);
+        }
 
         $redirect = (int) $user['id'] === (int) $_SESSION['user_id']
             ? 'user/profile'
             : 'user/index';
+
+        if ($redirect === 'user/profile') {
+            $_SESSION['user_name'] = $input['name'];
+            $_SESSION['user_email'] = $input['email'];
+        }
+
         header('Location: ' . url($redirect));
         exit;
     }
@@ -195,6 +253,9 @@ class UserController extends Controller
         if (!User::delete($userId)) {
             throw new \RuntimeException('Não foi possível excluir o usuário.');
         }
+
+        $this->removeStoredImage($user['profile_photo'] ?? null);
+        $this->removeStoredImage($user['banner_photo'] ?? null);
 
         if ($isCurrentUser) {
             $_SESSION = [];
@@ -263,6 +324,125 @@ class UserController extends Controller
         }
 
         return $errors;
+    }
+
+    private function validateImageUpload(string $field, string $label, int $maxBytes): ?string
+    {
+        if (!isset($_FILES[$field])) {
+            return null;
+        }
+
+        $file = $_FILES[$field];
+        if (!is_array($file) || !isset($file['error']) || !is_int($file['error'])) {
+            return "O arquivo de {$label} é inválido.";
+        }
+
+        if ($file['error'] === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
+                return "O arquivo de {$label} excede o limite de envio do servidor.";
+            }
+
+            if ($file['error'] === UPLOAD_ERR_PARTIAL) {
+                return "O envio do arquivo de {$label} foi interrompido.";
+            }
+
+            return "Não foi possível receber o arquivo de {$label}. Tente novamente.";
+        }
+
+        $temporaryPath = $file['tmp_name'] ?? '';
+        if (!is_string($temporaryPath) || !is_uploaded_file($temporaryPath)) {
+            return "Não foi possível validar o arquivo de {$label}.";
+        }
+
+        $size = filesize($temporaryPath);
+        if ($size === false || $size === 0) {
+            return "O arquivo de {$label} está vazio ou não pôde ser lido.";
+        }
+        if ($size > $maxBytes) {
+            return "O arquivo de {$label} deve ter no máximo " . (int) ($maxBytes / 1024 / 1024) . ' MB.';
+        }
+
+        $image = getimagesize($temporaryPath);
+        if ($image === false) {
+            return "O arquivo de {$label} não é uma imagem válida.";
+        }
+
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($temporaryPath);
+        $allowedMimes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (
+            !is_string($mime) || !in_array($mime, $allowedMimes, true)
+            || ($image['mime'] ?? '') !== $mime
+        ) {
+            return "O arquivo de {$label} precisa ser JPG, PNG ou WebP.";
+        }
+
+        return null;
+    }
+
+    private function storeImageUpload(string $field): ?string
+    {
+        if (!isset($_FILES[$field]) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+
+        $temporaryPath = $_FILES[$field]['tmp_name'];
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($temporaryPath);
+        $extensions = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/webp' => 'webp',
+        ];
+
+        if (!is_string($mime) || !isset($extensions[$mime])) {
+            throw new \RuntimeException('O tipo da imagem enviada não é válido.');
+        }
+
+        $projectRoot = dirname(__DIR__, 2);
+        $uploadDirectory = $projectRoot . DIRECTORY_SEPARATOR . 'public'
+            . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'profiles';
+
+        if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+            throw new \RuntimeException('Não foi possível criar a pasta de imagens dos perfis.');
+        }
+
+        $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
+        $destination = $uploadDirectory . DIRECTORY_SEPARATOR . $filename;
+        if (!move_uploaded_file($temporaryPath, $destination)) {
+            throw new \RuntimeException('Não foi possível salvar a imagem enviada.');
+        }
+
+        return 'uploads/profiles/' . $filename;
+    }
+
+    private function removeStoredImage(?string $relativePath): void
+    {
+        if ($relativePath === null || strpos($relativePath, 'uploads/profiles/') !== 0) {
+            return;
+        }
+
+        $projectRoot = dirname(__DIR__, 2);
+        $uploadDirectory = realpath(
+            $projectRoot . DIRECTORY_SEPARATOR . 'public'
+            . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'profiles'
+        );
+        $imagePath = realpath($projectRoot . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . $relativePath);
+
+        if ($uploadDirectory === false || $imagePath === false) {
+            return;
+        }
+
+        $directoryPrefix = rtrim($uploadDirectory, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+        if (stripos($imagePath, $directoryPrefix) !== 0 || !is_file($imagePath)) {
+            return;
+        }
+
+        if (!unlink($imagePath) && is_file($imagePath)) {
+            error_log('Não foi possível remover uma imagem de perfil substituída.');
+        }
     }
 
 }

@@ -1,3 +1,11 @@
+<?php
+$profilePhoto = !empty($user['profile_photo'])
+    ? asset($user['profile_photo'])
+    : asset('img/profile-avatar.svg');
+$bannerPhoto = !empty($user['banner_photo'])
+    ? asset($user['banner_photo'])
+    : asset('img/site/perfil-conversa.jpg');
+?>
 <section class="profile-page" aria-labelledby="profile-name">
     <div class="profile-flora" aria-hidden="true">
         <img class="profile-flower profile-flower-left" src="<?= asset('img/profile-flower.svg') ?>" alt="">
@@ -5,7 +13,7 @@
     </div>
 
     <header class="profile-cover">
-        <img class="profile-cover-photo" src="<?= asset('img/site/perfil-conversa.jpg') ?>" alt="" aria-hidden="true">
+        <img class="profile-cover-photo" src="<?= e($bannerPhoto) ?>" alt="" aria-hidden="true">
         <img class="profile-cover-flower" src="<?= asset('img/profile-flower.svg') ?>" alt="" aria-hidden="true">
         <div class="profile-cover-inner">
             <p class="profile-cover-eyebrow">ENTRENÓS · UM ESPAÇO DE ACOLHIMENTO</p>
@@ -16,7 +24,7 @@
     <div class="profile-shell">
         <header class="profile-identity">
             <div class="profile-avatar">
-                <img src="<?= asset('img/profile-avatar.svg') ?>" alt="Ilustração usada como foto de perfil">
+                <img src="<?= e($profilePhoto) ?>" alt="Foto de perfil de <?= e($user['name']) ?>">
             </div>
 
             <div class="profile-identity-copy">

@@ -8,6 +8,8 @@ O esquema `meu_mvc` é definido em [`database/schema.sql`](database/schema.sql) 
 contém `usuario`, `categoria`, `publicacao`, `comentario` e `denuncia`. O arquivo
 também insere as seis categorias iniciais. Os dados de cadastro são nome,
 sobrenome, e-mail e senha; a senha é armazenada em `usuario.senha_hash`.
+`foto_perfil` e `banner_perfil` armazenam os caminhos das imagens enviadas, que
+ficam em `public/uploads/profiles` (JPG, PNG ou WebP, até 2 MB cada).
 
 ### Criar o banco
 
