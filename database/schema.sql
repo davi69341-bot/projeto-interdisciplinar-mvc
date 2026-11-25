@@ -60,15 +60,11 @@ CREATE TABLE IF NOT EXISTS comentario (
     categoria VARCHAR(20) NOT NULL DEFAULT 'reflexao',
     status VARCHAR(20) NOT NULL DEFAULT 'ativo',
     data_comentario DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    id_publicacao INT NOT NULL,
+    curtidos_por JSON DEFAULT NULL,
     id_usuario INT NOT NULL,
     PRIMARY KEY (id_comentario),
     KEY idx_comentario_data (data_comentario),
-    KEY fk_comentario_publicacao (id_publicacao),
     KEY fk_comentario_usuario (id_usuario),
-    CONSTRAINT fk_comentario_publicacao
-        FOREIGN KEY (id_publicacao) REFERENCES publicacao (id_publicacao)
-        ON DELETE CASCADE,
     CONSTRAINT fk_comentario_usuario
         FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)
         ON DELETE CASCADE,
@@ -83,13 +79,14 @@ CREATE TABLE IF NOT EXISTS denuncia (
     motivo VARCHAR(255) NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'aberta',
     data_denuncia DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    id_publicacao INT NOT NULL,
+    id_comentario INT NOT NULL,
     id_usuario INT NOT NULL,
     PRIMARY KEY (id_denuncia),
-    KEY fk_denuncia_publicacao (id_publicacao),
+    UNIQUE KEY uq_denuncia_comentario_usuario (id_comentario, id_usuario),
+    KEY fk_denuncia_comentario (id_comentario),
     KEY fk_denuncia_usuario (id_usuario),
-    CONSTRAINT fk_denuncia_publicacao
-        FOREIGN KEY (id_publicacao) REFERENCES publicacao (id_publicacao)
+    CONSTRAINT fk_denuncia_comentario
+        FOREIGN KEY (id_comentario) REFERENCES comentario (id_comentario)
         ON DELETE CASCADE,
     CONSTRAINT fk_denuncia_usuario
         FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)

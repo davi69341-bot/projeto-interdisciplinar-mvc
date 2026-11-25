@@ -99,19 +99,25 @@
         <header class="forum-comments-heading">
             <div>
                 <p class="forum-eyebrow">Conversa da comunidade</p>
-                <h2 id="comentarios-titulo">Um espaço para trocar ideias</h2>
-                <p>Comentários sobre: <strong>Como reconhecer sinais de uma relação abusiva?</strong></p>
+                <h2 id="comentarios-titulo">Comentários da comunidade</h2>
+                <p>Compartilhe uma ideia, uma dúvida ou uma palavra de apoio com respeito.</p>
             </div>
             <span class="forum-comment-count">
                 <?= count($comments) ?> <?= count($comments) === 1 ? 'comentário' : 'comentários' ?>
             </span>
         </header>
 
+        <?php if (!empty($notice)): ?>
+            <p class="forum-comment-notice forum-comment-notice-<?= e($notice['type']) ?>" role="status">
+                <?= e($notice['message']) ?>
+            </p>
+        <?php endif; ?>
+
         <div class="forum-comments-layout">
             <div class="forum-comment-list">
                 <?php if ($comments): ?>
                     <?php foreach ($comments as $comment): ?>
-                        <article class="forum-comment">
+                        <article class="forum-comment" id="comentario-<?= (int) $comment['id'] ?>">
                             <span class="forum-comment-avatar" aria-hidden="true">
                                 <?= e(mb_strtoupper(mb_substr($comment['name'], 0, 1, 'UTF-8'), 'UTF-8')) ?>
                             </span>
@@ -126,6 +132,49 @@
                                     <?= e($categories[$comment['category']] ?? $categories['reflexao']) ?>
                                 </span>
                                 <p><?= nl2br(e($comment['body'])) ?></p>
+                                <div class="forum-comment-actions">
+                                    <?php if ($isAuthenticated): ?>
+                                        <form method="post" action="<?= url('forum/toggleLike/' . (int) $comment['id']) ?>">
+                                            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                            <button class="forum-comment-action<?= !empty($comment['liked_by_me']) ? ' is-liked' : '' ?>"
+                                                type="submit"
+                                                aria-pressed="<?= !empty($comment['liked_by_me']) ? 'true' : 'false' ?>">
+                                                <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                                                <span><?= !empty($comment['liked_by_me']) ? 'Curtido' : 'Curtir' ?></span>
+                                                <span class="forum-comment-action-count"><?= (int) $comment['like_count'] ?></span>
+                                            </button>
+                                        </form>
+                                    <?php else: ?>
+                                        <a class="forum-comment-action" href="<?= url('auth/login') ?>">
+                                            <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                                            <span>Curtir</span>
+                                            <span class="forum-comment-action-count"><?= (int) $comment['like_count'] ?></span>
+                                        </a>
+                                    <?php endif; ?>
+
+                                    <?php if ($isAuthenticated && (int) $comment['user_id'] !== $viewerId): ?>
+                                        <?php if (!empty($comment['reported_by_me'])): ?>
+                                            <span class="forum-comment-reported">
+                                                <i class="bi bi-flag-fill" aria-hidden="true"></i> Denúncia enviada
+                                            </span>
+                                        <?php else: ?>
+                                            <details class="forum-comment-report">
+                                                <summary><i class="bi bi-flag" aria-hidden="true"></i> Denunciar</summary>
+                                                <form method="post" action="<?= url('forum/reportComment/' . (int) $comment['id']) ?>">
+                                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                                    <label class="visually-hidden" for="motivo-<?= (int) $comment['id'] ?>">Motivo da denúncia</label>
+                                                    <select id="motivo-<?= (int) $comment['id'] ?>" name="motivo" required>
+                                                        <option value="">Selecione um motivo</option>
+                                                        <?php foreach ($reportReasons as $reason => $label): ?>
+                                                            <option value="<?= e($reason) ?>"><?= e($label) ?></option>
+                                                        <?php endforeach; ?>
+                                                    </select>
+                                                    <button type="submit">Enviar denúncia</button>
+                                                </form>
+                                            </details>
+                                        <?php endif; ?>
+                                    <?php endif; ?>
+                                </div>
                             </div>
                         </article>
                     <?php endforeach; ?>
@@ -133,7 +182,7 @@
                     <div class="forum-comments-empty">
                         <span aria-hidden="true">♡</span>
                         <h3>A conversa começa com acolhimento.</h3>
-                        <p>Ainda não há comentários neste tema. Se quiser, você pode iniciar a conversa.</p>
+                        <p>Ainda não há comentários. Se quiser, você pode iniciar a conversa.</p>
                     </div>
                 <?php endif; ?>
             </div>
@@ -143,9 +192,7 @@
                 <h3>Deixe um comentário</h3>
 
                 <?php if ($isAuthenticated): ?>
-                    <?php if (isset($errors['forum'])): ?>
-                        <p class="forum-comment-error" role="status"><?= e($errors['forum']) ?></p>
-                    <?php elseif (isset($errors['comentario'])): ?>
+                    <?php if (isset($errors['comentario'])): ?>
                         <p class="forum-comment-error" role="alert"><?= e($errors['comentario']) ?></p>
                     <?php endif; ?>
                     <?php if (isset($errors['categoria'])): ?>
@@ -174,8 +221,6 @@
                                 <button type="submit"><i class="bi bi-send" aria-hidden="true"></i> Publicar comentário</button>
                             </div>
                         </form>
-                    <?php else: ?>
-                        <p>Esta conversa ainda não tem uma publicação ativa para receber comentários.</p>
                     <?php endif; ?>
                 <?php else: ?>
                     <p class="forum-comment-login-copy">

@@ -2,6 +2,8 @@
 
 namespace App\Controllers;
 
+use App\Models\Database;
+use App\Models\ForumComment;
 use App\Models\User;
 use App\Validators\UserValidator;
 
@@ -250,8 +252,21 @@ class UserController extends Controller
 
         $isCurrentUser = $userId === (int) $_SESSION['user_id'];
 
-        if (!User::delete($userId)) {
-            throw new \RuntimeException('Não foi possível excluir o usuário.');
+        $pdo = Database::connect();
+        $pdo->beginTransaction();
+        try {
+            ForumComment::removeLikesByUser($userId);
+
+            if (!User::delete($userId)) {
+                throw new \RuntimeException('Não foi possível excluir o usuário.');
+            }
+
+            $pdo->commit();
+        } catch (\Throwable $error) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $error;
         }
 
         $this->removeStoredImage($user['profile_photo'] ?? null);

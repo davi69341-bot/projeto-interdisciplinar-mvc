@@ -2047,6 +2047,115 @@ body {
   overflow-wrap: anywhere;
 }
 
+.forum-comment-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.forum-comment-actions > form {
+  margin: 0;
+}
+
+.forum-comment-action,
+.forum-comment-report summary,
+.forum-comment-reported {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #eadfe2;
+  border-radius: 999px;
+  background: #fff;
+  color: #766874;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  padding: 7px 11px;
+  text-decoration: none;
+}
+
+.forum-comment-action {
+  cursor: pointer;
+}
+
+.forum-comment-action:hover,
+.forum-comment-action.is-liked {
+  border-color: #e4c2ca;
+  background: #fbf0f2;
+  color: #803c50;
+}
+
+.forum-comment-action-count {
+  color: #938792;
+  font-size: 0.68rem;
+}
+
+.forum-comment-report {
+  position: relative;
+}
+
+.forum-comment-report summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.forum-comment-report summary::-webkit-details-marker {
+  display: none;
+}
+
+.forum-comment-report summary:hover {
+  border-color: #e4c2ca;
+  color: #803c50;
+}
+
+.forum-comment-report form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.forum-comment-report select,
+.forum-comment-report button {
+  min-height: 36px;
+  border: 1px solid #eadfe2;
+  border-radius: 2px;
+  background: #fff;
+  color: #625963;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  padding: 7px 9px;
+}
+
+.forum-comment-report button {
+  border-color: #473b4b;
+  background: #473b4b;
+  color: #fff;
+  cursor: pointer;
+}
+
+.forum-comment-report button:hover {
+  background: #604d63;
+}
+
+.forum-comment-notice {
+  margin: 0 0 18px;
+  border: 1px solid #d5e7db;
+  background: #f0f8f2;
+  color: #355e43;
+  font-size: 0.84rem;
+  padding: 12px 15px;
+}
+
+.forum-comment-notice-warning,
+.forum-comment-notice-error {
+  border-color: #efc3c6;
+  background: #f9e9e9;
+  color: #923e50;
+}
+
 .forum-comments-empty {
   border: 1px dashed #e5d7dc;
   background: rgb(255 255 255 / 65%);

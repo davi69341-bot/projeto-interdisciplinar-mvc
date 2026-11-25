@@ -33,10 +33,13 @@ backup antes de qualquer alteração; `CREATE TABLE IF NOT EXISTS` não migra
 tabelas que já existam. Em bancos antigos, `cpf` e `data_nascimento` podem
 continuar como colunas extras; o site não as utiliza.
 
-Comentários do fórum são vinculados a uma publicação ativa da categoria
-`acolhimento`. Se ainda não houver uma, a página continua acessível, mas a
-publicação de comentários fica indisponível até que um tópico ativo seja
-cadastrado.
+Comentários do fórum são independentes de publicações e ficam em `comentario`.
+As curtidas são guardadas como IDs de usuários nessa mesma tabela, e denúncias
+ficam em `denuncia`; o fórum não cria tabelas adicionais para essas ações. Em
+uma instalação existente, execute uma vez
+[`database/migrations/20261125_forum_interactions.sql`](database/migrations/20261125_forum_interactions.sql)
+para adicionar o armazenamento de curtidas e remover a tabela antiga
+`curtida_comentario`.
 
 Ao publicar um comentário, escolha uma categoria: apoio, dúvida, informação ou
 reflexão. Para adicionar essa coluna a um banco existente, faça backup e execute
