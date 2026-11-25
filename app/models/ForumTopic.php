@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Models;
+
+class ForumTopic
+{
+    public static function categories(): array
+    {
+        return Database::connect()
+            ->query(
+                "SELECT categoria.id_categoria AS id,
+                        categoria.nome AS name,
+                        categoria.descricao AS description,
+                        categoria.slug,
+                        (
+                            SELECT COUNT(*)
+                            FROM publicacao
+                            WHERE publicacao.id_categoria = categoria.id_categoria
+                              AND publicacao.status = 'ativa'
+                        ) AS topic_count
+                 FROM categoria
+                 WHERE categoria.ativa = 1
+                 ORDER BY categoria.nome"
+            )
+            ->fetchAll();
+    }
+
+    public static function categoryIsActive(int $categoryId): bool
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT 1 FROM categoria WHERE id_categoria = ? AND ativa = 1'
+        );
+        $stmt->execute([$categoryId]);
+
+        return (bool) $stmt->fetchColumn();
+    }
+
+    public static function all(?string $categorySlug = null): array
+    {
+        $sql =
+            "SELECT publicacao.id_publicacao AS id,
+                    publicacao.titulo AS title,
+                    publicacao.texto AS body,
+                    publicacao.anonima AS anonymous,
+                    publicacao.data_publicacao AS created_at,
+                    categoria.id_categoria AS category_id,
+                    categoria.nome AS category_name,
+                    categoria.slug AS category_slug,
+                    CASE
+                        WHEN publicacao.anonima = 1 THEN 'Participação anônima'
+                        ELSE CONCAT(usuario.nome, ' ', usuario.sobrenome)
+                    END AS author_name,
+                    (
+                        SELECT COUNT(*)
+                        FROM comentario
+                        WHERE comentario.id_publicacao = publicacao.id_publicacao
+                          AND comentario.status = 'ativo'
+                    ) AS reply_count
+             FROM publicacao
+             INNER JOIN categoria
+                ON categoria.id_categoria = publicacao.id_categoria
+             INNER JOIN usuario
+                ON usuario.id_usuario = publicacao.id_usuario
+             WHERE publicacao.status = 'ativa'
+               AND categoria.ativa = 1";
+        $params = [];
+
+        if ($categorySlug !== null) {
+            $sql .= ' AND categoria.slug = ?';
+            $params[] = $categorySlug;
+        }
+
+        $sql .= ' ORDER BY publicacao.data_publicacao DESC, publicacao.id_publicacao DESC';
+        $stmt = Database::connect()->prepare($sql);
+        $stmt->execute($params);
+
+        return $stmt->fetchAll();
+    }
+
+    public static function find(int $id): ?array
+    {
+        $stmt = Database::connect()->prepare(
+            "SELECT publicacao.id_publicacao AS id,
+                    publicacao.titulo AS title,
+                    publicacao.texto AS body,
+                    publicacao.anonima AS anonymous,
+                    publicacao.data_publicacao AS created_at,
+                    categoria.id_categoria AS category_id,
+                    categoria.nome AS category_name,
+                    categoria.slug AS category_slug,
+                    CASE
+                        WHEN publicacao.anonima = 1 THEN 'Participação anônima'
+                        ELSE CONCAT(usuario.nome, ' ', usuario.sobrenome)
+                    END AS author_name,
+                    (
+                        SELECT COUNT(*)
+                        FROM comentario
+                        WHERE comentario.id_publicacao = publicacao.id_publicacao
+                          AND comentario.status = 'ativo'
+                    ) AS reply_count
+             FROM publicacao
+             INNER JOIN categoria
+                ON categoria.id_categoria = publicacao.id_categoria
+             INNER JOIN usuario
+                ON usuario.id_usuario = publicacao.id_usuario
+             WHERE publicacao.id_publicacao = ?
+               AND publicacao.status = 'ativa'
+               AND categoria.ativa = 1"
+        );
+        $stmt->execute([$id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    public static function create(
+        int $userId,
+        int $categoryId,
+        string $title,
+        string $body,
+        bool $anonymous
+    ): int {
+        $pdo = Database::connect();
+        $stmt = $pdo->prepare(
+            'INSERT INTO publicacao (titulo, texto, anonima, id_usuario, id_categoria)
+             VALUES (?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([$title, $body, $anonymous ? 1 : 0, $userId, $categoryId]);
+
+        return (int) $pdo->lastInsertId();
+    }
+}

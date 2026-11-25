@@ -33,18 +33,22 @@ backup antes de qualquer alteração; `CREATE TABLE IF NOT EXISTS` não migra
 tabelas que já existam. Em bancos antigos, `cpf` e `data_nascimento` podem
 continuar como colunas extras; o site não as utiliza.
 
-Comentários do fórum são independentes de publicações e ficam em `comentario`.
-As curtidas são guardadas como IDs de usuários nessa mesma tabela, e denúncias
-ficam em `denuncia`; o fórum não cria tabelas adicionais para essas ações. Em
+`publicacao` contém os tópicos do fórum, organizados por `categoria`. Os usuários
+respondem em `comentario`, que também guarda os IDs de quem curtiu; denúncias
+ficam em `denuncia`. O fórum não cria tabelas adicionais para essas ações. Em
 uma instalação existente, execute uma vez
 [`database/migrations/20261125_forum_interactions.sql`](database/migrations/20261125_forum_interactions.sql)
 para adicionar o armazenamento de curtidas e remover a tabela antiga
 `curtida_comentario`.
 
-Ao publicar um comentário, escolha uma categoria: apoio, dúvida, informação ou
-reflexão. Para adicionar essa coluna a um banco existente, faça backup e execute
-uma única vez
-[`database/migrations/20261125_comment_categories.sql`](database/migrations/20261125_comment_categories.sql).
+Depois, aplique uma vez
+[`database/migrations/20261125_forum_topics.sql`](database/migrations/20261125_forum_topics.sql)
+para relacionar respostas aos tópicos. Comentários antigos são preservados e
+associados a um tópico de transição oculto, sem aparecer na listagem pública.
+Para carregar conteúdo demonstrativo com
+nomes e contas fictícias, execute
+[`database/seeds/forum_examples.sql`](database/seeds/forum_examples.sql); esse
+script pode ser executado novamente sem duplicar os exemplos.
 
 
 ## Integrantes e Divisão de Tarefas

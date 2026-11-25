@@ -6,16 +6,6 @@ use PDOException;
 
 class ForumComment
 {
-    public static function categories(): array
-    {
-        return [
-            'apoio' => 'Apoio',
-            'duvida' => 'Dúvida',
-            'informacao' => 'Informação',
-            'reflexao' => 'Reflexão',
-        ];
-    }
-
     public static function reportReasons(): array
     {
         return [
@@ -27,12 +17,12 @@ class ForumComment
         ];
     }
 
-    public static function all(int $viewerId = 0): array
+    public static function all(int $topicId, int $viewerId = 0): array
     {
         $stmt = Database::connect()->prepare(
             "SELECT comentario.id_comentario AS id,
+                    comentario.id_publicacao AS topic_id,
                     comentario.texto AS body,
-                    comentario.categoria AS category,
                     comentario.data_comentario AS created_at,
                     usuario.id_usuario AS user_id,
                     usuario.nome AS name,
@@ -52,22 +42,36 @@ class ForumComment
              FROM comentario
              INNER JOIN usuario
                 ON usuario.id_usuario = comentario.id_usuario
-             WHERE comentario.status = 'ativo'
+             WHERE comentario.id_publicacao = ?
+               AND comentario.status = 'ativo'
              ORDER BY comentario.data_comentario DESC, comentario.id_comentario DESC"
         );
-        $stmt->execute([(string) $viewerId, $viewerId]);
+        $stmt->execute([(string) $viewerId, $viewerId, $topicId]);
         return $stmt->fetchAll();
     }
 
-    public static function create(int $userId, string $body, string $category): int
+    public static function create(int $topicId, int $userId, string $body): int
     {
         $pdo = Database::connect();
         $stmt = $pdo->prepare(
-            'INSERT INTO comentario (texto, categoria, id_usuario) VALUES (?, ?, ?)'
+            'INSERT INTO comentario (id_publicacao, texto, id_usuario) VALUES (?, ?, ?)'
         );
-        $stmt->execute([$body, $category, $userId]);
+        $stmt->execute([$topicId, $body, $userId]);
 
         return (int) $pdo->lastInsertId();
+    }
+
+    public static function topicId(int $commentId): ?int
+    {
+        $stmt = Database::connect()->prepare(
+            "SELECT id_publicacao
+             FROM comentario
+             WHERE id_comentario = ? AND status = 'ativo'"
+        );
+        $stmt->execute([$commentId]);
+        $topicId = $stmt->fetchColumn();
+
+        return $topicId === false ? null : (int) $topicId;
     }
 
     public static function toggleLike(int $commentId, int $userId): ?bool

@@ -1,0 +1,143 @@
+<div class="forum-page forum-topic-page">
+    <div class="forum-topic-breadcrumb">
+        <a href="<?= url('forum/index') ?>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar aos tópicos</a>
+        <span><?= e($topic['category_name']) ?></span>
+    </div>
+
+    <?php if (!empty($notice)): ?>
+        <p class="forum-comment-notice forum-comment-notice-<?= e($notice['type']) ?>" role="status">
+            <?= e($notice['message']) ?>
+        </p>
+    <?php endif; ?>
+
+    <article class="forum-topic-detail">
+        <p class="forum-eyebrow">Tópico da comunidade</p>
+        <h1><?= e($topic['title']) ?></h1>
+        <div class="forum-topic-detail-meta">
+            <span class="forum-topic-category"><?= e($topic['category_name']) ?></span>
+            <span><?= e($topic['author_name']) ?></span>
+            <time datetime="<?= e($topic['created_at']) ?>">
+                <?= e(date('d/m/Y \à\s H:i', strtotime($topic['created_at']))) ?>
+            </time>
+        </div>
+        <div class="forum-topic-detail-body"><?= nl2br(e($topic['body'])) ?></div>
+    </article>
+
+    <section class="forum-comments" id="respostas" aria-labelledby="replies-title">
+        <header class="forum-comments-heading">
+            <div>
+                <p class="forum-eyebrow">Conversa da comunidade</p>
+                <h2 id="replies-title">Respostas</h2>
+                <p>Responda com respeito e acolhimento. Cada pessoa tem seu próprio tempo e contexto.</p>
+            </div>
+            <span class="forum-comment-count">
+                <?= count($comments) ?> <?= count($comments) === 1 ? 'resposta' : 'respostas' ?>
+            </span>
+        </header>
+
+        <div class="forum-comments-layout">
+            <div class="forum-comment-list">
+                <?php if ($comments): ?>
+                    <?php foreach ($comments as $comment): ?>
+                        <article class="forum-comment" id="comentario-<?= (int) $comment['id'] ?>">
+                            <span class="forum-comment-avatar" aria-hidden="true">
+                                <?= e(mb_strtoupper(mb_substr($comment['name'], 0, 1, 'UTF-8'), 'UTF-8')) ?>
+                            </span>
+                            <div class="forum-comment-content">
+                                <header>
+                                    <h3><?= e(trim($comment['name'] . ' ' . $comment['last_name'])) ?></h3>
+                                    <time datetime="<?= e($comment['created_at']) ?>">
+                                        <?= e(date('d/m/Y \à\s H:i', strtotime($comment['created_at']))) ?>
+                                    </time>
+                                </header>
+                                <p><?= nl2br(e($comment['body'])) ?></p>
+                                <div class="forum-comment-actions">
+                                    <?php if ($isAuthenticated): ?>
+                                        <form method="post" action="<?= url('forum/toggleLike/' . (int) $comment['id']) ?>">
+                                            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                            <button class="forum-comment-action<?= !empty($comment['liked_by_me']) ? ' is-liked' : '' ?>"
+                                                type="submit"
+                                                aria-pressed="<?= !empty($comment['liked_by_me']) ? 'true' : 'false' ?>">
+                                                <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                                                <span><?= !empty($comment['liked_by_me']) ? 'Curtido' : 'Curtir' ?></span>
+                                                <span class="forum-comment-action-count"><?= (int) $comment['like_count'] ?></span>
+                                            </button>
+                                        </form>
+                                    <?php else: ?>
+                                        <a class="forum-comment-action" href="<?= url('auth/login') ?>">
+                                            <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                                            <span>Curtir</span>
+                                            <span class="forum-comment-action-count"><?= (int) $comment['like_count'] ?></span>
+                                        </a>
+                                    <?php endif; ?>
+
+                                    <?php if ($isAuthenticated && (int) $comment['user_id'] !== $viewerId): ?>
+                                        <?php if (!empty($comment['reported_by_me'])): ?>
+                                            <span class="forum-comment-reported">
+                                                <i class="bi bi-flag-fill" aria-hidden="true"></i> Denúncia enviada
+                                            </span>
+                                        <?php else: ?>
+                                            <details class="forum-comment-report">
+                                                <summary><i class="bi bi-flag" aria-hidden="true"></i> Denunciar</summary>
+                                                <form method="post" action="<?= url('forum/reportComment/' . (int) $comment['id']) ?>">
+                                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                                    <label class="visually-hidden" for="motivo-<?= (int) $comment['id'] ?>">Motivo da denúncia</label>
+                                                    <select id="motivo-<?= (int) $comment['id'] ?>" name="motivo" required>
+                                                        <option value="">Selecione um motivo</option>
+                                                        <?php foreach ($reportReasons as $reason => $label): ?>
+                                                            <option value="<?= e($reason) ?>"><?= e($label) ?></option>
+                                                        <?php endforeach; ?>
+                                                    </select>
+                                                    <button type="submit">Enviar denúncia</button>
+                                                </form>
+                                            </details>
+                                        <?php endif; ?>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="forum-comments-empty">
+                        <span aria-hidden="true">♡</span>
+                        <h3>Este tópico ainda não tem respostas.</h3>
+                        <p>Você pode ajudar a iniciar uma conversa respeitosa.</p>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <aside class="forum-comment-compose">
+                <p class="forum-eyebrow">Sua voz importa</p>
+                <h3>Escreva uma resposta</h3>
+
+                <?php if (isset($commentErrors['comment'])): ?>
+                    <p class="forum-comment-error" role="alert"><?= e($commentErrors['comment']) ?></p>
+                <?php endif; ?>
+
+                <?php if ($isAuthenticated): ?>
+                    <form method="post" action="<?= url('forum/storeComment/' . (int) $topic['id']) ?>">
+                        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                        <label for="nova-resposta">Responda com cuidado e respeito.</label>
+                        <textarea id="nova-resposta" name="comentario" rows="6" maxlength="2000" required
+                            placeholder="Escreva sua resposta..."><?= e($oldComment) ?></textarea>
+                        <div class="forum-comment-form-footer">
+                            <span>Até 2.000 caracteres</span>
+                            <button type="submit"><i class="bi bi-send" aria-hidden="true"></i> Publicar resposta</button>
+                        </div>
+                    </form>
+                <?php else: ?>
+                    <p class="forum-comment-login-copy">Entre na sua conta para responder, curtir ou denunciar uma resposta.</p>
+                    <a class="forum-comment-login-button" href="<?= url('auth/login') ?>">
+                        <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar para participar
+                    </a>
+                    <a class="forum-comment-signup" href="<?= url('user/create') ?>">Criar uma conta</a>
+                <?php endif; ?>
+            </aside>
+        </div>
+    </section>
+
+    <div class="forum-back-link">
+        <a href="<?= url('forum/index') ?>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar aos temas e tópicos</a>
+        <span>Informação, acolhimento e caminhos de apoio.</span>
+    </div>
+</div>

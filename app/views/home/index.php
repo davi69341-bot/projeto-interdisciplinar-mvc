@@ -80,16 +80,15 @@
 
     <section class="forum-section" id="forum" aria-labelledby="forum-title">
         <div class="forum-copy">
-            <p class="eyebrow">Uma comunidade em construção</p>
+            <p class="eyebrow">Conversa da comunidade</p>
             <h2 id="forum-title">Um fórum para conversar com respeito e no seu tempo.</h2>
             <p>
-                Estamos preparando um espaço para troca de experiências, perguntas e apoio entre mulheres.
-                A página do fórum já está disponível para conhecer alguns temas; publicações e comentários
-                ainda não estão habilitados.
+                Escolha um tema, compartilhe uma pergunta e converse com a comunidade no seu tempo.
+                As respostas podem ser denunciadas pela comunidade.
             </p>
             <a class="button button-light" href="<?= url('forum/index') ?>"><i class="bi bi-chat-heart" aria-hidden="true"></i> Acessar o fórum</a>
         </div>
-        <div class="forum-preview" aria-label="Prévia do futuro fórum">
+        <div class="forum-preview" aria-label="Prévia dos temas do fórum">
             <div class="forum-preview-header">
                 <span class="forum-preview-dot"></span>
                 <span class="forum-preview-dot"></span>
@@ -101,7 +100,7 @@
                 <p>Histórias, perguntas e apoio.<br><strong>Sem pressa. Sem julgamento.</strong></p>
                 <div class="forum-preview-lines" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
-            <span class="forum-preview-status"><span aria-hidden="true">✦</span> Estamos preparando esse espaço</span>
+            <span class="forum-preview-status"><span aria-hidden="true">✦</span> Conversas com respeito e acolhimento</span>
         </div>
     </section>
 

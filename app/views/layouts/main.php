@@ -3,7 +3,7 @@ $isHome = ($title ?? '') === 'entrenós';
 $isSignup = !empty($isSignup);
 $isLogin = !empty($isLogin);
 $isProfile = !empty($isProfile);
-$isForum = ($title ?? '') === 'Fórum';
+$isForum = !empty($isForumPage) || ($title ?? '') === 'Fórum';
 $isCentral = ($title ?? '') === 'Central de acolhimento';
 $isNoticias = ($title ?? '') === 'Notícias';
 $isSettings = ($title ?? '') === 'Configurações';
@@ -160,7 +160,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
                 <a href="<?= url('home/index') ?>">Página inicial</a>
                 <a href="<?= url('noticias/index') ?>">Notícias e atualizações</a>
                 <a href="<?= url('home/index#feminicidio') ?>">Entenda o feminicídio</a>
-                <a href="<?= url('home/index#forum') ?>">Sobre o futuro fórum</a>
+                <a href="<?= url('forum/index') ?>">Acessar o fórum</a>
                 <a href="<?= url('home/index#sobre') ?>">Nossos princípios</a>
             </div>
             <div class="footer-links footer-support-links">
