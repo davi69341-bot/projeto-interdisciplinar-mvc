@@ -1,5 +1,5 @@
 <?php
-$totalNoticias = is_array($noticias ?? null) ? count($noticias) : 0;
+$totalNoticias = isset($noticias) && is_array($noticias) ? count($noticias) : 0;
 ?>
 <section class="noticias-container" aria-labelledby="noticias-titulo">
     <header class="noticias-hero">
