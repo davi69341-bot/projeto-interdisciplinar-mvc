@@ -5,6 +5,7 @@
     </div>
 
     <header class="profile-cover">
+        <img class="profile-cover-photo" src="<?= asset('img/site/perfil-conversa.jpg') ?>" alt="" aria-hidden="true">
         <img class="profile-cover-flower" src="<?= asset('img/profile-flower.svg') ?>" alt="" aria-hidden="true">
         <div class="profile-cover-inner">
             <p class="profile-cover-eyebrow">ENTRENÓS · UM ESPAÇO DE ACOLHIMENTO</p>

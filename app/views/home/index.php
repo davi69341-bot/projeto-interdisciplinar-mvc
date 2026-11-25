@@ -14,17 +14,15 @@
             <p class="home-hero-note"><span aria-hidden="true">✦</span> Um espaço pensado para escutar sem julgar.</p>
         </div>
 
-        <div class="hero-illustration" role="img" aria-label="Ilustração abstrata com formas e uma mensagem de apoio">
-            <div class="hero-illustration-orbit hero-illustration-orbit-one"></div>
-            <div class="hero-illustration-orbit hero-illustration-orbit-two"></div>
-            <div class="hero-illustration-sun"></div>
-            <div class="hero-illustration-message">
+        <figure class="hero-illustration home-hero-photo">
+            <img class="home-hero-photo-image" src="<?= asset('img/site/home-rede.jpg') ?>"
+                alt="Quatro mulheres conversam e compartilham ideias em um ambiente claro.">
+            <figcaption class="hero-illustration-message">
                 <span class="illustration-mark" aria-hidden="true">✳</span>
-                <p>Escuta que acolhe.<br><strong>Informação que fortalece.</strong></p>
-                <span class="illustration-caption">ENTRE NÓS, HÁ CAMINHOS</span>
-            </div>
-            <span class="hero-illustration-star" aria-hidden="true">✦</span>
-        </div>
+                <p>Mulheres diversas.<br><strong>Ideias que se fortalecem em diálogo.</strong></p>
+                <span class="illustration-caption">ENCONTROS QUE AMPLIAM HORIZONTES</span>
+            </figcaption>
+        </figure>
     </section>
 
     <section class="home-manifesto" aria-label="Propósito do projeto">

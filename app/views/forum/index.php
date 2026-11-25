@@ -13,12 +13,10 @@
             </div>
         </div>
         <div class="forum-hero-art" aria-hidden="true">
-            <span class="forum-art-orbit forum-art-orbit-one"></span>
-            <span class="forum-art-orbit forum-art-orbit-two"></span>
-            <span class="forum-art-sun"></span>
+            <img class="forum-hero-photo" src="<?= asset('img/site/forum-comunidade.jpg') ?>" alt="">
             <div class="forum-art-message">
-                <span>ENTRE NÓS</span>
-                <p>Escuta que acolhe.<br><strong>Informação que fortalece.</strong></p>
+                <span>VOZES DA COMUNIDADE</span>
+                <p>Conexões que<br><strong>fazem a rede crescer.</strong></p>
                 <span class="forum-art-flower">✳</span>
             </div>
         </div>

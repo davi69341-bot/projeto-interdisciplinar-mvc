@@ -4088,6 +4088,16 @@ html[data-motion="reduced"] .motion-reveal {
   color: #fff;
 }
 
+.profile-cover-photo {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
 .profile-cover::before,
 .profile-cover::after {
   position: absolute;
@@ -4096,16 +4106,18 @@ html[data-motion="reduced"] .motion-reveal {
 }
 
 .profile-cover::before {
+  z-index: 1;
   inset: 0;
   background:
+    linear-gradient(90deg, rgb(55 38 57 / 74%), rgb(91 55 77 / 58%) 52%, rgb(79 45 67 / 30%)),
     radial-gradient(circle at 75% 18%, rgb(255 255 255 / 15%) 0 2px, transparent 3px),
     radial-gradient(circle at 84% 38%, rgb(255 255 255 / 13%) 0 3px, transparent 4px),
     radial-gradient(circle at 64% 72%, rgb(255 255 255 / 12%) 0 2px, transparent 3px);
-  background-size: 94px 94px, 137px 137px, 113px 113px;
-  opacity: 0.8;
+  background-size: auto, 94px 94px, 137px 137px, 113px 113px;
 }
 
 .profile-cover::after {
+  z-index: 2;
   right: -5%;
   bottom: -180px;
   width: 70%;
@@ -4117,6 +4129,7 @@ html[data-motion="reduced"] .motion-reveal {
 
 .profile-cover-flower {
   position: absolute;
+  z-index: 3;
   top: -142px;
   right: max(4%, calc((100vw - 1200px) / 2));
   width: clamp(270px, 32vw, 390px);
@@ -4127,7 +4140,7 @@ html[data-motion="reduced"] .motion-reveal {
 
 .profile-cover-inner {
   position: relative;
-  z-index: 1;
+  z-index: 4;
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
   padding: 48px 0 76px;
@@ -4463,6 +4476,10 @@ html[data-motion="reduced"] .motion-reveal {
     opacity: 0.17;
   }
 
+  .profile-cover-photo {
+    object-position: 58% center;
+  }
+
   .profile-shell {
     width: min(100% - 32px, 540px);
     margin-top: -66px;
@@ -4540,5 +4557,157 @@ html[data-motion="reduced"] .motion-reveal {
 @media (prefers-reduced-motion: reduce) {
   .profile-action {
     transition: none;
+  }
+}
+
+.home-hero-photo {
+  margin: 0;
+  padding: 22px;
+  place-items: end;
+}
+
+.home-hero-photo-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.home-hero-photo .hero-illustration-message {
+  position: relative;
+  z-index: 1;
+  width: min(88%, 390px);
+  margin: 0;
+  padding: 27px 28px 23px;
+  transform: none;
+}
+
+.home-hero-photo .illustration-mark {
+  margin-bottom: 16px;
+}
+
+.home-hero-photo .hero-illustration-message p {
+  margin-bottom: 20px;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+}
+
+.central-hero {
+  display: grid;
+  max-width: none;
+  grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.82fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 62px);
+}
+
+.central-hero-copy {
+  max-width: 760px;
+}
+
+.central-hero-photo {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 22px;
+  background: #e8dfdf;
+  box-shadow: 0 20px 55px rgb(61 41 55 / 12%);
+}
+
+.central-hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.central-hero-photo::after {
+  position: absolute;
+  inset: 38% 0 0;
+  background: linear-gradient(transparent, rgb(42 35 42 / 72%));
+  content: "";
+}
+
+.central-hero-photo figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 22px;
+  bottom: 20px;
+  left: 22px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.forum-hero-art {
+  isolation: isolate;
+}
+
+.forum-hero-art::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(48 39 48 / 10%), rgb(48 39 48 / 33%));
+  content: "";
+  pointer-events: none;
+}
+
+.forum-hero-photo {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+}
+
+.forum-art-message {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  width: auto;
+  padding: 16px 18px;
+  transform: none;
+}
+
+.forum-art-message p {
+  margin: 8px 0 4px;
+  font-size: 1.08rem;
+}
+
+.forum-art-message > .forum-art-flower {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+}
+
+@media (max-width: 767.98px) {
+  .home-hero-photo {
+    min-height: 315px;
+    padding: 16px;
+  }
+
+  .home-hero-photo .hero-illustration-message {
+    width: min(94%, 390px);
+    padding: 22px 20px 19px;
+  }
+
+  .central-hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .central-hero-photo {
+    min-height: 320px;
+    margin: 0;
   }
 }

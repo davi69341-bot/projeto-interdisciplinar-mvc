@@ -1,13 +1,21 @@
 <div class="central-page">
     <section class="central-hero" aria-labelledby="central-title">
-        <p class="central-eyebrow">Um espaço de informação e acolhimento</p>
-        <h1 id="central-title">Você não precisa passar por isso sozinha.</h1>
-        <p class="central-intro">
-            Se estiver vivendo uma situação difícil, você merece ser ouvida com respeito.
-            Esta central reúne caminhos para buscar ajuda, no seu tempo e de acordo com o que for seguro para você.
-        </p>
-        <a class="central-primary-link" href="#canais-oficiais"><i class="bi bi-telephone" aria-hidden="true"></i> Ver canais oficiais de ajuda</a>
-        <a class="central-primary-link" href="#atendimento-especializado"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Como buscar atendimento</a>
+        <div class="central-hero-copy">
+            <p class="central-eyebrow">Um espaço de informação e acolhimento</p>
+            <h1 id="central-title">Você não precisa passar por isso sozinha.</h1>
+            <p class="central-intro">
+                Se estiver vivendo uma situação difícil, você merece ser ouvida com respeito.
+                Esta central reúne caminhos para buscar ajuda, no seu tempo e de acordo com o que for seguro para você.
+            </p>
+            <a class="central-primary-link" href="#canais-oficiais"><i class="bi bi-telephone" aria-hidden="true"></i> Ver canais oficiais de ajuda</a>
+            <a class="central-primary-link" href="#atendimento-especializado"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Como buscar atendimento</a>
+        </div>
+        <figure class="central-hero-photo">
+            <img src="<?= asset('img/site/central-acolhimento.jpg') ?>"
+                alt="Duas mulheres conversam em um ambiente acolhedor; uma escuta com atenção."
+                decoding="async">
+            <figcaption>Buscar orientação pode ajudar a conhecer opções, sem pressa para decidir tudo agora.</figcaption>
+        </figure>
     </section>
 
     <section class="central-urgent" aria-labelledby="urgent-help-title">
