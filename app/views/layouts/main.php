@@ -68,26 +68,26 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
         <div class="offcanvas-body site-dashboard-body">
             <p class="site-dashboard-label">Navegação</p>
             <nav class="site-dashboard-nav" aria-label="Navegação principal">
-                <a class="site-dashboard-link<?= $isHome ? ' is-active' : '' ?>" href="<?= url('home/index') ?>" data-bs-dismiss="offcanvas"<?= $isHome ? ' aria-current="page"' : '' ?>>
+                <a class="site-dashboard-link<?= $isHome ? ' is-active' : '' ?>" href="<?= url('home/index') ?>"<?= $isHome ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-house" aria-hidden="true"></i> Início
                 </a>
-                <a class="site-dashboard-link" href="<?= url('user/index') ?>" data-bs-dismiss="offcanvas">
+                <a class="site-dashboard-link" href="<?= url('user/index') ?>">
                     <i class="bi bi-people" aria-hidden="true"></i> Comunidade
                 </a>
-                <a class="site-dashboard-link<?= $isForum ? ' is-active' : '' ?>" href="<?= url('forum/index') ?>" data-bs-dismiss="offcanvas"<?= $isForum ? ' aria-current="page"' : '' ?>>
+                <a class="site-dashboard-link<?= $isForum ? ' is-active' : '' ?>" href="<?= url('forum/index') ?>"<?= $isForum ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-chat-square-heart" aria-hidden="true"></i> Fórum
                 </a>
-                <a class="site-dashboard-link<?= $isCentral ? ' is-active' : '' ?>" href="<?= url('central/index') ?>" data-bs-dismiss="offcanvas"<?= $isCentral ? ' aria-current="page"' : '' ?>>
+                <a class="site-dashboard-link<?= $isCentral ? ' is-active' : '' ?>" href="<?= url('central/index') ?>"<?= $isCentral ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento
                 </a>
-                <a class="site-dashboard-link" href="<?= url('home/index#apoio') ?>" data-bs-dismiss="offcanvas">
+                <a class="site-dashboard-link" href="<?= url('home/index#apoio') ?>">
                     <i class="bi bi-telephone" aria-hidden="true"></i> Encontrar apoio
                 </a>
                 <?php if ($isCentral): ?>
-                    <a class="site-dashboard-link site-dashboard-sub-link" href="<?= url('central/index#direitos') ?>" data-bs-dismiss="offcanvas">
+                    <a class="site-dashboard-link site-dashboard-sub-link" href="<?= url('central/index#direitos') ?>">
                         <i class="bi bi-shield-check" aria-hidden="true"></i> Seus direitos
                     </a>
-                    <a class="site-dashboard-link site-dashboard-sub-link" href="<?= url('central/index#atendimento-especializado') ?>" data-bs-dismiss="offcanvas">
+                    <a class="site-dashboard-link site-dashboard-sub-link" href="<?= url('central/index#atendimento-especializado') ?>">
                         <i class="bi bi-hospital" aria-hidden="true"></i> Atendimento especializado
                     </a>
                 <?php endif; ?>
@@ -106,10 +106,10 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                     </form>
                 <?php else: ?>
                     <div class="site-dashboard-auth-actions">
-                        <a class="site-dashboard-link" href="<?= url('auth/login') ?>" data-bs-dismiss="offcanvas">
+                        <a class="site-dashboard-link" href="<?= url('auth/login') ?>">
                             <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar
                         </a>
-                        <a class="site-dashboard-link" href="<?= url('user/create') ?>" data-bs-dismiss="offcanvas">
+                        <a class="site-dashboard-link" href="<?= url('user/create') ?>">
                             <i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta
                         </a>
                     </div>
