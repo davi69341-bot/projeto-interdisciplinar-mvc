@@ -1,4 +1,143 @@
+var settingsStorageKey = "entrenos.site-preferences";
+var sitePreferencesStorageAvailable = true;
+
+function defaultSitePreferences() {
+  return {
+    fontSize: "normal",
+    highContrast: false,
+    reduceMotion:
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    relaxedSpacing: false,
+  };
+}
+
+function readSitePreferences() {
+  var defaults = defaultSitePreferences();
+  var stored;
+  var rawPreferences;
+
+  try {
+    rawPreferences = window.localStorage.getItem(settingsStorageKey);
+  } catch (error) {
+    sitePreferencesStorageAvailable = false;
+    console.error("Não foi possível ler as preferências salvas.", error);
+    return defaults;
+  }
+
+  if (!rawPreferences) {
+    return defaults;
+  }
+
+  try {
+    stored = JSON.parse(rawPreferences);
+  } catch (error) {
+    console.error("As preferências salvas não puderam ser interpretadas.", error);
+    return defaults;
+  }
+
+  if (!stored || typeof stored !== "object" || Array.isArray(stored)) {
+    console.error("O formato das preferências salvas é inválido.");
+    return defaults;
+  }
+
+  return {
+    fontSize:
+      ["normal", "large", "larger"].indexOf(stored.fontSize) !== -1
+        ? stored.fontSize
+        : defaults.fontSize,
+    highContrast:
+      typeof stored.highContrast === "boolean"
+        ? stored.highContrast
+        : defaults.highContrast,
+    reduceMotion:
+      typeof stored.reduceMotion === "boolean"
+        ? stored.reduceMotion
+        : defaults.reduceMotion,
+    relaxedSpacing:
+      typeof stored.relaxedSpacing === "boolean"
+        ? stored.relaxedSpacing
+        : defaults.relaxedSpacing,
+  };
+}
+
+function applySitePreferences(preferences) {
+  var root = document.documentElement;
+  root.dataset.fontSize = preferences.fontSize;
+  root.dataset.contrast = preferences.highContrast ? "high" : "normal";
+  root.dataset.motion = preferences.reduceMotion ? "reduced" : "full";
+  root.dataset.lineSpacing = preferences.relaxedSpacing ? "relaxed" : "normal";
+}
+
+var sitePreferences = readSitePreferences();
+applySitePreferences(sitePreferences);
+
 document.addEventListener("DOMContentLoaded", function () {
+  var settingsPage = document.querySelector("[data-site-settings]");
+  if (settingsPage) {
+    var status = settingsPage.querySelector("[data-settings-status]");
+    var controls = settingsPage.querySelectorAll("[data-preference]");
+    var storageAvailable = sitePreferencesStorageAvailable;
+
+    controls.forEach(function (control) {
+      var preference = control.dataset.preference;
+      control[control.type === "checkbox" ? "checked" : "value"] =
+        sitePreferences[preference];
+    });
+
+    function saveSettings(preferences, message) {
+      sitePreferences = preferences;
+      applySitePreferences(sitePreferences);
+
+      try {
+        window.localStorage.setItem(
+          settingsStorageKey,
+          JSON.stringify(sitePreferences)
+        );
+        storageAvailable = true;
+      } catch (error) {
+        storageAvailable = false;
+        console.error("Não foi possível salvar as preferências.", error);
+      }
+
+      status.textContent = storageAvailable
+        ? message
+        : "As alterações valem nesta página, mas o navegador não permitiu salvá-las.";
+    }
+
+    controls.forEach(function (control) {
+      control.addEventListener("change", function () {
+        var updatedPreferences = {};
+
+        controls.forEach(function (setting) {
+          updatedPreferences[setting.dataset.preference] =
+            setting.type === "checkbox" ? setting.checked : setting.value;
+        });
+
+        saveSettings(updatedPreferences, "Preferências salvas neste navegador.");
+      });
+    });
+
+    settingsPage
+      .querySelector("[data-reset-settings]")
+      .addEventListener("click", function () {
+        var defaults = defaultSitePreferences();
+
+        controls.forEach(function (control) {
+          var preference = control.dataset.preference;
+          control[control.type === "checkbox" ? "checked" : "value"] =
+            defaults[preference];
+        });
+
+        saveSettings(defaults, "Preferências restauradas ao padrão.");
+      });
+
+    if (!storageAvailable) {
+      status.textContent =
+        "O navegador não permitiu acessar as preferências salvas.";
+    }
+  }
+
   var progressBar = document.createElement("div");
   var progressFrame = false;
 

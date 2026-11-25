@@ -3773,3 +3773,227 @@ html.site-motion .support-section.is-visible > h2::after {
     padding-top: 48px;
   }
 }
+
+html[data-font-size="large"] {
+  font-size: 112.5%;
+}
+
+html[data-font-size="larger"] {
+  font-size: 125%;
+}
+
+html[data-line-spacing="relaxed"] body {
+  line-height: 1.75;
+}
+
+html[data-contrast="high"] main {
+  filter: contrast(1.25);
+}
+
+html[data-contrast="high"] a:not(.central-emergency-link) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+html[data-contrast="high"] :focus-visible {
+  outline: 3px solid #000 !important;
+  outline-offset: 3px !important;
+}
+
+html[data-motion="reduced"],
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  animation-delay: 0ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-delay: 0ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion="reduced"] .motion-reveal {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+.settings-main {
+  width: min(100% - 32px, 900px);
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.settings-page {
+  color: #302833;
+  font-family: Arial, sans-serif;
+}
+
+.settings-header {
+  max-width: 680px;
+  margin-bottom: 30px;
+}
+
+.settings-eyebrow {
+  margin-bottom: 8px;
+  color: #a66c91;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.settings-header h1 {
+  margin-bottom: 12px;
+  color: #302833;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.settings-header > p:last-child,
+.settings-card-heading p,
+.settings-option-copy p {
+  color: #655c65;
+  line-height: 1.65;
+}
+
+.settings-header > p:last-child {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+}
+
+.settings-card {
+  border: 1px solid #eadfe4;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(75 47 67 / 7%);
+  padding: 28px;
+}
+
+.settings-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.settings-card-heading > i {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: 14px;
+  background: #f5e9ed;
+  color: #873e55;
+  font-size: 1.4rem;
+}
+
+.settings-card-heading h2 {
+  margin: 2px 0 5px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.settings-card-heading p {
+  margin-bottom: 0;
+}
+
+.settings-option {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid #eee5e0;
+  padding: 16px 0;
+}
+
+.settings-option-copy label {
+  color: #302833;
+  font-weight: 700;
+}
+
+.settings-option-copy p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+
+.settings-option select {
+  min-width: 170px;
+  border: 1px solid #b9aab2;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #302833;
+  padding: 9px 34px 9px 12px;
+}
+
+.settings-option input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  accent-color: #873e55;
+  cursor: pointer;
+}
+
+.settings-option :focus-visible,
+.settings-reset:focus-visible {
+  outline: 3px solid rgb(135 62 85 / 45%);
+  outline-offset: 3px;
+}
+
+.settings-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.settings-status {
+  margin: 0;
+  color: #655c65;
+  font-size: 0.9rem;
+}
+
+.settings-reset {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #b94f68;
+  border-radius: 999px;
+  background: #fff;
+  color: #873e55;
+  font-weight: 700;
+  padding: 9px 16px;
+}
+
+.settings-reset:hover {
+  background: #f5e9ed;
+}
+
+@media (max-width: 600px) {
+  .settings-main {
+    padding: 34px 0 48px;
+  }
+
+  .settings-card {
+    padding: 20px 18px;
+  }
+
+  .settings-option {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .settings-option select {
+    min-width: 135px;
+  }
+
+  .settings-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

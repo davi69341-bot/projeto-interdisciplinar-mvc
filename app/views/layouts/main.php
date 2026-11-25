@@ -4,6 +4,7 @@ $isSignup = !empty($isSignup);
 $isLogin = !empty($isLogin);
 $isForum = ($title ?? '') === 'Fórum';
 $isCentral = ($title ?? '') === 'Central de acolhimento';
+$isSettings = ($title ?? '') === 'Configurações';
 $isAuthenticated = !empty($isAuthenticated);
 $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
 ?>
@@ -83,6 +84,9 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
                 <a class="site-dashboard-link" href="<?= url('home/index#apoio') ?>">
                     <i class="bi bi-telephone" aria-hidden="true"></i> Encontrar apoio
                 </a>
+                <a class="site-dashboard-link<?= $isSettings ? ' is-active' : '' ?>" href="<?= url('settings/index') ?>"<?= $isSettings ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-gear" aria-hidden="true"></i> Configurações
+                </a>
                 <?php if ($isCentral): ?>
                     <a class="site-dashboard-link site-dashboard-sub-link" href="<?= url('central/index#direitos') ?>">
                         <i class="bi bi-shield-check" aria-hidden="true"></i> Seus direitos
@@ -127,7 +131,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
         </div>
     </div>
 
-    <main id="conteudo-principal" class="<?= $isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : 'container py-4')))) ?>">
+    <main id="conteudo-principal" class="<?= $isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4'))))) ?>">
         <?= $content ?>
     </main>
 
