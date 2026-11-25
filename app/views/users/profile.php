@@ -1,23 +1,91 @@
-<section class="row justify-content-center" aria-labelledby="profile-title">
-    <div class="col-12 col-md-8 col-lg-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <div class="d-flex align-items-center gap-3 mb-4">
-                    <i class="bi bi-person-circle fs-1 text-secondary" aria-hidden="true"></i>
+<section class="profile-page" aria-labelledby="profile-name">
+    <div class="profile-flora" aria-hidden="true">
+        <img class="profile-flower profile-flower-left" src="<?= asset('img/profile-flower.svg') ?>" alt="">
+        <img class="profile-flower profile-flower-right" src="<?= asset('img/profile-flower.svg') ?>" alt="">
+    </div>
+
+    <header class="profile-cover">
+        <img class="profile-cover-flower" src="<?= asset('img/profile-flower.svg') ?>" alt="" aria-hidden="true">
+        <div class="profile-cover-inner">
+            <p class="profile-cover-eyebrow">ENTRENÓS · UM ESPAÇO DE ACOLHIMENTO</p>
+            <p class="profile-cover-message">Florescer também é seguir no próprio tempo.</p>
+        </div>
+    </header>
+
+    <div class="profile-shell">
+        <header class="profile-identity">
+            <div class="profile-avatar">
+                <img src="<?= asset('img/profile-avatar.svg') ?>" alt="Ilustração usada como foto de perfil">
+            </div>
+
+            <div class="profile-identity-copy">
+                <p class="profile-eyebrow">MEU PERFIL</p>
+                <h1 id="profile-name"><?= e($user['name']) ?> <?= e($user['last_name']) ?></h1>
+                <p class="profile-member-line">
+                    <i class="bi bi-flower1" aria-hidden="true"></i>
+                    <?= e($roleLabel) ?> <span aria-hidden="true">·</span> Desde <?= e($memberSince) ?>
+                </p>
+            </div>
+
+            <div class="profile-identity-actions">
+                <a class="profile-action profile-action-primary" href="<?= url('user/edit/' . (int) $user['id']) ?>">
+                    <i class="bi bi-pencil" aria-hidden="true"></i> Editar perfil
+                </a>
+                <a class="profile-action profile-action-secondary" href="<?= url('forum/index') ?>">
+                    <i class="bi bi-chat-heart" aria-hidden="true"></i> Ir ao fórum
+                </a>
+            </div>
+        </header>
+
+        <div class="profile-content-grid">
+            <section class="profile-card" aria-labelledby="profile-details-title">
+                <div class="profile-card-heading">
+                    <span class="profile-card-icon"><i class="bi bi-person-vcard" aria-hidden="true"></i></span>
                     <div>
-                        <p class="text-uppercase text-secondary small fw-bold mb-1">Minha conta</p>
-                        <h1 id="profile-title" class="h3 mb-0"><?= e($user['name']) ?> <?= e($user['last_name']) ?></h1>
+                        <h2 id="profile-details-title">Informações da conta</h2>
+                        <p>Seus dados básicos, em um só lugar.</p>
                     </div>
                 </div>
 
-                <dl class="mb-0">
-                    <dt class="text-secondary small">Nome</dt>
-                    <dd class="mb-3"><?= e($user['name']) ?> <?= e($user['last_name']) ?></dd>
-
-                    <dt class="text-secondary small">E-mail</dt>
-                    <dd class="mb-0"><?= e($user['email']) ?></dd>
+                <dl class="profile-details">
+                    <div class="profile-detail">
+                        <dt><i class="bi bi-person" aria-hidden="true"></i> Nome completo</dt>
+                        <dd><?= e($user['name']) ?> <?= e($user['last_name']) ?></dd>
+                    </div>
+                    <div class="profile-detail">
+                        <dt><i class="bi bi-envelope" aria-hidden="true"></i> E-mail</dt>
+                        <dd><a href="mailto:<?= e($user['email']) ?>"><?= e($user['email']) ?></a></dd>
+                    </div>
+                    <div class="profile-detail">
+                        <dt><i class="bi bi-calendar-heart" aria-hidden="true"></i> Na comunidade desde</dt>
+                        <dd><?= e($memberSince) ?></dd>
+                    </div>
+                    <div class="profile-detail">
+                        <dt><i class="bi bi-flower2" aria-hidden="true"></i> Participação</dt>
+                        <dd><?= e($roleLabel) ?></dd>
+                    </div>
                 </dl>
-            </div>
+            </section>
+
+            <aside class="profile-side-column" aria-label="Atalhos e acolhimento">
+                <section class="profile-card profile-community-card" aria-labelledby="profile-community-title">
+                    <span class="profile-card-icon"><i class="bi bi-chat-square-heart" aria-hidden="true"></i></span>
+                    <h2 id="profile-community-title">Sua comunidade</h2>
+                    <p>Encontre conversas, compartilhe experiências e acolha outras mulheres no seu ritmo.</p>
+                    <a class="profile-text-link" href="<?= url('forum/index') ?>">
+                        Conhecer o fórum <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </section>
+
+                <section class="profile-card profile-support-card" aria-labelledby="profile-support-title">
+                    <i class="bi bi-heart profile-support-icon" aria-hidden="true"></i>
+                    <h2 id="profile-support-title">Um lembrete para você</h2>
+                    <p>Este espaço é seu. Compartilhe apenas aquilo que se sentir confortável em dividir.</p>
+                    <a class="profile-text-link" href="<?= url('central/index') ?>">
+                        Encontrar acolhimento <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </section>
+            </aside>
         </div>
     </div>
 </section>

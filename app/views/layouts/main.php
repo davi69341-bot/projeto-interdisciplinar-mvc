@@ -2,6 +2,7 @@
 $isHome = ($title ?? '') === 'entrenós';
 $isSignup = !empty($isSignup);
 $isLogin = !empty($isLogin);
+$isProfile = !empty($isProfile);
 $isForum = ($title ?? '') === 'Fórum';
 $isCentral = ($title ?? '') === 'Central de acolhimento';
 $isSettings = ($title ?? '') === 'Configurações';
@@ -26,7 +27,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
     <link rel="stylesheet" href="<?= asset('css/estilo.css') ?>">
 </head>
 
-<body class="<?= $usesHomeTheme ? 'home-body' : ($isForum ? 'forum-body' : 'bg-light') ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
+<body class="<?= $isProfile ? 'profile-body' : ($usesHomeTheme ? 'home-body' : ($isForum ? 'forum-body' : 'bg-light')) ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
     <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
     <nav class="navbar site-header home-navbar navbar-light">
@@ -131,7 +132,7 @@ $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
         </div>
     </div>
 
-    <main id="conteudo-principal" class="<?= $isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4'))))) ?>">
+    <main id="conteudo-principal" class="<?= $isProfile ? 'profile-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4')))))) ?>">
         <?= $content ?>
     </main>
 

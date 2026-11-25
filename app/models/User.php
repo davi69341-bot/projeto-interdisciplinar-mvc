@@ -22,7 +22,7 @@ class User
     {
         $stmt = Database::connect()->prepare(
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
-                    email
+                    email, perfil AS role, data_cadastro AS registered_at
              FROM usuario
              WHERE id_usuario = ?'
         );

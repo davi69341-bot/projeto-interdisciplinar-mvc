@@ -20,7 +20,14 @@ class UserController extends Controller
 
         $this->render('users/profile', [
             'title' => 'Meu perfil',
+            'isProfile' => true,
             'user' => $user,
+            'roleLabel' => [
+                'usuaria' => 'Membro da comunidade',
+                'moderador' => 'Moderação',
+                'admin' => 'Administração',
+            ][$user['role']] ?? 'Membro da comunidade',
+            'memberSince' => date('d/m/Y', strtotime($user['registered_at'])),
         ]);
     }
 
