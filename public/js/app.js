@@ -216,4 +216,39 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+
+  document
+    .querySelectorAll("[data-profile-image-input]")
+    .forEach(function (input) {
+      var previews = document.querySelectorAll(
+        '[data-profile-preview="' + input.dataset.profileImageInput + '"]'
+      );
+      var previewUrl;
+
+      if (!previews.length) {
+        return;
+      }
+
+      input.addEventListener("change", function () {
+        var file = input.files && input.files[0];
+        if (!file) {
+          return;
+        }
+
+        if (previewUrl) {
+          window.URL.revokeObjectURL(previewUrl);
+        }
+
+        previewUrl = window.URL.createObjectURL(file);
+        previews.forEach(function (preview) {
+          preview.src = previewUrl;
+        });
+      });
+
+      window.addEventListener("pagehide", function () {
+        if (previewUrl) {
+          window.URL.revokeObjectURL(previewUrl);
+        }
+      });
+    });
 });

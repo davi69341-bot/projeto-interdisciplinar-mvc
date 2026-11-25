@@ -22,10 +22,6 @@
             <div class="profile-identity-copy">
                 <p class="profile-eyebrow">MEU PERFIL</p>
                 <h1 id="profile-name"><?= e($user['name']) ?> <?= e($user['last_name']) ?></h1>
-                <p class="profile-member-line">
-                    <i class="bi bi-flower1" aria-hidden="true"></i>
-                    <?= e($roleLabel) ?> <span aria-hidden="true">·</span> Desde <?= e($memberSince) ?>
-                </p>
             </div>
 
             <div class="profile-identity-actions">

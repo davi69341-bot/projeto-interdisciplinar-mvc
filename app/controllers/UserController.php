@@ -121,7 +121,7 @@ class UserController extends Controller
         }
 
         $this->render('users/edit', [
-            'title' => 'Editar usuário',
+            'title' => 'Editar perfil',
             'user' => $user,
             'errors' => [],
             'old' => $user,
@@ -153,7 +153,7 @@ class UserController extends Controller
             http_response_code(422);
 
             $this->render('users/edit', [
-                'title' => 'Editar usuário',
+                'title' => 'Editar perfil',
                 'user' => $user,
                 'errors' => $errors,
                 'old' => $input,
@@ -165,7 +165,10 @@ class UserController extends Controller
 
         User::update((int) $user['id'], $input);
 
-        header('Location: ' . url('user/index'));
+        $redirect = (int) $user['id'] === (int) $_SESSION['user_id']
+            ? 'user/profile'
+            : 'user/index';
+        header('Location: ' . url($redirect));
         exit;
     }
 

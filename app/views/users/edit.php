@@ -1,42 +1,138 @@
-<div class="row justify-content-center">
-    <div class="col-12 col-md-8 col-lg-6">
+<section class="profile-edit-page" aria-labelledby="profile-edit-title">
+    <header class="profile-edit-heading">
+        <a class="profile-edit-back" href="<?= url('user/profile') ?>">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar ao perfil
+        </a>
+        <p class="profile-edit-eyebrow">SEU ESPAÇO, DO SEU JEITO</p>
+        <h1 id="profile-edit-title">Editar meu perfil</h1>
+        <p>Atualize suas informações e personalize as imagens que representam você na comunidade.</p>
+    </header>
 
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h1 class="h4 mb-4"><?= e($title) ?></h1>
+    <form class="profile-edit-form" method="post"
+        action="<?= url('user/update/' . (int) $user['id']) ?>"
+        enctype="multipart/form-data" data-validate novalidate>
+        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
 
-                <form method="post" action="<?= url('user/update/' . (int) $user['id']) ?>" data-validate novalidate>
-                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Nome</label>
-                        <input id="name" name="name"
-                            class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
-                            value="<?= e($old['name'] ?? '') ?>">
-                        <div class="invalid-feedback"><?= e($errors['name'] ?? '') ?></div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="last_name" class="form-label">Sobrenome</label>
-                        <input id="last_name" name="last_name"
-                            class="form-control <?= isset($errors['last_name']) ? 'is-invalid' : '' ?>"
-                            value="<?= e($old['last_name'] ?? '') ?>">
-                        <div class="invalid-feedback"><?= e($errors['last_name'] ?? '') ?></div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="email" class="form-label">E-mail</label>
-                        <input id="email" name="email"
-                            class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>"
-                            value="<?= e($old['email'] ?? '') ?>">
-                        <div class="invalid-feedback"><?= e($errors['email'] ?? '') ?></div>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">Salvar alterações</button>
-                    <a class="btn btn-outline-secondary" href="<?= url('user/index') ?>">Cancelar</a>
-                </form>
+        <section class="profile-edit-banner-card" aria-labelledby="profile-banner-title">
+            <div class="profile-edit-banner-preview">
+                <img src="<?= asset('img/site/perfil-conversa.jpg') ?>"
+                    alt="" data-profile-preview="banner">
+                <div class="profile-edit-banner-overlay">
+                    <p class="profile-edit-banner-label">PRÉVIA DO SEU PERFIL</p>
+                    <h2 id="profile-banner-title">Uma imagem para dar boas-vindas.</h2>
+                </div>
+                <span class="profile-edit-avatar-preview" aria-hidden="true">
+                    <img src="<?= asset('img/profile-avatar.svg') ?>" alt=""
+                        data-profile-preview="profile">
+                </span>
             </div>
+
+            <div class="profile-edit-banner-control">
+                <div>
+                    <label for="banner_photo">Imagem do banner</label>
+                    <p>Uma foto horizontal funciona melhor neste espaço.</p>
+                </div>
+                <input id="banner_photo" name="banner_photo" type="file"
+                    class="form-control" accept="image/jpeg,image/png,image/webp"
+                    data-profile-image-input="banner" aria-describedby="banner-photo-help">
+                <small id="banner-photo-help">JPG, PNG ou WebP. A prévia é temporária; o envio será conectado ao armazenamento de imagens depois.</small>
+            </div>
+        </section>
+
+        <div class="profile-edit-grid">
+            <div class="profile-edit-main-column">
+                <section class="profile-edit-card" aria-labelledby="profile-images-title">
+                    <div class="profile-edit-card-heading">
+                        <span class="profile-edit-icon"><i class="bi bi-images" aria-hidden="true"></i></span>
+                        <div>
+                            <h2 id="profile-images-title">Sua foto de perfil</h2>
+                            <p>Escolha uma imagem que ajude a comunidade a reconhecer você.</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-edit-avatar-control">
+                        <div class="profile-edit-avatar-preview profile-edit-avatar-preview-large">
+                            <img src="<?= asset('img/profile-avatar.svg') ?>" alt=""
+                                data-profile-preview="profile">
+                        </div>
+                        <div class="profile-edit-file-control">
+                            <label for="profile_photo">Foto de perfil</label>
+                            <input id="profile_photo" name="profile_photo" type="file"
+                                class="form-control" accept="image/jpeg,image/png,image/webp"
+                                data-profile-image-input="profile" aria-describedby="profile-photo-help">
+                            <small id="profile-photo-help">Prefira uma imagem quadrada. JPG, PNG ou WebP.</small>
+                        </div>
+                    </div>
+
+                    <p class="profile-edit-note">
+                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                        As imagens selecionadas aparecem como prévia nesta tela. O salvamento delas depende da integração de upload no servidor.
+                    </p>
+                </section>
+
+                <section class="profile-edit-card" aria-labelledby="profile-details-title">
+                    <div class="profile-edit-card-heading">
+                        <span class="profile-edit-icon"><i class="bi bi-person-vcard" aria-hidden="true"></i></span>
+                        <div>
+                            <h2 id="profile-details-title">Informações pessoais</h2>
+                            <p>Mantenha seus dados de conta atualizados.</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-edit-fields">
+                        <div class="profile-edit-field">
+                            <label for="name">Nome</label>
+                            <input id="name" name="name" type="text" autocomplete="given-name"
+                                maxlength="100" required
+                                class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
+                                value="<?= e($old['name'] ?? $user['name']) ?>"
+                                aria-describedby="name-feedback">
+                            <div id="name-feedback" class="invalid-feedback"><?= e($errors['name'] ?? '') ?></div>
+                        </div>
+
+                        <div class="profile-edit-field">
+                            <label for="last_name">Sobrenome</label>
+                            <input id="last_name" name="last_name" type="text" autocomplete="family-name"
+                                maxlength="100" required
+                                class="form-control <?= isset($errors['last_name']) ? 'is-invalid' : '' ?>"
+                                value="<?= e($old['last_name'] ?? $user['last_name']) ?>"
+                                aria-describedby="last-name-feedback">
+                            <div id="last-name-feedback" class="invalid-feedback"><?= e($errors['last_name'] ?? '') ?></div>
+                        </div>
+
+                        <div class="profile-edit-field profile-edit-field-full">
+                            <label for="email">E-mail</label>
+                            <input id="email" name="email" type="email" autocomplete="email"
+                                maxlength="150" required
+                                class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>"
+                                value="<?= e($old['email'] ?? $user['email']) ?>"
+                                aria-describedby="email-feedback">
+                            <div id="email-feedback" class="invalid-feedback"><?= e($errors['email'] ?? '') ?></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="profile-edit-side-column" aria-label="Orientações para editar o perfil">
+                <section class="profile-edit-tip-card">
+                    <span class="profile-edit-tip-icon"><i class="bi bi-heart" aria-hidden="true"></i></span>
+                    <p class="profile-edit-eyebrow">COM CARINHO</p>
+                    <h2>Você escolhe o que compartilhar.</h2>
+                    <p>Use imagens que façam você se sentir confortável. Você pode trocar sua escolha quando quiser.</p>
+                </section>
+
+                <section class="profile-edit-help-card">
+                    <h2><i class="bi bi-shield-check" aria-hidden="true"></i> Sobre suas imagens</h2>
+                    <p>Os campos já estão preparados para receber arquivos junto com o formulário. A validação e o armazenamento seguros no servidor ainda precisam ser implementados.</p>
+                </section>
+            </aside>
         </div>
 
-    </div>
-</div>
+        <div class="profile-edit-actions">
+            <a class="profile-edit-cancel" href="<?= url('user/profile') ?>">Cancelar</a>
+            <button class="profile-edit-save" type="submit">
+                <i class="bi bi-check2" aria-hidden="true"></i> Salvar dados do perfil
+            </button>
+        </div>
+    </form>
+</section>
