@@ -5,10 +5,11 @@ $isLogin = !empty($isLogin);
 $isProfile = !empty($isProfile);
 $isForum = ($title ?? '') === 'Fórum';
 $isCentral = ($title ?? '') === 'Central de acolhimento';
+$isNoticias = ($title ?? '') === 'Notícias';
 $isSettings = ($title ?? '') === 'Configurações';
 $isAuthenticated = !empty($isAuthenticated);
-$usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral;
-$ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isForum ? 'forum' : ($isSignup ? 'signup' : ($isLogin ? 'login' : ($isSettings ? 'settings' : 'account')))));
+$usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral || $isNoticias;
+$ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'noticias' : ($isForum ? 'forum' : ($isSignup ? 'signup' : ($isLogin ? 'login' : ($isSettings ? 'settings' : 'account'))))));
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -83,6 +84,9 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isForum ? 'forum
                 <a class="site-dashboard-link<?= $isCentral ? ' is-active' : '' ?>" href="<?= url('central/index') ?>"<?= $isCentral ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-heart-pulse" aria-hidden="true"></i> Central de acolhimento
                 </a>
+                <a class="site-dashboard-link<?= $isNoticias ? ' is-active' : '' ?>" href="<?= url('noticias/index') ?>"<?= $isNoticias ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-newspaper" aria-hidden="true"></i> Notícias
+                </a>
                 <a class="site-dashboard-link" href="<?= url('home/index#apoio') ?>">
                     <i class="bi bi-telephone" aria-hidden="true"></i> Encontrar apoio
                 </a>
@@ -122,7 +126,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isForum ? 'forum
                 <?php endif; ?>
             </div>
 
-            <?php if ($isHome || $isCentral || $isSignup || $isLogin): ?>
+            <?php if ($isHome || $isCentral || $isNoticias || $isSignup || $isLogin): ?>
                 <a class="site-dashboard-quick-exit" href="https://www.google.com"
                     onclick="window.location.replace(this.href); return false;"
                     data-bs-dismiss="offcanvas" aria-label="Sair rapidamente desta página"
@@ -133,7 +137,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isForum ? 'forum
         </div>
     </div>
 
-    <main id="conteudo-principal" class="<?= $isProfile ? 'profile-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4')))))) ?>">
+    <main id="conteudo-principal" class="<?= $isProfile ? 'profile-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isNoticias ? 'noticias-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4'))))))) ?>">
         <?php if (!$isProfile): ?>
             <div class="site-page-ornaments site-page-ornaments--<?= e($ornamentTheme) ?>" aria-hidden="true">
                 <span class="site-page-ornament site-page-ornament-flower"></span>
@@ -154,6 +158,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isForum ? 'forum
             <div class="footer-links">
                 <h2>Explore</h2>
                 <a href="<?= url('home/index') ?>">Página inicial</a>
+                <a href="<?= url('noticias/index') ?>">Notícias e atualizações</a>
                 <a href="<?= url('home/index#feminicidio') ?>">Entenda o feminicídio</a>
                 <a href="<?= url('home/index#forum') ?>">Sobre o futuro fórum</a>
                 <a href="<?= url('home/index#sobre') ?>">Nossos princípios</a>
