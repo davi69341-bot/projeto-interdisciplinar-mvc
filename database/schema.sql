@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS publicacao (
 CREATE TABLE IF NOT EXISTS comentario (
     id_comentario INT NOT NULL AUTO_INCREMENT,
     texto TEXT NOT NULL,
+    categoria VARCHAR(20) NOT NULL DEFAULT 'reflexao',
     status VARCHAR(20) NOT NULL DEFAULT 'ativo',
     data_comentario DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     id_publicacao INT NOT NULL,
@@ -70,7 +71,9 @@ CREATE TABLE IF NOT EXISTS comentario (
         FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)
         ON DELETE CASCADE,
     CONSTRAINT ck_comentario_status
-        CHECK (status IN ('ativo', 'oculto', 'removido'))
+        CHECK (status IN ('ativo', 'oculto', 'removido')),
+    CONSTRAINT ck_comentario_categoria
+        CHECK (categoria IN ('apoio', 'duvida', 'informacao', 'reflexao'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS denuncia (

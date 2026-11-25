@@ -29,6 +29,8 @@ class ForumController extends Controller
 
         $submittedComment = $_POST['comentario'] ?? null;
         $comment = is_string($submittedComment) ? trim($submittedComment) : '';
+        $submittedCategory = $_POST['categoria'] ?? null;
+        $category = is_string($submittedCategory) ? $submittedCategory : '';
         $errors = [];
 
         if ($comment === '') {
@@ -37,11 +39,16 @@ class ForumController extends Controller
             $errors['comentario'] = 'O comentário deve ter no máximo 2.000 caracteres.';
         }
 
+        if (!array_key_exists($category, ForumComment::categories())) {
+            $errors['categoria'] = 'Escolha uma categoria para o comentário.';
+        }
+
         if ($errors) {
             http_response_code(422);
             $this->renderIndex([
                 'errors' => $errors,
                 'oldComment' => $comment,
+                'oldCategory' => $category,
             ]);
             return;
         }
@@ -56,7 +63,12 @@ class ForumController extends Controller
             return;
         }
 
-        ForumComment::create($publicationId, (int) $_SESSION['user_id'], $comment);
+        ForumComment::create(
+            $publicationId,
+            (int) $_SESSION['user_id'],
+            $comment,
+            $category
+        );
 
         header('Location: ' . url('forum/index#comentarios'));
         exit;
@@ -76,6 +88,8 @@ class ForumController extends Controller
             'csrf' => $this->csrfToken(),
             'errors' => [],
             'oldComment' => '',
+            'oldCategory' => 'reflexao',
+            'categories' => ForumComment::categories(),
         ], $formData));
     }
 }

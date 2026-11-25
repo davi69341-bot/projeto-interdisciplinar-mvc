@@ -36,6 +36,11 @@ Comentários do fórum são vinculados a uma publicação ativa da categoria
 publicação de comentários fica indisponível até que um tópico ativo seja
 cadastrado.
 
+Ao publicar um comentário, escolha uma categoria: apoio, dúvida, informação ou
+reflexão. Para adicionar essa coluna a um banco existente, faça backup e execute
+uma única vez
+[`database/migrations/20261125_comment_categories.sql`](database/migrations/20261125_comment_categories.sql).
+
 
 ## Integrantes e Divisão de Tarefas
 

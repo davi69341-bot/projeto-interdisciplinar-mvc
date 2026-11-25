@@ -124,6 +124,9 @@
                                         <?= e(date('d/m/Y \à\s H:i', strtotime($comment['created_at']))) ?>
                                     </time>
                                 </header>
+                                <span class="forum-comment-category">
+                                    <?= e($categories[$comment['category']] ?? $categories['reflexao']) ?>
+                                </span>
                                 <p><?= nl2br(e($comment['body'])) ?></p>
                             </div>
                         </article>
@@ -147,6 +150,9 @@
                     <?php elseif (isset($errors['comentario'])): ?>
                         <p class="forum-comment-error" role="alert"><?= e($errors['comentario']) ?></p>
                     <?php endif; ?>
+                    <?php if (isset($errors['categoria'])): ?>
+                        <p class="forum-comment-error" role="alert"><?= e($errors['categoria']) ?></p>
+                    <?php endif; ?>
 
                     <?php if ($canComment): ?>
                         <form method="post" action="<?= url('forum/storeComment') ?>">
@@ -154,6 +160,14 @@
                             <label for="novo-comentario">
                                 Escreva com respeito e acolhimento, <?= e($userName) ?>.
                             </label>
+                            <label for="categoria-comentario">Categoria do comentário</label>
+                            <select id="categoria-comentario" name="categoria" required>
+                                <?php foreach ($categories as $value => $label): ?>
+                                    <option value="<?= e($value) ?>"<?= $oldCategory === $value ? ' selected' : '' ?>>
+                                        <?= e($label) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
                             <textarea id="novo-comentario" name="comentario" rows="5"
                                 maxlength="2000" required
                                 placeholder="Compartilhe uma reflexão ou palavra de apoio..."><?= e($oldComment) ?></textarea>

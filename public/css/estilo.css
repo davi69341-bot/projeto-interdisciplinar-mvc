@@ -2021,6 +2021,18 @@ body {
   font-size: 0.68rem;
 }
 
+.forum-comment-category {
+  display: inline-flex;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: #f5e8eb;
+  color: #803c50;
+  font-family: Arial, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
 .forum-comment-content > p {
   margin-bottom: 0;
   color: #625963;
@@ -2100,6 +2112,19 @@ body {
   font-size: 0.83rem;
   line-height: 1.55;
   padding: 11px 12px;
+}
+
+.forum-comment-compose select {
+  display: block;
+  width: 100%;
+  margin-bottom: 13px;
+  border: 1px solid #e8dfda;
+  border-radius: 2px;
+  background: #fbf9f7;
+  color: var(--forum-ink);
+  font-family: Arial, sans-serif;
+  font-size: 0.83rem;
+  padding: 10px 12px;
 }
 
 .forum-comment-compose textarea:focus {
