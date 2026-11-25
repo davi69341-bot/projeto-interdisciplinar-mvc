@@ -36,28 +36,51 @@ class UserController extends Controller
 
     public function index(): void
     {
-        $this->requireAuthentication();
+        $viewerId = $this->requireAuthentication();
+        $submittedSearch = $_GET['busca'] ?? '';
+        $search = is_string($submittedSearch)
+            ? mb_substr(trim($submittedSearch), 0, 80, 'UTF-8')
+            : '';
 
         $this->render('users/index', [
             'title' => 'Comunidade',
-            'users' => User::all(),
+            'isCommunityPage' => true,
+            'users' => User::all($search !== '' ? $search : null),
+            'search' => $search,
+            'visibleMemberCount' => User::communityMemberCount(),
+            'viewerId' => $viewerId,
         ]);
     }
 
     public function show(string $id = ''): void
     {
-        $this->requireAuthentication();
-
-        $user = User::find((int) $id);
+        $viewerId = $this->requireAuthentication();
+        $userId = $this->parseUserId($id);
+        $user = User::publicProfile($userId);
 
         if (!$user) {
             http_response_code(404);
             exit('Usuário não encontrado');
         }
 
-        $this->render('users/index', [
-            'title' => 'Usuário',
-            'users' => [$user],
+        $canManageProfile = User::canManageProfile($viewerId, $userId);
+        if (!$user['community_visible'] && !$canManageProfile) {
+            http_response_code(404);
+            exit('Perfil não encontrado');
+        }
+
+        $this->render('users/show', [
+            'title' => 'Perfil da comunidade',
+            'isCommunityPage' => true,
+            'user' => $user,
+            'isOwnProfile' => $viewerId === $userId,
+            'canManageProfile' => $canManageProfile,
+            'roleLabel' => [
+                'usuaria' => 'Membro da comunidade',
+                'moderador' => 'Moderação',
+                'admin' => 'Administração',
+            ][$user['role']] ?? 'Membro da comunidade',
+            'memberSince' => date('d/m/Y', strtotime($user['registered_at'])),
         ]);
     }
 
@@ -114,9 +137,11 @@ class UserController extends Controller
 
     public function edit(string $id = ''): void
     {
-        $this->requireAuthentication();
+        $actorId = $this->requireAuthentication();
+        $userId = $this->parseUserId($id);
+        $this->authorizeProfileManagement($actorId, $userId);
 
-        $user = User::find((int) $id);
+        $user = User::find($userId);
 
         if (!$user) {
             http_response_code(404);
@@ -139,10 +164,12 @@ class UserController extends Controller
             exit('Método não permitido');
         }
 
-        $this->requireAuthentication();
+        $actorId = $this->requireAuthentication();
         $this->checkCsrf();
+        $userId = $this->parseUserId($id);
+        $this->authorizeProfileManagement($actorId, $userId);
 
-        $user = User::find((int) $id);
+        $user = User::find($userId);
 
         if (!$user) {
             http_response_code(404);
@@ -219,7 +246,7 @@ class UserController extends Controller
             $this->removeStoredImage($user['banner_photo'] ?? null);
         }
 
-        $redirect = (int) $user['id'] === (int) $_SESSION['user_id']
+        $redirect = $userId === $actorId
             ? 'user/profile'
             : 'user/index';
 
@@ -239,10 +266,11 @@ class UserController extends Controller
             exit('Método não permitido');
         }
 
-        $this->requireAuthentication();
+        $actorId = $this->requireAuthentication();
         $this->checkCsrf();
 
-        $userId = (int) $id;
+        $userId = $this->parseUserId($id);
+        $this->authorizeProfileManagement($actorId, $userId);
         $user = User::find($userId);
 
         if (!$user) {
@@ -250,7 +278,7 @@ class UserController extends Controller
             exit('Usuário não encontrado');
         }
 
-        $isCurrentUser = $userId === (int) $_SESSION['user_id'];
+        $isCurrentUser = $userId === $actorId;
 
         $pdo = Database::connect();
         $pdo->beginTransaction();
@@ -283,13 +311,34 @@ class UserController extends Controller
         exit;
     }
 
-    private function requireAuthentication(): void
+    private function requireAuthentication(): int
     {
         $this->startSession();
 
         if (!isset($_SESSION['user_id'])) {
             header('Location: ' . url('auth/login'));
             exit;
+        }
+
+        return (int) $_SESSION['user_id'];
+    }
+
+    private function parseUserId(string $id): int
+    {
+        $userId = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($userId === false) {
+            http_response_code(404);
+            exit('Usuário não encontrado');
+        }
+
+        return $userId;
+    }
+
+    private function authorizeProfileManagement(int $actorId, int $targetId): void
+    {
+        if (!User::canManageProfile($actorId, $targetId)) {
+            http_response_code(403);
+            exit('Você não tem permissão para alterar este perfil.');
         }
     }
 

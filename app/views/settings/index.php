@@ -3,10 +3,45 @@
         <p class="settings-eyebrow">Seu espaço, do seu jeito</p>
         <h1>Configurações</h1>
         <p>
-            Ajuste a leitura e a apresentação do site às suas preferências.
-            As escolhas ficam salvas neste navegador.
+            Ajuste sua experiência e escolha como deseja participar da comunidade.
+            As preferências de leitura ficam salvas neste navegador.
         </p>
     </header>
+
+    <?php if (!empty($notice)): ?>
+        <p class="settings-notice settings-notice-<?= e($notice['type']) ?>" role="status">
+            <?= e($notice['message']) ?>
+        </p>
+    <?php endif; ?>
+
+    <section class="settings-card" aria-labelledby="privacy-title">
+        <div class="settings-card-heading">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+            <div>
+                <h2 id="privacy-title">Sua presença na comunidade</h2>
+                <p>Você decide se outras pessoas podem encontrar seu perfil no diretório.</p>
+            </div>
+        </div>
+
+        <form method="post" action="<?= url('settings/visibility') ?>" class="settings-privacy-form">
+            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+            <div class="settings-option">
+                <div class="settings-option-copy">
+                    <label for="community-visibility">Mostrar meu perfil na comunidade</label>
+                    <p id="community-visibility-help">
+                        Quando desativado, seu perfil sai da busca e não pode ser aberto por outras pessoas.
+                        Você, moderadores e administradores ainda podem acessá-lo.
+                    </p>
+                </div>
+                <input id="community-visibility" name="visivel_comunidade" type="checkbox" value="1"
+                    aria-describedby="community-visibility-help"
+                    <?= $communityVisible ? 'checked' : '' ?>>
+            </div>
+            <button class="settings-privacy-save" type="submit">
+                <i class="bi bi-shield-check" aria-hidden="true"></i> Salvar privacidade
+            </button>
+        </form>
+    </section>
 
     <section class="settings-card" aria-labelledby="accessibility-title">
         <div class="settings-card-heading">

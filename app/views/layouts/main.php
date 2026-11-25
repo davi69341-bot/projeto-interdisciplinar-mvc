@@ -4,12 +4,13 @@ $isSignup = !empty($isSignup);
 $isLogin = !empty($isLogin);
 $isProfile = !empty($isProfile);
 $isForum = !empty($isForumPage) || ($title ?? '') === 'Fórum';
+$isCommunity = !empty($isCommunityPage);
 $isCentral = ($title ?? '') === 'Central de acolhimento';
 $isNoticias = ($title ?? '') === 'Notícias';
 $isSettings = ($title ?? '') === 'Configurações';
 $isAuthenticated = !empty($isAuthenticated);
 $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral || $isNoticias;
-$ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'noticias' : ($isForum ? 'forum' : ($isSignup ? 'signup' : ($isLogin ? 'login' : ($isSettings ? 'settings' : 'account'))))));
+$ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'noticias' : ($isForum ? 'forum' : ($isCommunity ? 'community' : ($isSignup ? 'signup' : ($isLogin ? 'login' : ($isSettings ? 'settings' : 'account')))))));
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -29,7 +30,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
     <link rel="stylesheet" href="<?= asset('css/estilo.css') ?>">
 </head>
 
-<body class="<?= $isProfile ? 'profile-body' : ($usesHomeTheme ? 'home-body' : ($isForum ? 'forum-body' : 'bg-light')) ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
+<body class="<?= $isProfile ? 'profile-body' : ($usesHomeTheme ? 'home-body' : ($isForum ? 'forum-body' : ($isCommunity ? 'community-body' : 'bg-light'))) ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
     <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
     <nav class="navbar site-header home-navbar navbar-light">
@@ -75,7 +76,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
                 <a class="site-dashboard-link<?= $isHome ? ' is-active' : '' ?>" href="<?= url('home/index') ?>"<?= $isHome ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-house" aria-hidden="true"></i> Início
                 </a>
-                <a class="site-dashboard-link" href="<?= url('user/index') ?>">
+                <a class="site-dashboard-link<?= $isCommunity ? ' is-active' : '' ?>" href="<?= url('user/index') ?>"<?= $isCommunity ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-people" aria-hidden="true"></i> Comunidade
                 </a>
                 <a class="site-dashboard-link<?= $isForum ? ' is-active' : '' ?>" href="<?= url('forum/index') ?>"<?= $isForum ? ' aria-current="page"' : '' ?>>
@@ -137,7 +138,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
         </div>
     </div>
 
-    <main id="conteudo-principal" class="<?= $isProfile ? 'profile-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isNoticias ? 'noticias-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4'))))))) ?>">
+    <main id="conteudo-principal" class="<?= $isProfile ? 'profile-main' : ($isCommunity ? 'community-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isNoticias ? 'noticias-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4')))))))) ?>">
         <?php if (!$isProfile): ?>
             <div class="site-page-ornaments site-page-ornaments--<?= e($ornamentTheme) ?>" aria-hidden="true">
                 <span class="site-page-ornament site-page-ornament-flower"></span>

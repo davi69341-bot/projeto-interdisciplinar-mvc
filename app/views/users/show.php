@@ -1,0 +1,76 @@
+<?php
+$profilePhoto = !empty($user['profile_photo'])
+    ? asset($user['profile_photo'])
+    : asset('img/profile-avatar.svg');
+$bannerPhoto = !empty($user['banner_photo'])
+    ? asset($user['banner_photo'])
+    : asset('img/site/perfil-conversa.jpg');
+?>
+<div class="community-profile-page">
+    <a class="community-profile-back" href="<?= url('user/index') ?>">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar à comunidade
+    </a>
+
+    <?php if (!$user['community_visible']): ?>
+        <p class="community-profile-private" role="status">
+            <i class="bi bi-eye-slash" aria-hidden="true"></i>
+            Este perfil está oculto do diretório da comunidade.
+        </p>
+    <?php endif; ?>
+
+    <article class="community-profile-card">
+        <header class="community-profile-cover">
+            <img src="<?= e($bannerPhoto) ?>" alt="" aria-hidden="true">
+            <span class="community-profile-flower" aria-hidden="true">✿</span>
+            <span class="community-profile-cover-label">ENTRENÓS · COMUNIDADE</span>
+        </header>
+
+        <div class="community-profile-body">
+            <img class="community-profile-avatar" src="<?= e($profilePhoto) ?>"
+                alt="Foto de perfil de <?= e($user['name']) ?>">
+            <p class="community-eyebrow">Uma pessoa da nossa rede</p>
+            <h1><?= e($user['name']) ?> <?= e($user['last_name']) ?></h1>
+            <p class="community-profile-role">
+                <?php if (in_array($user['role'], ['admin', 'moderador'], true)): ?>
+                    <i class="bi bi-shield-heart" aria-hidden="true"></i>
+                <?php else: ?>
+                    <i class="bi bi-flower1" aria-hidden="true"></i>
+                <?php endif; ?>
+                <?= e($roleLabel) ?>
+            </p>
+
+            <div class="community-profile-since">
+                <i class="bi bi-calendar-heart" aria-hidden="true"></i>
+                <span>Faz parte da comunidade desde <strong><?= e($memberSince) ?></strong></span>
+            </div>
+
+            <p class="community-profile-message">
+                Cada pessoa chega com sua própria história e no seu próprio tempo.
+                Que bom que <?= e($user['name']) ?> faz parte desta rede.
+            </p>
+
+            <?php if ($canManageProfile): ?>
+                <div class="community-profile-actions">
+                    <a class="community-profile-edit" href="<?= url('user/edit/' . (int) $user['id']) ?>">
+                        <i class="bi bi-pencil" aria-hidden="true"></i>
+                        <?= $isOwnProfile ? 'Editar meu perfil' : 'Editar perfil' ?>
+                    </a>
+                    <?php if (!$isOwnProfile): ?>
+                        <form method="post" action="<?= url('user/destroy/' . (int) $user['id']) ?>"
+                            onsubmit="return confirm('Deseja realmente excluir este perfil? Esta ação não pode ser desfeita.');">
+                            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                            <button class="community-profile-delete" type="submit">
+                                <i class="bi bi-person-x" aria-hidden="true"></i> Excluir perfil
+                            </button>
+                        </form>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+    </article>
+
+    <p class="community-profile-footer">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+        Uma comunidade cresce quando cada pessoa pode escolher como estar presente.
+    </p>
+</div>

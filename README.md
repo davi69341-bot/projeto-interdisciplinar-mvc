@@ -10,6 +10,8 @@ também insere as seis categorias iniciais. Os dados de cadastro são nome,
 sobrenome, e-mail e senha; a senha é armazenada em `usuario.senha_hash`.
 `foto_perfil` e `banner_perfil` armazenam os caminhos das imagens enviadas, que
 ficam em `public/uploads/profiles` (JPG, PNG ou WebP, até 2 MB cada).
+`visivel_comunidade` controla se o perfil aparece no diretório público da
+comunidade; novos cadastros ficam visíveis por padrão.
 
 ### Criar o banco
 
@@ -49,6 +51,13 @@ Para carregar conteúdo demonstrativo com
 nomes e contas fictícias, execute
 [`database/seeds/forum_examples.sql`](database/seeds/forum_examples.sql); esse
 script pode ser executado novamente sem duplicar os exemplos.
+
+Em bancos existentes, aplique também uma vez
+[`database/migrations/20261125_community_visibility.sql`](database/migrations/20261125_community_visibility.sql)
+para habilitar a preferência individual de visibilidade dos perfis.
+O diretório mostra somente pessoas que mantêm essa opção ativada. Cada pessoa
+pode editar o próprio perfil; administradores e moderadores podem gerenciar
+perfis de outras pessoas.
 
 
 ## Integrantes e Divisão de Tarefas
