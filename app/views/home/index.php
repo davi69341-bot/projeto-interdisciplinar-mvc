@@ -9,7 +9,6 @@
             </p>
             <div class="home-hero-actions">
                 <a class="button button-dark" href="#feminicidio"><i class="bi bi-book" aria-hidden="true"></i> Entenda o tema</a>
-                <a class="home-text-link" href="#apoio"><i class="bi bi-life-preserver" aria-hidden="true"></i> Encontrar ajuda agora</a>
             </div>
             <p class="home-hero-note"><span aria-hidden="true">✦</span> Um espaço pensado para escutar sem julgar.</p>
         </div>

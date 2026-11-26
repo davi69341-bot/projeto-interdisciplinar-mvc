@@ -7,8 +7,14 @@
                 Se estiver vivendo uma situação difícil, você merece ser ouvida com respeito.
                 Esta central reúne caminhos para buscar ajuda, no seu tempo e de acordo com o que for seguro para você.
             </p>
-            <a class="central-primary-link" href="#canais-oficiais"><i class="bi bi-telephone" aria-hidden="true"></i> Ver canais oficiais de ajuda</a>
-            <a class="central-primary-link" href="#atendimento-especializado"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Como buscar atendimento</a>
+            <div class="central-hero-actions">
+                <a class="central-primary-link central-primary-link--accent" href="#canais-oficiais">
+                    <i class="bi bi-telephone" aria-hidden="true"></i> Ver canais oficiais de ajuda
+                </a>
+                <a class="central-primary-link central-primary-link--outline" href="#atendimento-especializado">
+                    <i class="bi bi-heart-pulse" aria-hidden="true"></i> Como buscar atendimento
+                </a>
+            </div>
         </div>
         <figure class="central-hero-photo">
             <img src="<?= asset('img/site/central-acolhimento.jpg') ?>"

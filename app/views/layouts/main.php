@@ -22,7 +22,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'entrenós') ?></title>
 
-    <link rel="icon" type="image/png" href="<?= e(asset('img/entrenos-logo.png')) ?>">
+    <link rel="icon" type="image/png" href="<?= e(asset('img/site/favicon.png')) ?>">
 
     <!-- Bootstrap 5.3 (CSS) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -44,7 +44,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
                     <i class="bi bi-list" aria-hidden="true"></i>
                 </button>
                 <a class="navbar-brand site-brand" href="<?= url('home/index') ?>" aria-label="entrenós - início">
-                    <img class="site-brand-logo" src="<?= e(asset('img/entrenos-logo.png')) ?>"
+                    <img class="site-brand-logo" src="<?= e(asset('img/site/logo.png')) ?>"
                         alt="" width="42" height="24">
                     <span class="site-brand-wordmark">entre<span>nós</span></span>
                 </a>
