@@ -149,7 +149,8 @@ class UserController extends Controller
         }
 
         $this->render('users/edit', [
-            'title' => 'Editar perfil',
+            'title' => $actorId === $userId ? 'Editar meu perfil' : 'Editar perfil',
+            'isOwnProfile' => $actorId === $userId,
             'user' => $user,
             'errors' => [],
             'old' => $user,
@@ -200,7 +201,8 @@ class UserController extends Controller
             http_response_code(422);
 
             $this->render('users/edit', [
-                'title' => 'Editar perfil',
+                'title' => $actorId === $userId ? 'Editar meu perfil' : 'Editar perfil',
+                'isOwnProfile' => $actorId === $userId,
                 'user' => $user,
                 'errors' => $errors,
                 'old' => $input,

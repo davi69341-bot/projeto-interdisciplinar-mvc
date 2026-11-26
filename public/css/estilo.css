@@ -4754,6 +4754,8 @@ html[data-motion="reduced"] .motion-reveal {
 }
 
 .community-member-avatar {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: 82px;
   height: 82px;
@@ -5016,6 +5018,8 @@ html[data-motion="reduced"] .motion-reveal {
 }
 
 .community-profile-avatar {
+  position: relative;
+  z-index: 1;
   width: 124px;
   height: 124px;
   margin-top: -62px;
