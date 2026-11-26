@@ -30,6 +30,13 @@ class UserValidator
             $errors['email'] = 'Informe um e-mail válido.';
         }
 
+        $description = $input['description'] ?? '';
+        if (!is_string($description)) {
+            $errors['description'] = 'Informe uma descrição válida.';
+        } elseif (mb_strlen($description, 'UTF-8') > 500) {
+            $errors['description'] = 'A descrição deve ter no máximo 500 caracteres.';
+        }
+
         return $errors;
     }
 }

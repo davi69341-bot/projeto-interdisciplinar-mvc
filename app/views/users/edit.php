@@ -1,19 +1,22 @@
 <?php
-$profilePhoto = !empty($user['profile_photo'])
-    ? asset($user['profile_photo'])
-    : asset('img/profile-avatar.svg');
-$bannerPhoto = !empty($user['banner_photo'])
-    ? asset($user['banner_photo'])
-    : asset('img/site/perfil-conversa.jpg');
+$profilePhoto = userImageAsset($user['profile_photo'] ?? null, 'img/profile-avatar.svg');
+$bannerPhoto = userImageAsset($user['banner_photo'] ?? null, 'img/site/perfil-conversa.jpg');
 ?>
 <section class="profile-edit-page" aria-labelledby="profile-edit-title">
     <header class="profile-edit-heading">
-        <a class="profile-edit-back" href="<?= url('user/profile') ?>">
+        <a class="profile-edit-back"
+            href="<?= $isOwnProfile ? url('user/profile') : url('user/show/' . (int) $user['id']) ?>">
             <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar ao perfil
         </a>
-        <p class="profile-edit-eyebrow">SEU ESPAÇO, DO SEU JEITO</p>
-        <h1 id="profile-edit-title">Editar meu perfil</h1>
-        <p>Atualize suas informações e personalize as imagens que representam você na comunidade.</p>
+        <p class="profile-edit-eyebrow">
+            <?= $isOwnProfile ? 'SEU ESPAÇO, DO SEU JEITO' : 'ADMINISTRAÇÃO DA COMUNIDADE' ?>
+        </p>
+        <h1 id="profile-edit-title">
+            <?= $isOwnProfile ? 'Editar meu perfil' : 'Editar perfil de ' . e($user['name']) ?>
+        </h1>
+        <p><?= $isOwnProfile
+            ? 'Atualize suas informações e personalize as imagens que representam você na comunidade.'
+            : 'Atualize as informações e as imagens deste perfil.' ?></p>
     </header>
 
     <form class="profile-edit-form" method="post"
@@ -55,8 +58,12 @@ $bannerPhoto = !empty($user['banner_photo'])
                     <div class="profile-edit-card-heading">
                         <span class="profile-edit-icon"><i class="bi bi-images" aria-hidden="true"></i></span>
                         <div>
-                            <h2 id="profile-images-title">Sua foto de perfil</h2>
-                            <p>Escolha uma imagem que ajude a comunidade a reconhecer você.</p>
+                            <h2 id="profile-images-title">
+                                <?= $isOwnProfile ? 'Sua foto de perfil' : 'Foto de perfil' ?>
+                            </h2>
+                            <p><?= $isOwnProfile
+                                ? 'Escolha uma imagem que ajude a comunidade a reconhecer você.'
+                                : 'Escolha uma imagem para este perfil.' ?></p>
                         </div>
                     </div>
 
@@ -121,6 +128,15 @@ $bannerPhoto = !empty($user['banner_photo'])
                                 aria-describedby="email-feedback">
                             <div id="email-feedback" class="invalid-feedback"><?= e($errors['email'] ?? '') ?></div>
                         </div>
+
+                        <div class="profile-edit-field profile-edit-field-full">
+                            <label for="description">Descrição do perfil</label>
+                            <textarea id="description" name="description" rows="4" maxlength="500"
+                                class="form-control <?= isset($errors['description']) ? 'is-invalid' : '' ?>"
+                                aria-describedby="description-help description-feedback"><?= e($old['description'] ?? $user['description'] ?? '') ?></textarea>
+                            <small id="description-help">Conte um pouco sobre você, em até 500 caracteres.</small>
+                            <div id="description-feedback" class="invalid-feedback"><?= e($errors['description'] ?? '') ?></div>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -129,8 +145,12 @@ $bannerPhoto = !empty($user['banner_photo'])
                 <section class="profile-edit-tip-card">
                     <span class="profile-edit-tip-icon"><i class="bi bi-heart" aria-hidden="true"></i></span>
                     <p class="profile-edit-eyebrow">COM CARINHO</p>
-                    <h2>Você escolhe o que compartilhar.</h2>
-                    <p>Use imagens que façam você se sentir confortável. Você pode trocar sua escolha quando quiser.</p>
+                    <h2>
+                        <?= $isOwnProfile ? 'Você escolhe o que compartilhar.' : 'Atualize as imagens deste perfil.' ?>
+                    </h2>
+                    <p><?= $isOwnProfile
+                        ? 'Use imagens que façam você se sentir confortável. Você pode trocar sua escolha quando quiser.'
+                        : 'Escolha imagens adequadas para representar este perfil na comunidade.' ?></p>
                 </section>
 
                 <section class="profile-edit-help-card">
@@ -141,7 +161,8 @@ $bannerPhoto = !empty($user['banner_photo'])
         </div>
 
         <div class="profile-edit-actions">
-            <a class="profile-edit-cancel" href="<?= url('user/profile') ?>">Cancelar</a>
+            <a class="profile-edit-cancel"
+                href="<?= $isOwnProfile ? url('user/profile') : url('user/show/' . (int) $user['id']) ?>">Cancelar</a>
             <button class="profile-edit-save" type="submit">
                 <i class="bi bi-check2" aria-hidden="true"></i> Salvar dados do perfil
             </button>

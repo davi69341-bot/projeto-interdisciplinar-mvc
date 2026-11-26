@@ -73,6 +73,23 @@ var sitePreferences = readSitePreferences();
 applySitePreferences(sitePreferences);
 
 document.addEventListener("DOMContentLoaded", function () {
+  var menuTrigger = document.querySelector(".site-menu-trigger");
+  var dashboardMenu = document.querySelector("#site-dashboard");
+
+  if (menuTrigger && dashboardMenu) {
+    dashboardMenu.addEventListener("show.bs.offcanvas", function () {
+      menuTrigger.classList.add("is-open");
+      menuTrigger.setAttribute("aria-expanded", "true");
+      menuTrigger.setAttribute("aria-label", "Fechar menu");
+    });
+
+    dashboardMenu.addEventListener("hide.bs.offcanvas", function () {
+      menuTrigger.classList.remove("is-open");
+      menuTrigger.setAttribute("aria-expanded", "false");
+      menuTrigger.setAttribute("aria-label", "Abrir menu");
+    });
+  }
+
   var settingsPage = document.querySelector("[data-site-settings]");
   if (settingsPage) {
     var status = settingsPage.querySelector("[data-settings-status]");
@@ -176,7 +193,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var animatedElements = document.querySelectorAll(
       "main > div:not(.home-page):not(.forum-page), main > section, main > div > section, " +
         "main .home-hero-copy, main .hero-illustration, main .forum-hero-copy, main .forum-hero-art, " +
-        "main .forum-content-grid, main .forum-topic-card, main .forum-welcome-card, " +
+        "main .forum-content-grid, main .forum-topic-card, main .forum-inspiration-card, " +
         "main .forum-guidelines, main .forum-help-card, main .forum-back-link, " +
         "main .section-heading, main .forum-section-heading, main .stories-heading, " +
         "main .support-section, " +

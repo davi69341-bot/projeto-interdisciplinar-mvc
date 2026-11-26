@@ -11,15 +11,17 @@ class User
         $sql =
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
                     perfil AS role, data_cadastro AS registered_at,
-                    foto_perfil AS profile_photo, banner_perfil AS banner_photo
+                    foto_perfil AS profile_photo, banner_perfil AS banner_photo,
+                    descricao_perfil AS description
              FROM usuario
              WHERE visivel_comunidade = 1';
         $params = [];
 
         if ($search !== null && $search !== '') {
-            $sql .= ' AND (nome LIKE ? OR sobrenome LIKE ? OR CONCAT(nome, \' \', sobrenome) LIKE ?)';
+            $sql .= ' AND (nome LIKE ? OR sobrenome LIKE ? OR CONCAT(nome, \' \', sobrenome) LIKE ?
+                      OR descricao_perfil LIKE ?)';
             $term = '%' . $search . '%';
-            $params = [$term, $term, $term];
+            $params = [$term, $term, $term, $term];
         }
 
         $sql .= ' ORDER BY data_cadastro DESC, nome, sobrenome';
@@ -42,6 +44,7 @@ class User
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
                     email, perfil AS role, data_cadastro AS registered_at,
                     foto_perfil AS profile_photo, banner_perfil AS banner_photo,
+                    descricao_perfil AS description,
                     visivel_comunidade AS community_visible
              FROM usuario
              WHERE id_usuario = ?'
@@ -56,6 +59,7 @@ class User
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
                     perfil AS role, data_cadastro AS registered_at,
                     foto_perfil AS profile_photo, banner_perfil AS banner_photo,
+                    descricao_perfil AS description,
                     visivel_comunidade AS community_visible
              FROM usuario
              WHERE id_usuario = ?'
@@ -137,16 +141,18 @@ class User
     public static function update(int $id, array $data): bool
     {
         $stmt = Database::connect()->prepare(
-            'UPDATE usuario
+            "UPDATE usuario
              SET nome = ?, sobrenome = ?, email = ?,
+                 descricao_perfil = NULLIF(?, ''),
                  foto_perfil = COALESCE(?, foto_perfil),
                  banner_perfil = COALESCE(?, banner_perfil)
-             WHERE id_usuario = ?'
+             WHERE id_usuario = ?"
         );
         return $stmt->execute([
             $data['name'],
             $data['last_name'],
             $data['email'],
+            $data['description'] ?? '',
             $data['profile_photo'] ?? null,
             $data['banner_photo'] ?? null,
             $id,

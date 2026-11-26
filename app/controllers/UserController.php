@@ -9,6 +9,12 @@ use App\Validators\UserValidator;
 
 class UserController extends Controller
 {
+    private const ROLE_LABELS = [
+        'usuaria' => 'Membro da comunidade',
+        'moderador' => 'Moderação',
+        'admin' => 'Administração',
+    ];
+
     public function profile(): void
     {
         $this->requireAuthentication();
@@ -20,16 +26,11 @@ class UserController extends Controller
             exit('Usuário não encontrado');
         }
 
-
         $this->render('users/profile', [
             'title' => 'Meu perfil',
             'isProfile' => true,
             'user' => $user,
-            'roleLabel' => [
-                'usuaria' => 'Membro da comunidade',
-                'moderador' => 'Moderação',
-                'admin' => 'Administração',
-            ][$user['role']] ?? 'Membro da comunidade',
+            'roleLabel' => self::ROLE_LABELS[$user['role']] ?? 'Membro da comunidade',
             'memberSince' => date('d/m/Y', strtotime($user['registered_at'])),
         ]);
     }
@@ -75,11 +76,7 @@ class UserController extends Controller
             'user' => $user,
             'isOwnProfile' => $viewerId === $userId,
             'canManageProfile' => $canManageProfile,
-            'roleLabel' => [
-                'usuaria' => 'Membro da comunidade',
-                'moderador' => 'Moderação',
-                'admin' => 'Administração',
-            ][$user['role']] ?? 'Membro da comunidade',
+            'roleLabel' => self::ROLE_LABELS[$user['role']] ?? 'Membro da comunidade',
             'memberSince' => date('d/m/Y', strtotime($user['registered_at'])),
         ]);
     }
@@ -91,7 +88,6 @@ class UserController extends Controller
             'isSignup' => true,
             'errors' => [],
             'old' => [],
-            'csrf' => $this->csrfToken(),
         ]);
     }
 
@@ -115,7 +111,6 @@ class UserController extends Controller
                 'isSignup' => true,
                 'errors' => $errors,
                 'old' => array_diff_key($input, ['password' => true, 'password_confirmation' => true]),
-                'csrf' => $this->csrfToken(),
             ]);
 
             return;
@@ -149,11 +144,11 @@ class UserController extends Controller
         }
 
         $this->render('users/edit', [
-            'title' => 'Editar perfil',
+            'title' => $actorId === $userId ? 'Editar meu perfil' : 'Editar perfil',
+            'isOwnProfile' => $actorId === $userId,
             'user' => $user,
             'errors' => [],
             'old' => $user,
-            'csrf' => $this->csrfToken(),
         ]);
     }
 
@@ -178,6 +173,9 @@ class UserController extends Controller
 
         $input = $this->userInput();
         $errors = $this->validateUser($input, (int) $user['id']);
+        if (!is_string($_POST['description'] ?? '')) {
+            $errors['description'] = 'Informe uma descrição válida.';
+        }
         $profilePhotoError = $this->validateImageUpload(
             'profile_photo',
             'foto de perfil',
@@ -200,11 +198,11 @@ class UserController extends Controller
             http_response_code(422);
 
             $this->render('users/edit', [
-                'title' => 'Editar perfil',
+                'title' => $actorId === $userId ? 'Editar meu perfil' : 'Editar perfil',
+                'isOwnProfile' => $actorId === $userId,
                 'user' => $user,
                 'errors' => $errors,
                 'old' => $input,
-                'csrf' => $this->csrfToken(),
             ]);
 
             return;
@@ -311,18 +309,6 @@ class UserController extends Controller
         exit;
     }
 
-    private function requireAuthentication(): int
-    {
-        $this->startSession();
-
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: ' . url('auth/login'));
-            exit;
-        }
-
-        return (int) $_SESSION['user_id'];
-    }
-
     private function parseUserId(string $id): int
     {
         $userId = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -349,6 +335,9 @@ class UserController extends Controller
             'name' => trim($_POST['name'] ?? ''),
             'last_name' => trim($_POST['last_name'] ?? ''),
             'email' => trim($_POST['email'] ?? ''),
+            'description' => is_string($_POST['description'] ?? null)
+                ? trim($_POST['description'])
+                : '',
         ];
     }
 

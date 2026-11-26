@@ -2,6 +2,8 @@
 
 namespace App\Controllers;
 
+use App\Models\User;
+
 abstract class Controller
 {
     protected function startSession(): void
@@ -14,6 +16,18 @@ abstract class Controller
                 'use_strict_mode' => true,
             ]);
         }
+    }
+
+    protected function requireAuthentication(): int
+    {
+        $this->startSession();
+
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: ' . url('auth/login'));
+            exit;
+        }
+
+        return (int) $_SESSION['user_id'];
     }
 
     protected function csrfToken(): string
@@ -41,9 +55,13 @@ abstract class Controller
     protected function render(string $view, array $data = []): void
     {
         $this->startSession();
-        
+        $headerUser = isset($_SESSION['user_id'])
+            ? User::find((int) $_SESSION['user_id'])
+            : null;
+
         $data += [
             'isAuthenticated' => isset($_SESSION['user_id']),
+            'headerUser' => $headerUser,
             'csrf' => $this->csrfToken(),
         ];
 

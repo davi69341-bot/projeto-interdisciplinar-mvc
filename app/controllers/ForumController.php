@@ -192,20 +192,116 @@ class ForumController extends Controller
             && in_array($requestedCategory, $categorySlugs, true)
                 ? $requestedCategory
                 : '';
+        $inspirationCards = $this->forumInspirationalCards();
 
         $this->render('forum/index', array_merge([
             'title' => 'Fórum',
             'topics' => ForumTopic::all($selectedCategory !== '' ? $selectedCategory : null),
             'categories' => $categories,
+            'inspirationCards' => $inspirationCards,
             'selectedCategorySlug' => $selectedCategory,
             'isForumPage' => true,
             'isAuthenticated' => $viewerId > 0,
-            'csrf' => $this->csrfToken(),
             'notice' => $_SESSION['forum_notice'] ?? null,
             'topicErrors' => [],
             'oldTopic' => [],
         ], $formData));
         unset($_SESSION['forum_notice']);
+    }
+
+    private function forumInspirationalCards(): array
+    {
+        $cards = [
+            [
+                'kicker' => 'NO SEU TEMPO',
+                'quote' => 'Você não precisa florescer em todos os dias. Descansar também cria raízes.',
+                'footer' => 'RESPIRA. VOCÊ PODE IR DEVAGAR.',
+                'tone' => 'sage',
+            ],
+            [
+                'kicker' => 'CORAGEM EM OUTRO RITMO',
+                'quote' => 'Seu ritmo também é caminho — e caminho nenhum perde valor por ser gentil.',
+                'footer' => 'UM PASSO DE CADA VEZ.',
+                'tone' => 'blue',
+            ],
+            [
+                'kicker' => 'PALAVRAS PARA GUARDAR',
+                'quote' => 'A sua voz merece espaço, até quando escolhe o silêncio.',
+                'footer' => 'VOCÊ PODE ESCOLHER O SEU TEMPO.',
+                'tone' => 'lilac',
+            ],
+            [
+                'kicker' => 'REDE DE ACOLHIMENTO',
+                'quote' => 'Pedir apoio não diminui sua força: faz a coragem encontrar companhia.',
+                'footer' => 'JUNTAS, O CAMINHO FICA MAIS LEVE.',
+                'tone' => 'rose',
+            ],
+            [
+                'kicker' => 'PEQUENAS VITÓRIAS',
+                'quote' => 'Pequenos passos atravessam grandes distâncias sem fazer barulho.',
+                'footer' => 'O QUE VOCÊ FEZ HOJE JÁ CONTA.',
+                'tone' => 'sand',
+            ],
+            [
+                'kicker' => 'RECOMEÇOS POSSÍVEIS',
+                'quote' => 'Recomeçar não apaga a história; abre uma página que ainda é sua.',
+                'footer' => 'AINDA HÁ MUITA HISTÓRIA PELA FRENTE.',
+                'tone' => 'peach',
+            ],
+            [
+                'kicker' => 'UM RESPIRO DE CADA VEZ',
+                'quote' => 'Você não precisa resolver a vida inteira antes do próximo suspiro.',
+                'footer' => 'AGORA, SÓ O PRÓXIMO PASSO.',
+                'tone' => 'plum',
+            ],
+            [
+                'kicker' => 'GENTILEZA TAMBÉM É FORÇA',
+                'quote' => 'Ser gentil consigo é uma forma de voltar para casa.',
+                'footer' => 'FALE COM VOCÊ COMO FALARIA COM ALGUÉM QUERIDO.',
+                'tone' => 'rose',
+            ],
+            [
+                'kicker' => 'VOCÊ NÃO ESTÁ ATRASADA',
+                'quote' => 'Há dias em que continuar é uma vitória; em outros, descansar também.',
+                'footer' => 'TODO RITMO MERECE RESPEITO.',
+                'tone' => 'sage',
+            ],
+            [
+                'kicker' => 'OLHE O QUANTO JÁ CAMINHOU',
+                'quote' => 'Seu futuro não precisa ser decidido pelos seus dias mais difíceis.',
+                'footer' => 'O AMANHÃ AINDA PODE SURPREENDER.',
+                'tone' => 'blue',
+            ],
+            [
+                'kicker' => 'TEMPO DE FLORESCER',
+                'quote' => 'Nem toda semente aparece no mesmo tempo; ainda assim, cresce.',
+                'footer' => 'CRESCER TAMBÉM PODE SER SILENCIOSO.',
+                'tone' => 'sand',
+            ],
+            [
+                'kicker' => 'SEGUIMOS MAIS JUNTAS',
+                'quote' => 'O mundo fica mais possível quando a gente não precisa atravessá-lo só.',
+                'footer' => 'VOCÊ MERECE TER COM QUEM CONTAR.',
+                'tone' => 'lilac',
+            ],
+        ];
+
+        $order = array_keys($cards);
+        $previousOrder = $_SESSION['forum_inspiration_order'] ?? [];
+        shuffle($order);
+
+        if (count($order) > 1 && $order === $previousOrder) {
+            $order[] = array_shift($order);
+        }
+
+        $_SESSION['forum_inspiration_order'] = $order;
+
+        $orderedCards = [];
+        foreach ($order as $index) {
+            $orderedCards[] = $cards[$index];
+        }
+
+        return $orderedCards;
     }
 
     private function renderTopic(array $topic, array $formData = []): void
@@ -221,7 +317,6 @@ class ForumController extends Controller
             'isAuthenticated' => $viewerId > 0,
             'viewerId' => $viewerId,
             'userName' => $_SESSION['user_name'] ?? '',
-            'csrf' => $this->csrfToken(),
             'notice' => $_SESSION['forum_notice'] ?? null,
             'commentErrors' => [],
             'oldComment' => '',
@@ -237,14 +332,9 @@ class ForumController extends Controller
             exit('Método não permitido');
         }
 
-        $this->startSession();
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: ' . url('auth/login'));
-            exit;
-        }
-
+        $userId = $this->requireAuthentication();
         $this->checkCsrf();
-        return (int) $_SESSION['user_id'];
+        return $userId;
     }
 
     private function parseId(string $id): int

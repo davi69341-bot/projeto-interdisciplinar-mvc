@@ -20,3 +20,8 @@ function asset(string $path): string
 
     return BASE_URL . '/' . ltrim($path, '/') . '?v=' . $version;
 }
+
+function userImageAsset(?string $path, string $fallback): string
+{
+    return asset($path ?: $fallback);
+}

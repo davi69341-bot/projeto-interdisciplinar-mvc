@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS usuario (
     email VARCHAR(150) NOT NULL,
     foto_perfil VARCHAR(255) DEFAULT NULL,
     banner_perfil VARCHAR(255) DEFAULT NULL,
+    descricao_perfil TEXT DEFAULT NULL,
     visivel_comunidade TINYINT(1) NOT NULL DEFAULT 1,
     senha_hash VARCHAR(255) NOT NULL,
     perfil VARCHAR(20) NOT NULL DEFAULT 'usuaria',
@@ -110,3 +111,158 @@ ON DUPLICATE KEY UPDATE
     descricao = VALUES(descricao),
     slug = VALUES(slug),
     ativa = VALUES(ativa);
+
+-- Contas e conversas de demonstração; os perfis de exemplo ficam ocultos da comunidade.
+INSERT INTO usuario (nome, sobrenome, email, visivel_comunidade, senha_hash) VALUES
+    ('Aurora', 'Exemplo', 'forum-demo-aurora@exemplo.invalid', 0, '$2y$10$J.IM/D63BOemLrG6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS'),
+    ('Bia', 'Exemplo', 'forum-demo-bia@exemplo.invalid', 0, '$2y$10$J.IM/D63BOemLrG6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS'),
+    ('Lia', 'Exemplo', 'forum-demo-lia@exemplo.invalid', 0, '$2y$10$J.IM/D63BOemLrG6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS'),
+    ('Nina', 'Exemplo', 'forum-demo-nina@exemplo.invalid', 0, '$2y$10$J.IM/D63BOemLrG6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS')
+ON DUPLICATE KEY UPDATE
+    nome = VALUES(nome),
+    sobrenome = VALUES(sobrenome),
+    visivel_comunidade = 0;
+
+INSERT INTO publicacao (titulo, texto, anonima, id_usuario, id_categoria)
+SELECT exemplo.titulo, exemplo.texto, exemplo.anonima, usuario.id_usuario, categoria.id_categoria
+FROM (
+    SELECT 'O que cabe numa pausa de cinco minutos?' AS titulo,
+           'Tópico fictício: se você tivesse cinco minutos só seus hoje, o que escolheria? Pode ser uma música, um chá ou simplesmente respirar perto da janela.' AS texto,
+           0 AS anonima, 'forum-demo-aurora@exemplo.invalid' AS email, 'acolhimento' AS categoria_slug
+    UNION ALL SELECT 'Como pedir companhia sem precisar contar tudo?',
+           'Pergunta de demonstração: às vezes quero companhia, mas não tenho energia para explicar tudo. Que convite simples e sem pressão ajuda você a se aproximar de alguém?',
+           0, 'forum-demo-bia@exemplo.invalid', 'acolhimento'
+    UNION ALL SELECT 'Pequenas vitórias que merecem ser celebradas',
+           'Na lista fictícia da personagem Aurora: arrumei a mesa, pedi ajuda e respeitei meu próprio ritmo. Qual pequena vitória sua merece um coraçãozinho hoje?',
+           0, 'forum-demo-lia@exemplo.invalid', 'acolhimento'
+    UNION ALL SELECT 'Por onde começo a me informar sobre meus direitos?',
+           'Tópico demonstrativo: quero aprender com fontes confiáveis e sem me sobrecarregar. Que passos ajudam a organizar perguntas antes de procurar orientação?',
+           0, 'forum-demo-nina@exemplo.invalid', 'direitos'
+    UNION ALL SELECT 'Que perguntas levar a uma conversa de orientação?',
+           'Exemplo fictício para trocar ideias: anotar dúvidas antes de uma conversa ajuda? Que perguntas práticas vocês levariam, sem compartilhar detalhes pessoais?',
+           0, 'forum-demo-aurora@exemplo.invalid', 'direitos'
+    UNION ALL SELECT 'Como construir uma rede de apoio no meu ritmo?',
+           'Pergunta de exemplo: minha rede de apoio não precisa ser enorme. Como identificar uma pessoa, serviço ou grupo com quem eu me sinta segura?',
+           0, 'forum-demo-bia@exemplo.invalid', 'rede-de-apoio'
+    UNION ALL SELECT 'Um mapa imaginário de lugares gentis',
+           'Vamos criar um mapa de lugares acolhedores: biblioteca, praça movimentada, centro comunitário... Que espaço público costuma fazer você respirar melhor?',
+           0, 'forum-demo-lia@exemplo.invalid', 'rede-de-apoio'
+    UNION ALL SELECT 'Autocuidado sem transformar descanso em tarefa',
+           'Exemplo fictício: quero cuidar de mim sem transformar descanso em mais uma obrigação. Qual pausa pequena funciona em um dia cheio?',
+           0, 'forum-demo-nina@exemplo.invalid', 'saude'
+    UNION ALL SELECT 'Trilha sonora para um novo começo',
+           'Uma trilha sonora imaginária para um recomeço: qual música, som de chuva ou silêncio combina com um novo capítulo?',
+           0, 'forum-demo-aurora@exemplo.invalid', 'saude'
+    UNION ALL SELECT 'Recomeçar também pode ter pausas',
+           'Nesta história de demonstração, recomeçar não acontece em linha reta. Que frase gentil você deixaria para alguém que está avançando devagar?',
+           0, 'forum-demo-bia@exemplo.invalid', 'relatos'
+    UNION ALL SELECT 'Uma habilidade nova, um passo de cada vez',
+           'Tópico fictício: aprender algo novo pode começar com dez minutos. Qual habilidade divertida você gostaria de experimentar sem cobrança?',
+           0, 'forum-demo-lia@exemplo.invalid', 'relatos'
+    UNION ALL SELECT 'Como participar do fórum pela primeira vez?',
+           'Primeira visita de demonstração: como tornar mais fácil participar sem precisar escrever um relato pessoal? Que ideias acolhem quem está chegando?',
+           0, 'forum-demo-nina@exemplo.invalid', 'duvidas'
+) AS exemplo
+INNER JOIN usuario
+    ON usuario.email = exemplo.email
+INNER JOIN categoria
+    ON categoria.slug = exemplo.categoria_slug
+   AND categoria.ativa = 1
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM publicacao existente
+    WHERE existente.id_usuario = usuario.id_usuario
+      AND existente.titulo = exemplo.titulo
+);
+
+INSERT INTO comentario (id_publicacao, texto, id_usuario)
+SELECT publicacao.id_publicacao, exemplo.texto, autor.id_usuario
+FROM (
+    SELECT 'O que cabe numa pausa de cinco minutos?' AS titulo,
+           'Eu escolheria olhar o céu por um instante. Às vezes uma pausa pequena já muda o ritmo do dia.' AS texto,
+           'forum-demo-bia@exemplo.invalid' AS autor_email,
+           'forum-demo-aurora@exemplo.invalid' AS autora_email
+    UNION ALL SELECT 'O que cabe numa pausa de cinco minutos?',
+           'Uma bebida quentinha e nenhuma meta para esses cinco minutos. Gostei da ideia de deixar a pausa ser só pausa.',
+           'forum-demo-nina@exemplo.invalid', 'forum-demo-aurora@exemplo.invalid'
+    UNION ALL SELECT 'Como pedir companhia sem precisar contar tudo?',
+           'Um convite com opções pode ser gentil: "quer dar uma volta ou prefere só trocar mensagens?"',
+           'forum-demo-lia@exemplo.invalid', 'forum-demo-bia@exemplo.invalid'
+    UNION ALL SELECT 'Como pedir companhia sem precisar contar tudo?',
+           'Também acho bom dizer que não precisa responder na hora. Presença pode ser leve.',
+           'forum-demo-aurora@exemplo.invalid', 'forum-demo-bia@exemplo.invalid'
+    UNION ALL SELECT 'Pequenas vitórias que merecem ser celebradas',
+           'Pedir ajuda é uma conquista enorme. Vou anotar uma pequena vitória minha também.',
+           'forum-demo-bia@exemplo.invalid', 'forum-demo-lia@exemplo.invalid'
+    UNION ALL SELECT 'Pequenas vitórias que merecem ser celebradas',
+           'A minha foi terminar uma tarefa no meu tempo, sem me comparar com ninguém.',
+           'forum-demo-nina@exemplo.invalid', 'forum-demo-lia@exemplo.invalid'
+    UNION ALL SELECT 'Por onde começo a me informar sobre meus direitos?',
+           'Eu começaria reunindo as dúvidas e procurando fontes oficiais ou um serviço de orientação confiável. Cada situação tem seu contexto.',
+           'forum-demo-aurora@exemplo.invalid', 'forum-demo-nina@exemplo.invalid'
+    UNION ALL SELECT 'Por onde começo a me informar sobre meus direitos?',
+           'Uma lista curta de perguntas pode ajudar a conversa. Se precisar, o Ligue 180 informa sobre serviços e orientações disponíveis.',
+           'forum-demo-lia@exemplo.invalid', 'forum-demo-nina@exemplo.invalid'
+    UNION ALL SELECT 'Que perguntas levar a uma conversa de orientação?',
+           'Perguntar quais opções existem e onde encontrar informação oficial parece um começo prático, sem precisar contar mais do que você deseja.',
+           'forum-demo-bia@exemplo.invalid', 'forum-demo-aurora@exemplo.invalid'
+    UNION ALL SELECT 'Que perguntas levar a uma conversa de orientação?',
+           'Eu anotaria também o nome do serviço e como entrar em contato novamente, se isso fizer sentido para você.',
+           'forum-demo-nina@exemplo.invalid', 'forum-demo-aurora@exemplo.invalid'
+    UNION ALL SELECT 'Como construir uma rede de apoio no meu ritmo?',
+           'Talvez começar com uma pessoa de confiança e combinar o tipo de ajuda que seria confortável para você.',
+           'forum-demo-lia@exemplo.invalid', 'forum-demo-bia@exemplo.invalid'
+    UNION ALL SELECT 'Como construir uma rede de apoio no meu ritmo?',
+           'Um grupo de interesse em comum também pode ser um primeiro passo. Não precisa acontecer tudo de uma vez.',
+           'forum-demo-aurora@exemplo.invalid', 'forum-demo-bia@exemplo.invalid'
+    UNION ALL SELECT 'Um mapa imaginário de lugares gentis',
+           'Biblioteca com cantinho de leitura entra no meu mapa! Lugar calmo, histórias por perto e tempo sem pressa.',
+           'forum-demo-nina@exemplo.invalid', 'forum-demo-lia@exemplo.invalid'
+    UNION ALL SELECT 'Um mapa imaginário de lugares gentis',
+           'Eu colocaria uma praça com sombra e movimento por perto. Adorei a ideia desse mapa coletivo.',
+           'forum-demo-bia@exemplo.invalid', 'forum-demo-lia@exemplo.invalid'
+    UNION ALL SELECT 'Autocuidado sem transformar descanso em tarefa',
+           'Uma janela aberta, alongar os ombros e respirar um pouco já cabe em muitos dias. Sem transformar em obrigação.',
+           'forum-demo-aurora@exemplo.invalid', 'forum-demo-nina@exemplo.invalid'
+    UNION ALL SELECT 'Autocuidado sem transformar descanso em tarefa',
+           'Para mim é deixar o celular de lado durante uma música. Se não der hoje, tudo bem também.',
+           'forum-demo-lia@exemplo.invalid', 'forum-demo-nina@exemplo.invalid'
+    UNION ALL SELECT 'Trilha sonora para um novo começo',
+           'Hoje eu escolheria sons de chuva. Amanhã pode ser uma canção animada; a trilha muda com a gente.',
+           'forum-demo-bia@exemplo.invalid', 'forum-demo-aurora@exemplo.invalid'
+    UNION ALL SELECT 'Trilha sonora para um novo começo',
+           'Silêncio também merece lugar nessa playlist. Um novo capítulo pode começar baixinho.',
+           'forum-demo-nina@exemplo.invalid', 'forum-demo-aurora@exemplo.invalid'
+    UNION ALL SELECT 'Recomeçar também pode ter pausas',
+           'Eu escreveria: "seu ritmo continua sendo um ritmo". Obrigada por lembrar que pausa não apaga caminho.',
+           'forum-demo-aurora@exemplo.invalid', 'forum-demo-bia@exemplo.invalid'
+    UNION ALL SELECT 'Recomeçar também pode ter pausas',
+           'Um passo pequeno ainda é um passo. E pedir companhia também pode fazer parte do percurso.',
+           'forum-demo-lia@exemplo.invalid', 'forum-demo-bia@exemplo.invalid'
+    UNION ALL SELECT 'Uma habilidade nova, um passo de cada vez',
+           'Quero aprender a cuidar de plantas. Até escolher uma muda pequena já parece um começo divertido.',
+           'forum-demo-nina@exemplo.invalid', 'forum-demo-lia@exemplo.invalid'
+    UNION ALL SELECT 'Uma habilidade nova, um passo de cada vez',
+           'Eu tentaria desenho, sem pensar em resultado. Só testar cores e ver no que dá.',
+           'forum-demo-aurora@exemplo.invalid', 'forum-demo-lia@exemplo.invalid'
+    UNION ALL SELECT 'Como participar do fórum pela primeira vez?',
+           'Pode começar só lendo ou comentando sobre um tema leve. Não é preciso compartilhar uma história pessoal.',
+           'forum-demo-bia@exemplo.invalid', 'forum-demo-nina@exemplo.invalid'
+    UNION ALL SELECT 'Como participar do fórum pela primeira vez?',
+           'Uma pergunta simples já abre conversa. E você pode parar quando quiser; o espaço é seu também.',
+           'forum-demo-lia@exemplo.invalid', 'forum-demo-nina@exemplo.invalid'
+) AS exemplo
+INNER JOIN usuario autor
+    ON autor.email = exemplo.autor_email
+INNER JOIN usuario autora
+    ON autora.email = exemplo.autora_email
+INNER JOIN publicacao
+    ON publicacao.titulo = exemplo.titulo
+   AND publicacao.id_usuario = autora.id_usuario
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM comentario existente
+    WHERE existente.id_publicacao = publicacao.id_publicacao
+      AND existente.id_usuario = autor.id_usuario
+      AND existente.texto = exemplo.texto
+);

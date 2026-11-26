@@ -47,10 +47,10 @@ $communityNotes = [
 
         <div class="community-discovery-toolbar">
             <form class="community-search" method="get" action="<?= url('user/index') ?>" role="search">
-                <label class="visually-hidden" for="community-search">Buscar pessoas pelo nome</label>
+                <label class="visually-hidden" for="community-search">Buscar pessoas pelo nome ou descrição</label>
                 <i class="bi bi-search" aria-hidden="true"></i>
                 <input id="community-search" name="busca" type="search" maxlength="80"
-                    value="<?= e($search) ?>" placeholder="Buscar pelo nome">
+                    value="<?= e($search) ?>" placeholder="Buscar por nome ou descrição">
                 <button type="submit">Encontrar</button>
             </form>
 
@@ -64,10 +64,12 @@ $communityNotes = [
             <div class="community-member-grid">
                 <?php foreach ($users as $index => $member): ?>
                     <?php
-                    $avatar = !empty($member['profile_photo'])
-                        ? asset($member['profile_photo'])
-                        : asset('img/profile-avatar.svg');
-                    $note = $communityNotes[$index % count($communityNotes)];
+                    $avatar = userImageAsset($member['profile_photo'] ?? null, 'img/profile-avatar.svg');
+                    $description = trim((string) ($member['description'] ?? ''));
+                    $note = $description !== ''
+                        ? mb_substr($description, 0, 100, 'UTF-8')
+                            . (mb_strlen($description, 'UTF-8') > 100 ? '...' : '')
+                        : $communityNotes[$index % count($communityNotes)];
                     ?>
                     <article class="community-member-card">
                         <div class="community-member-cover<?= !empty($member['banner_photo']) ? ' has-photo' : '' ?>">

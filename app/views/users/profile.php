@@ -1,10 +1,7 @@
 <?php
-$profilePhoto = !empty($user['profile_photo'])
-    ? asset($user['profile_photo'])
-    : asset('img/profile-avatar.svg');
-$bannerPhoto = !empty($user['banner_photo'])
-    ? asset($user['banner_photo'])
-    : asset('img/site/perfil-conversa.jpg');
+$profilePhoto = userImageAsset($user['profile_photo'] ?? null, 'img/profile-avatar.svg');
+$bannerPhoto = userImageAsset($user['banner_photo'] ?? null, 'img/site/perfil-conversa.jpg');
+$description = trim((string) ($user['description'] ?? ''));
 ?>
 <section class="profile-page" aria-labelledby="profile-name">
     <div class="profile-flora" aria-hidden="true">
@@ -60,6 +57,12 @@ $bannerPhoto = !empty($user['banner_photo'])
                     <div class="profile-detail">
                         <dt><i class="bi bi-envelope" aria-hidden="true"></i> E-mail</dt>
                         <dd><a href="mailto:<?= e($user['email']) ?>"><?= e($user['email']) ?></a></dd>
+                    </div>
+                    <div class="profile-detail">
+                        <dt><i class="bi bi-chat-left-text" aria-hidden="true"></i> Sobre mim</dt>
+                        <dd class="profile-description"><?= $description !== ''
+                            ? nl2br(e($description))
+                            : 'Ainda não há uma descrição no perfil.' ?></dd>
                     </div>
                     <div class="profile-detail">
                         <dt><i class="bi bi-calendar-heart" aria-hidden="true"></i> Na comunidade desde</dt>
