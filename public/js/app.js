@@ -89,21 +89,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function lockDashboardBackground() {
-      var scrollbarWidth = Math.max(
-        0,
-        window.innerWidth - document.documentElement.clientWidth
-      );
-      document.body.style.setProperty(
-        "--site-dashboard-scrollbar-compensation",
-        scrollbarWidth + "px"
-      );
+      if (window.innerWidth > document.documentElement.clientWidth) {
+        document.documentElement.classList.add(
+          "site-dashboard-scrollbar-stable"
+        );
+      }
       document.body.classList.add("site-dashboard-open");
     }
 
     function unlockDashboardBackground() {
       document.body.classList.remove("site-dashboard-open");
-      document.body.style.removeProperty(
-        "--site-dashboard-scrollbar-compensation"
+      document.documentElement.classList.remove(
+        "site-dashboard-scrollbar-stable"
       );
     }
 
