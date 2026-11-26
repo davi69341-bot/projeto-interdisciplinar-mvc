@@ -4,7 +4,9 @@ Projeto interdisciplinar do IF Baiano, Campus Guanambi: uma plataforma de
 informação, acolhimento e apoio para mulheres.
 
 O sistema oferece perfis e comunidade, fórum de conversas, notícias, central de
-apoio e configurações de conta.
+apoio, configurações de conta e a página pública Sobre nós. Essa página usa os
+nomes indicados pela equipe, histórias fictícias de exemplo e reserva um espaço
+para a foto; revisem as biografias antes da apresentação final.
 
 **Tecnologias:** PHP (MVC e orientação a objetos), MySQL, HTML, CSS, JavaScript
 e Bootstrap.

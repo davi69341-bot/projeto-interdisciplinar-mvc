@@ -73,20 +73,51 @@ var sitePreferences = readSitePreferences();
 applySitePreferences(sitePreferences);
 
 document.addEventListener("DOMContentLoaded", function () {
-  var menuTrigger = document.querySelector(".site-menu-trigger");
+  var menuTriggers = document.querySelectorAll(".site-menu-trigger");
   var dashboardMenu = document.querySelector("#site-dashboard");
 
-  if (menuTrigger && dashboardMenu) {
+  if (menuTriggers.length && dashboardMenu) {
+    function setMenuState(isOpen) {
+      menuTriggers.forEach(function (trigger) {
+        trigger.classList.toggle("is-open", isOpen);
+        trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        trigger.setAttribute(
+          "aria-label",
+          isOpen ? "Fechar menu" : "Abrir menu"
+        );
+      });
+    }
+
+    function lockDashboardBackground() {
+      var scrollbarWidth = Math.max(
+        0,
+        window.innerWidth - document.documentElement.clientWidth
+      );
+      document.body.style.setProperty(
+        "--site-dashboard-scrollbar-compensation",
+        scrollbarWidth + "px"
+      );
+      document.body.classList.add("site-dashboard-open");
+    }
+
+    function unlockDashboardBackground() {
+      document.body.classList.remove("site-dashboard-open");
+      document.body.style.removeProperty(
+        "--site-dashboard-scrollbar-compensation"
+      );
+    }
+
     dashboardMenu.addEventListener("show.bs.offcanvas", function () {
-      menuTrigger.classList.add("is-open");
-      menuTrigger.setAttribute("aria-expanded", "true");
-      menuTrigger.setAttribute("aria-label", "Fechar menu");
+      setMenuState(true);
+      lockDashboardBackground();
     });
 
     dashboardMenu.addEventListener("hide.bs.offcanvas", function () {
-      menuTrigger.classList.remove("is-open");
-      menuTrigger.setAttribute("aria-expanded", "false");
-      menuTrigger.setAttribute("aria-label", "Abrir menu");
+      setMenuState(false);
+    });
+
+    dashboardMenu.addEventListener("hidden.bs.offcanvas", function () {
+      unlockDashboardBackground();
     });
   }
 

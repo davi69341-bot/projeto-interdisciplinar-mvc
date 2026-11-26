@@ -5,14 +5,17 @@ $isLogin = !empty($isLogin);
 $isProfile = !empty($isProfile);
 $isForum = !empty($isForumPage) || ($title ?? '') === 'Fórum';
 $isCommunity = !empty($isCommunityPage);
+$isAbout = ($title ?? '') === 'Sobre nós';
 $isCentral = ($title ?? '') === 'Central de acolhimento';
 $isNoticias = ($title ?? '') === 'Notícias';
 $isSettings = ($title ?? '') === 'Configurações';
 $isAuthenticated = !empty($isAuthenticated);
 $headerPhoto = userImageAsset($headerUser['profile_photo'] ?? null, 'img/profile-avatar.svg');
 $headerName = $headerUser['name'] ?? ($_SESSION['user_name'] ?? '');
-$usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral || $isNoticias;
-$ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'noticias' : ($isForum ? 'forum' : ($isCommunity ? 'community' : ($isSignup ? 'signup' : ($isLogin ? 'login' : ($isSettings ? 'settings' : 'account')))))));
+$usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral || $isNoticias || $isAbout;
+$ornamentTheme = $isHome ? 'home'
+    : ($isAbout ? 'about'
+        : ($isCentral ? 'central' : ($isNoticias ? 'noticias' : ($isForum ? 'forum' : ($isCommunity ? 'community' : ($isSignup ? 'signup' : ($isLogin ? 'login' : ($isSettings ? 'settings' : 'account'))))))));
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -93,7 +96,15 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
                 <p class="site-dashboard-kicker">ENTRENÓS</p>
                 <h2 id="site-dashboard-title">Seu espaço</h2>
             </div>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar painel"></button>
+            <button type="button" class="site-menu-trigger site-dashboard-menu-trigger"
+                data-bs-dismiss="offcanvas" aria-controls="site-dashboard"
+                aria-expanded="false" aria-label="Fechar menu">
+                <span class="site-dashboard-menu-icon" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
         </div>
 
         <div class="offcanvas-body site-dashboard-body">
@@ -113,6 +124,9 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
                 </a>
                 <a class="site-dashboard-link<?= $isNoticias ? ' is-active' : '' ?>" href="<?= url('noticias/index') ?>"<?= $isNoticias ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-newspaper" aria-hidden="true"></i> Notícias
+                </a>
+                <a class="site-dashboard-link<?= $isAbout ? ' is-active' : '' ?>" href="<?= url('sobre/index') ?>"<?= $isAbout ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-people" aria-hidden="true"></i> Sobre nós
                 </a>
                 <a class="site-dashboard-link" href="<?= url('home/index#apoio') ?>">
                     <i class="bi bi-telephone" aria-hidden="true"></i> Encontrar apoio
@@ -164,7 +178,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
         </div>
     </div>
 
-    <main id="conteudo-principal" class="<?= $isProfile ? 'profile-main' : ($isCommunity ? 'community-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isNoticias ? 'noticias-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4')))))))) ?>">
+    <main id="conteudo-principal" class="<?= $isAbout ? 'about-main' : ($isProfile ? 'profile-main' : ($isCommunity ? 'community-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isNoticias ? 'noticias-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4'))))))))) ?>">
         <?php if (!$isProfile): ?>
             <div class="site-page-ornaments site-page-ornaments--<?= e($ornamentTheme) ?>" aria-hidden="true">
                 <span class="site-page-ornament site-page-ornament-flower"></span>
@@ -188,6 +202,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
                 <a href="<?= url('noticias/index') ?>">Notícias e atualizações</a>
                 <a href="<?= url('home/index#feminicidio') ?>">Entenda o feminicídio</a>
                 <a href="<?= url('forum/index') ?>">Acessar o fórum</a>
+                <a href="<?= url('sobre/index') ?>">Sobre nós</a>
                 <a href="<?= url('home/index#sobre') ?>">Nossos princípios</a>
             </div>
             <div class="footer-links footer-support-links">
