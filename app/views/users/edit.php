@@ -1,10 +1,6 @@
 <?php
-$profilePhoto = !empty($user['profile_photo'])
-    ? asset($user['profile_photo'])
-    : asset('img/profile-avatar.svg');
-$bannerPhoto = !empty($user['banner_photo'])
-    ? asset($user['banner_photo'])
-    : asset('img/site/perfil-conversa.jpg');
+$profilePhoto = userImageAsset($user['profile_photo'] ?? null, 'img/profile-avatar.svg');
+$bannerPhoto = userImageAsset($user['banner_photo'] ?? null, 'img/site/perfil-conversa.jpg');
 ?>
 <section class="profile-edit-page" aria-labelledby="profile-edit-title">
     <header class="profile-edit-heading">

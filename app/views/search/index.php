@@ -61,9 +61,7 @@
                     <div class="site-search-result-list">
                         <?php foreach ($users as $user): ?>
                             <?php
-                            $avatar = !empty($user['profile_photo'])
-                                ? asset($user['profile_photo'])
-                                : asset('img/profile-avatar.svg');
+                            $avatar = userImageAsset($user['profile_photo'] ?? null, 'img/profile-avatar.svg');
                             $description = trim((string) ($user['description'] ?? ''));
                             ?>
                             <a class="site-search-user-result"

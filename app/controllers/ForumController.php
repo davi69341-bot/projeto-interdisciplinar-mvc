@@ -202,7 +202,6 @@ class ForumController extends Controller
             'selectedCategorySlug' => $selectedCategory,
             'isForumPage' => true,
             'isAuthenticated' => $viewerId > 0,
-            'csrf' => $this->csrfToken(),
             'notice' => $_SESSION['forum_notice'] ?? null,
             'topicErrors' => [],
             'oldTopic' => [],
@@ -318,7 +317,6 @@ class ForumController extends Controller
             'isAuthenticated' => $viewerId > 0,
             'viewerId' => $viewerId,
             'userName' => $_SESSION['user_name'] ?? '',
-            'csrf' => $this->csrfToken(),
             'notice' => $_SESSION['forum_notice'] ?? null,
             'commentErrors' => [],
             'oldComment' => '',
@@ -334,14 +332,9 @@ class ForumController extends Controller
             exit('Método não permitido');
         }
 
-        $this->startSession();
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: ' . url('auth/login'));
-            exit;
-        }
-
+        $userId = $this->requireAuthentication();
         $this->checkCsrf();
-        return (int) $_SESSION['user_id'];
+        return $userId;
     }
 
     private function parseId(string $id): int

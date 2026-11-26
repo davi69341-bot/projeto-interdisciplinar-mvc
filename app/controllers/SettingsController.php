@@ -62,14 +62,4 @@ class SettingsController extends Controller
         ]);
     }
 
-    private function requireAuthentication(): int
-    {
-        $this->startSession();
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: ' . url('auth/login'));
-            exit;
-        }
-
-        return (int) $_SESSION['user_id'];
-    }
 }

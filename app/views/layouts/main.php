@@ -9,9 +9,7 @@ $isCentral = ($title ?? '') === 'Central de acolhimento';
 $isNoticias = ($title ?? '') === 'Notícias';
 $isSettings = ($title ?? '') === 'Configurações';
 $isAuthenticated = !empty($isAuthenticated);
-$headerPhoto = !empty($headerUser['profile_photo'])
-    ? asset($headerUser['profile_photo'])
-    : asset('img/profile-avatar.svg');
+$headerPhoto = userImageAsset($headerUser['profile_photo'] ?? null, 'img/profile-avatar.svg');
 $headerName = $headerUser['name'] ?? ($_SESSION['user_name'] ?? '');
 $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral || $isNoticias;
 $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'noticias' : ($isForum ? 'forum' : ($isCommunity ? 'community' : ($isSignup ? 'signup' : ($isLogin ? 'login' : ($isSettings ? 'settings' : 'account')))))));

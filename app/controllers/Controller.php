@@ -18,6 +18,18 @@ abstract class Controller
         }
     }
 
+    protected function requireAuthentication(): int
+    {
+        $this->startSession();
+
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: ' . url('auth/login'));
+            exit;
+        }
+
+        return (int) $_SESSION['user_id'];
+    }
+
     protected function csrfToken(): string
     {
         $this->startSession();
@@ -46,7 +58,7 @@ abstract class Controller
         $headerUser = isset($_SESSION['user_id'])
             ? User::find((int) $_SESSION['user_id'])
             : null;
-        
+
         $data += [
             'isAuthenticated' => isset($_SESSION['user_id']),
             'headerUser' => $headerUser,

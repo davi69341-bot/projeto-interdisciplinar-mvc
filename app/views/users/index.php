@@ -64,9 +64,7 @@ $communityNotes = [
             <div class="community-member-grid">
                 <?php foreach ($users as $index => $member): ?>
                     <?php
-                    $avatar = !empty($member['profile_photo'])
-                        ? asset($member['profile_photo'])
-                        : asset('img/profile-avatar.svg');
+                    $avatar = userImageAsset($member['profile_photo'] ?? null, 'img/profile-avatar.svg');
                     $description = trim((string) ($member['description'] ?? ''));
                     $note = $description !== ''
                         ? mb_substr($description, 0, 100, 'UTF-8')
