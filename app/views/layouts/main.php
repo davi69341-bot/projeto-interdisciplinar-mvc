@@ -42,7 +42,7 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
             <div class="site-brand-group">
                 <button class="site-menu-trigger" type="button"
                     data-bs-toggle="offcanvas" data-bs-target="#site-dashboard"
-                    aria-controls="site-dashboard" aria-label="Abrir menu">
+                    aria-controls="site-dashboard" aria-expanded="false" aria-label="Abrir menu">
                     <i class="bi bi-list" aria-hidden="true"></i>
                 </button>
                 <a class="navbar-brand site-brand" href="<?= url('home/index') ?>" aria-label="entrenós - início">
@@ -53,9 +53,9 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
             <form class="site-search" method="get" action="<?= url('search/index') ?>"
                 role="search" aria-label="Busca no site">
                 <i class="bi bi-search" aria-hidden="true"></i>
-                <label class="visually-hidden" for="header-site-search">Buscar perfis e conversas</label>
+                <label class="visually-hidden" for="header-site-search">Pesquisar no site</label>
                 <input id="header-site-search" name="q" type="search" maxlength="80"
-                    value="<?= e($searchQuery ?? '') ?>" placeholder="Buscar perfis e conversas">
+                    value="<?= e($searchQuery ?? '') ?>" placeholder="Sua voz importa. Busque inspiração">
                 <button type="submit" aria-label="Buscar">
                     <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </button>
@@ -76,6 +76,12 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
                     <a class="site-auth-link" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar</a>
                     <a class="site-auth-link site-auth-register" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta</a>
                 <?php endif; ?>
+                <a class="site-header-quick-exit" href="https://www.google.com"
+                    onclick="window.location.replace(this.href); return false;"
+                    aria-label="Saída rápida; isso não apaga o histórico do navegador"
+                    title="Saída rápida; isso não apaga o histórico do navegador">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
         </div>
     </nav>
@@ -127,10 +133,10 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
             <div class="site-dashboard-account">
                 <p class="site-dashboard-label">Conta</p>
                 <?php if ($isAuthenticated): ?>
-                    <div class="site-dashboard-user">
-                        <i class="bi bi-person-circle" aria-hidden="true"></i>
-                        <span><?= e($_SESSION['user_name'] ?? '') ?></span>
-                    </div>
+                    <a class="site-dashboard-user" href="<?= url('user/profile') ?>">
+                        <img class="site-dashboard-avatar" src="<?= e($headerPhoto) ?>" alt="">
+                        <span><?= e($headerName) ?></span>
+                    </a>
                     <form method="post" action="<?= url('auth/logout') ?>">
                         <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
                         <button class="site-dashboard-logout" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair da conta</button>

@@ -73,6 +73,23 @@ var sitePreferences = readSitePreferences();
 applySitePreferences(sitePreferences);
 
 document.addEventListener("DOMContentLoaded", function () {
+  var menuTrigger = document.querySelector(".site-menu-trigger");
+  var dashboardMenu = document.querySelector("#site-dashboard");
+
+  if (menuTrigger && dashboardMenu) {
+    dashboardMenu.addEventListener("show.bs.offcanvas", function () {
+      menuTrigger.classList.add("is-open");
+      menuTrigger.setAttribute("aria-expanded", "true");
+      menuTrigger.setAttribute("aria-label", "Fechar menu");
+    });
+
+    dashboardMenu.addEventListener("hide.bs.offcanvas", function () {
+      menuTrigger.classList.remove("is-open");
+      menuTrigger.setAttribute("aria-expanded", "false");
+      menuTrigger.setAttribute("aria-label", "Abrir menu");
+    });
+  }
+
   var settingsPage = document.querySelector("[data-site-settings]");
   if (settingsPage) {
     var status = settingsPage.querySelector("[data-settings-status]");

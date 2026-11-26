@@ -7,9 +7,9 @@
 
     <form class="site-search site-search-page-form" method="get" action="<?= url('search/index') ?>" role="search">
         <i class="bi bi-search" aria-hidden="true"></i>
-        <label class="visually-hidden" for="site-search-query">Buscar perfis e conversas</label>
+        <label class="visually-hidden" for="site-search-query">Pesquisar no site</label>
         <input id="site-search-query" name="q" type="search" maxlength="80"
-            value="<?= e($searchQuery) ?>" placeholder="Buscar perfis e conversas">
+            value="<?= e($searchQuery) ?>" placeholder="Sua voz importa. Busque inspiração">
         <button type="submit" aria-label="Buscar">
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </button>
