@@ -1947,7 +1947,7 @@ html[data-motion="reduced"] .site-menu-trigger i {
 .forum-content-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 315px;
-  align-items: start;
+  align-items: stretch;
   gap: clamp(35px, 6vw, 76px);
   border-top: 1px solid var(--forum-line);
   padding-top: 42px;
@@ -2080,62 +2080,158 @@ html[data-motion="reduced"] .site-menu-trigger i {
 
 .forum-sidebar {
   display: flex;
+  min-height: 100%;
   flex-direction: column;
-  gap: 22px;
+  gap: 18px;
 }
 
-.forum-welcome-card {
+.forum-inspiration-stack {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.forum-inspiration-card {
+  --inspiration-background: #f7e8ec;
+  --inspiration-foreground: #513d49;
+  --inspiration-border: #ecd1d8;
+  --inspiration-accent: #a34862;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background: #473b4b;
-  color: #fff;
-  padding: 25px 24px 23px;
+  display: flex;
+  min-height: 170px;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0;
+  border: 1px solid var(--inspiration-border);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 100% 0, rgb(255 255 255 / 55%), transparent 48%),
+    var(--inspiration-background);
+  color: var(--inspiration-foreground);
+  padding: 21px 21px 18px;
+  transition: transform 240ms ease, box-shadow 240ms ease;
 }
 
-.forum-sidebar-symbol {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  margin-bottom: 23px;
-  border: 1px solid rgb(255 255 255 / 30%);
-  border-radius: 50%;
-  color: #f0b0ba;
-  place-items: center;
+.forum-inspiration-glyph {
+  position: absolute;
+  z-index: 0;
+  top: 34px;
+  right: 20px;
+  color: var(--inspiration-accent);
+  font-size: 5.2rem;
+  line-height: 1;
+  opacity: 0.14;
+  pointer-events: none;
 }
 
-.forum-sidebar-label,
-.forum-card-caption {
-  color: #edb3bc;
+.forum-inspiration-card-heading,
+.forum-inspiration-quote,
+.forum-inspiration-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.forum-inspiration-card:hover {
+  box-shadow: 0 12px 30px rgb(61 43 57 / 10%);
+  transform: translateY(-2px);
+}
+
+.forum-inspiration-card--lilac {
+  --inspiration-background: #eee9f5;
+  --inspiration-foreground: #4d425c;
+  --inspiration-border: #ded4eb;
+  --inspiration-accent: #75608f;
+}
+
+.forum-inspiration-card--sage {
+  --inspiration-background: #e7f0e5;
+  --inspiration-foreground: #405646;
+  --inspiration-border: #d0e0ce;
+  --inspiration-accent: #587d5e;
+}
+
+.forum-inspiration-card--sand {
+  --inspiration-background: #f5eedc;
+  --inspiration-foreground: #5b4c32;
+  --inspiration-border: #e8ddc1;
+  --inspiration-accent: #927446;
+}
+
+.forum-inspiration-card--blue {
+  --inspiration-background: #e7eff5;
+  --inspiration-foreground: #3f5364;
+  --inspiration-border: #d2e0eb;
+  --inspiration-accent: #5e7d98;
+}
+
+.forum-inspiration-card--peach {
+  --inspiration-background: #f8e9df;
+  --inspiration-foreground: #604638;
+  --inspiration-border: #edd7c8;
+  --inspiration-accent: #ac6b50;
+}
+
+.forum-inspiration-card--plum {
+  --inspiration-background: #4c4053;
+  --inspiration-foreground: #fffaf8;
+  --inspiration-border: #65566b;
+  --inspiration-accent: #f1bdc8;
+}
+
+.forum-inspiration-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.forum-inspiration-kicker,
+.forum-inspiration-footer {
+  color: var(--inspiration-accent);
   font-family: Arial, sans-serif;
-  font-size: 0.61rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
   text-transform: uppercase;
 }
 
-.forum-sidebar-label {
-  margin-bottom: 9px;
+.forum-inspiration-kicker {
+  max-width: 220px;
 }
 
-.forum-welcome-card h2 {
-  max-width: 260px;
-  margin-bottom: 12px;
-  font-size: 1.58rem;
+.forum-inspiration-number {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 1px solid var(--inspiration-border);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 38%);
+  color: var(--inspiration-foreground);
+  font-family: Arial, sans-serif;
+  font-size: 0.61rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.forum-inspiration-quote {
+  max-width: 265px;
+  margin: 0;
+  font-size: 1.16rem;
   font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 1.2;
+  letter-spacing: -0.025em;
+  line-height: 1.42;
 }
 
-.forum-welcome-card > p:not(.forum-sidebar-label) {
-  margin-bottom: 22px;
-  color: #e2d9e3;
-  font-size: 0.83rem;
-  line-height: 1.65;
-}
-
-.forum-card-caption {
-  color: #c9b8cb;
-  font-size: 0.54rem;
+.forum-inspiration-card--plum .forum-inspiration-kicker,
+.forum-inspiration-card--plum .forum-inspiration-footer {
+  color: #f3c7d0;
 }
 
 .forum-guidelines .forum-eyebrow {
@@ -2309,6 +2405,31 @@ html[data-motion="reduced"] .site-menu-trigger i {
 
   .forum-sidebar {
     gap: 20px;
+  }
+
+  .forum-inspiration-stack {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .forum-inspiration-card {
+    min-width: 0;
+    min-height: 195px;
+    padding: 17px 15px 16px;
+  }
+
+  .forum-inspiration-kicker,
+  .forum-inspiration-footer {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+  }
+
+  .forum-inspiration-quote {
+    font-size: clamp(0.95rem, 4vw, 1.08rem);
+    line-height: 1.38;
   }
 
   .forum-back-link {
@@ -3061,7 +3182,7 @@ html.site-motion .support-card,
 html.site-motion .value-card,
 html.site-motion .forum-topic-card,
 html.site-motion .forum-help-card,
-html.site-motion .forum-welcome-card,
+html.site-motion .forum-inspiration-card,
 html.site-motion .femicide-quote,
 html.site-motion .urgent-resource,
 html.site-motion .login-card,
@@ -3079,7 +3200,7 @@ html.site-motion .support-card::before,
 html.site-motion .value-card::before,
 html.site-motion .forum-topic-card::before,
 html.site-motion .forum-help-card::before,
-html.site-motion .forum-welcome-card::before,
+html.site-motion .forum-inspiration-card::before,
 html.site-motion .femicide-quote::before,
 html.site-motion .urgent-resource::before,
 html.site-motion .login-card::before,
@@ -3118,7 +3239,7 @@ html.site-motion select {
   html.site-motion .value-card:hover,
   html.site-motion .forum-topic-card:hover,
   html.site-motion .forum-help-card:hover,
-  html.site-motion .forum-welcome-card:hover,
+  html.site-motion .forum-inspiration-card:hover,
   html.site-motion .femicide-quote:hover,
   html.site-motion .urgent-resource:hover,
   html.site-motion .login-card:hover,
@@ -3131,7 +3252,7 @@ html.site-motion select {
   html.site-motion .value-card:hover::before,
   html.site-motion .forum-topic-card:hover::before,
   html.site-motion .forum-help-card:hover::before,
-  html.site-motion .forum-welcome-card:hover::before,
+  html.site-motion .forum-inspiration-card:hover::before,
   html.site-motion .femicide-quote:hover::before,
   html.site-motion .urgent-resource:hover::before,
   html.site-motion .login-card:hover::before,
@@ -3170,7 +3291,7 @@ html.site-motion select {
   html.site-motion .value-card:hover,
   html.site-motion .forum-topic-card:hover,
   html.site-motion .forum-help-card:hover,
-  html.site-motion .forum-welcome-card:hover,
+  html.site-motion .forum-inspiration-card:hover,
   html.site-motion .femicide-quote:hover,
   html.site-motion .urgent-resource:hover,
   html.site-motion .login-card:hover,

@@ -134,13 +134,19 @@
             </section>
         </section>
 
-        <aside class="forum-sidebar" aria-label="Informações sobre o fórum">
-            <section class="forum-welcome-card">
-                <span class="forum-sidebar-symbol" aria-hidden="true">♡</span>
-                <p class="forum-sidebar-label">Um lembrete importante</p>
-                <h2>Você não precisa compartilhar nada para pertencer.</h2>
-                <p>Compartilhe apenas o que se sentir confortável. A conversa deve acolher diferentes histórias, sem julgamentos.</p>
-                <span class="forum-card-caption">NO SEU TEMPO, DO SEU JEITO</span>
+        <aside class="forum-sidebar" aria-label="Inspiração e apoio">
+            <section class="forum-inspiration-stack" aria-label="Frases para levar com você">
+                <?php foreach ($inspirationCards as $index => $card): ?>
+                    <blockquote class="forum-inspiration-card forum-inspiration-card--<?= e($card['tone']) ?>">
+                        <span class="forum-inspiration-glyph" aria-hidden="true">“</span>
+                        <div class="forum-inspiration-card-heading">
+                            <span class="forum-inspiration-kicker"><?= e($card['kicker']) ?></span>
+                            <span class="forum-inspiration-number"><?= sprintf('%02d', $index + 1) ?></span>
+                        </div>
+                        <p class="forum-inspiration-quote"><?= e($card['quote']) ?></p>
+                        <span class="forum-inspiration-footer"><?= e($card['footer']) ?></span>
+                    </blockquote>
+                <?php endforeach; ?>
             </section>
 
             <section class="forum-guidelines" aria-labelledby="guidelines-title">
