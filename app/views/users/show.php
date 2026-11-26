@@ -5,6 +5,7 @@ $profilePhoto = !empty($user['profile_photo'])
 $bannerPhoto = !empty($user['banner_photo'])
     ? asset($user['banner_photo'])
     : asset('img/site/perfil-conversa.jpg');
+$description = trim((string) ($user['description'] ?? ''));
 ?>
 <div class="community-profile-page">
     <a class="community-profile-back" href="<?= url('user/index') ?>">
@@ -45,8 +46,10 @@ $bannerPhoto = !empty($user['banner_photo'])
             </div>
 
             <p class="community-profile-message">
-                Cada pessoa chega com sua própria história e no seu próprio tempo.
-                Que bom que <?= e($user['name']) ?> faz parte desta rede.
+                <?= $description !== ''
+                    ? nl2br(e($description))
+                    : 'Cada pessoa chega com sua própria história e no seu próprio tempo. Que bom que '
+                        . e($user['name']) . ' faz parte desta rede.' ?>
             </p>
 
             <?php if ($canManageProfile): ?>

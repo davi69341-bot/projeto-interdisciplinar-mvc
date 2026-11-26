@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS usuario (
     email VARCHAR(150) NOT NULL,
     foto_perfil VARCHAR(255) DEFAULT NULL,
     banner_perfil VARCHAR(255) DEFAULT NULL,
+    descricao_perfil TEXT DEFAULT NULL,
     visivel_comunidade TINYINT(1) NOT NULL DEFAULT 1,
     senha_hash VARCHAR(255) NOT NULL,
     perfil VARCHAR(20) NOT NULL DEFAULT 'usuaria',

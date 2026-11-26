@@ -9,6 +9,10 @@ $isCentral = ($title ?? '') === 'Central de acolhimento';
 $isNoticias = ($title ?? '') === 'Notícias';
 $isSettings = ($title ?? '') === 'Configurações';
 $isAuthenticated = !empty($isAuthenticated);
+$headerPhoto = !empty($headerUser['profile_photo'])
+    ? asset($headerUser['profile_photo'])
+    : asset('img/profile-avatar.svg');
+$headerName = $headerUser['name'] ?? ($_SESSION['user_name'] ?? '');
 $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral || $isNoticias;
 $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'noticias' : ($isForum ? 'forum' : ($isCommunity ? 'community' : ($isSignup ? 'signup' : ($isLogin ? 'login' : ($isSettings ? 'settings' : 'account')))))));
 ?>
@@ -35,22 +39,38 @@ $ornamentTheme = $isHome ? 'home' : ($isCentral ? 'central' : ($isNoticias ? 'no
 
     <nav class="navbar site-header home-navbar navbar-light">
         <div class="home-navbar-container site-header-inner">
-            <button class="navbar-brand site-dashboard-trigger" type="button"
-                data-bs-toggle="offcanvas" data-bs-target="#site-dashboard"
-                aria-controls="site-dashboard" aria-label="Abrir painel do entrenós">
+            <div class="site-brand-group">
+                <button class="site-menu-trigger" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#site-dashboard"
+                    aria-controls="site-dashboard" aria-label="Abrir menu">
+                    <i class="bi bi-list" aria-hidden="true"></i>
+                </button>
+                <a class="navbar-brand site-brand" href="<?= url('home/index') ?>" aria-label="entrenós - início">
                 entre<span>nós</span>
-            </button>
-
-            <div class="site-search" role="search" aria-label="Busca no site">
-                <i class="bi bi-search" aria-hidden="true"></i>
-                <input type="search" placeholder="Buscar (em breve)" aria-label="Busca, ainda não disponível" disabled>
+                </a>
             </div>
+
+            <form class="site-search" method="get" action="<?= url('search/index') ?>"
+                role="search" aria-label="Busca no site">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="header-site-search">Buscar perfis e conversas</label>
+                <input id="header-site-search" name="q" type="search" maxlength="80"
+                    value="<?= e($searchQuery ?? '') ?>" placeholder="Buscar perfis e conversas">
+                <button type="submit" aria-label="Buscar">
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
 
             <div class="site-header-actions">
                 <?php if ($isAuthenticated): ?>
-                    <a class="site-profile" href="<?= url('user/profile') ?>" aria-label="Abrir meu perfil">
-                        <i class="bi bi-person-circle" aria-hidden="true"></i>
-                        <span><?= e($_SESSION['user_name'] ?? '') ?></span>
+                    <a class="site-profile" href="<?= url('user/profile') ?>"
+                        aria-label="Abrir o perfil de <?= e($headerName) ?>">
+                        <img class="site-profile-avatar" src="<?= e($headerPhoto) ?>" alt="">
+                        <span class="site-profile-copy">
+                            <small>Meu perfil</small>
+                            <strong><?= e($headerName) ?></strong>
+                        </span>
+                        <i class="bi bi-chevron-right site-profile-chevron" aria-hidden="true"></i>
                     </a>
                 <?php else: ?>
                     <a class="site-auth-link" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar</a>

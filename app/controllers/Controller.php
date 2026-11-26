@@ -2,6 +2,8 @@
 
 namespace App\Controllers;
 
+use App\Models\User;
+
 abstract class Controller
 {
     protected function startSession(): void
@@ -41,9 +43,13 @@ abstract class Controller
     protected function render(string $view, array $data = []): void
     {
         $this->startSession();
+        $headerUser = isset($_SESSION['user_id'])
+            ? User::find((int) $_SESSION['user_id'])
+            : null;
         
         $data += [
             'isAuthenticated' => isset($_SESSION['user_id']),
+            'headerUser' => $headerUser,
             'csrf' => $this->csrfToken(),
         ];
 

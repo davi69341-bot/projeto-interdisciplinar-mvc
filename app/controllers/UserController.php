@@ -179,6 +179,9 @@ class UserController extends Controller
 
         $input = $this->userInput();
         $errors = $this->validateUser($input, (int) $user['id']);
+        if (!is_string($_POST['description'] ?? '')) {
+            $errors['description'] = 'Informe uma descrição válida.';
+        }
         $profilePhotoError = $this->validateImageUpload(
             'profile_photo',
             'foto de perfil',
@@ -351,6 +354,9 @@ class UserController extends Controller
             'name' => trim($_POST['name'] ?? ''),
             'last_name' => trim($_POST['last_name'] ?? ''),
             'email' => trim($_POST['email'] ?? ''),
+            'description' => is_string($_POST['description'] ?? null)
+                ? trim($_POST['description'])
+                : '',
         ];
     }
 

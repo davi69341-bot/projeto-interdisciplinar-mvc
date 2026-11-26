@@ -77,6 +77,34 @@ class ForumTopic
         return $stmt->fetchAll();
     }
 
+    public static function search(string $query): array
+    {
+        $term = '%' . $query . '%';
+        $stmt = Database::connect()->prepare(
+            "SELECT publicacao.id_publicacao AS id,
+                    publicacao.titulo AS title,
+                    publicacao.texto AS body,
+                    publicacao.data_publicacao AS created_at,
+                    categoria.nome AS category_name,
+                    categoria.slug AS category_slug
+             FROM publicacao
+             INNER JOIN categoria
+                ON categoria.id_categoria = publicacao.id_categoria
+             WHERE publicacao.status = 'ativa'
+               AND categoria.ativa = 1
+               AND (
+                    publicacao.titulo LIKE ?
+                    OR publicacao.texto LIKE ?
+                    OR categoria.nome LIKE ?
+               )
+             ORDER BY publicacao.data_publicacao DESC, publicacao.id_publicacao DESC
+             LIMIT 30"
+        );
+        $stmt->execute([$term, $term, $term]);
+
+        return $stmt->fetchAll();
+    }
+
     public static function find(int $id): ?array
     {
         $stmt = Database::connect()->prepare(

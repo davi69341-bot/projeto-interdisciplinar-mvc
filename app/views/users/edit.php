@@ -132,6 +132,15 @@ $bannerPhoto = !empty($user['banner_photo'])
                                 aria-describedby="email-feedback">
                             <div id="email-feedback" class="invalid-feedback"><?= e($errors['email'] ?? '') ?></div>
                         </div>
+
+                        <div class="profile-edit-field profile-edit-field-full">
+                            <label for="description">Descrição do perfil</label>
+                            <textarea id="description" name="description" rows="4" maxlength="500"
+                                class="form-control <?= isset($errors['description']) ? 'is-invalid' : '' ?>"
+                                aria-describedby="description-help description-feedback"><?= e($old['description'] ?? $user['description'] ?? '') ?></textarea>
+                            <small id="description-help">Conte um pouco sobre você, em até 500 caracteres.</small>
+                            <div id="description-feedback" class="invalid-feedback"><?= e($errors['description'] ?? '') ?></div>
+                        </div>
                     </div>
                 </section>
             </div>
