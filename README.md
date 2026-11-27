@@ -20,6 +20,11 @@ e Bootstrap.
 O esquema completo do banco de dados para novas instalações está em
 [`database/schema.sql`](database/schema.sql).
 
+O esquema também inclui perfis fictícios de demonstração, identificados como
+tais na comunidade. Para adicioná-los a um banco já existente, execute o
+`database/schema.sql` novamente: os perfis de demonstração são atualizados sem
+alterar a conta de administrador nem os demais usuários.
+
 ## Banco de dados
 
 O site usa cinco tabelas: `usuario`, `categoria`, `publicacao`, `comentario` e

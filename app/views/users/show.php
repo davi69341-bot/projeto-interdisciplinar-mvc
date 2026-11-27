@@ -36,6 +36,12 @@ $description = trim((string) ($user['description'] ?? ''));
                 <?= e($roleLabel) ?>
             </p>
 
+            <?php if (!empty($user['is_demo'])): ?>
+                <p class="community-profile-demo-note" role="note">
+                    Perfil fictício de demonstração; a imagem é ilustrativa e não é um retrato da personagem.
+                </p>
+            <?php endif; ?>
+
             <div class="community-profile-since">
                 <i class="bi bi-calendar-heart" aria-hidden="true"></i>
                 <span>Faz parte da comunidade desde <strong><?= e($memberSince) ?></strong></span>

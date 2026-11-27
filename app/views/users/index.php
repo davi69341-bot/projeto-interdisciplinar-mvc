@@ -95,6 +95,9 @@ $communityNotes = [
                                     <?= e($member['name']) ?> <?= e($member['last_name']) ?>
                                 </a>
                             </h3>
+                            <?php if (!empty($member['is_demo'])): ?>
+                                <span class="community-demo-badge">Perfil fictício de demonstração</span>
+                            <?php endif; ?>
                             <p class="community-member-note"><?= e($note) ?></p>
                             <p class="community-member-date">
                                 <i class="bi bi-flower1" aria-hidden="true"></i>
