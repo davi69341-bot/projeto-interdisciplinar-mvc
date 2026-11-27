@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use PDO;
+
 class ForumTopic
 {
     public static function categories(): array
@@ -37,6 +39,20 @@ class ForumTopic
 
     public static function all(?string $categorySlug = null): array
     {
+        return self::query($categorySlug);
+    }
+
+    public static function page(?string $categorySlug, int $limit, int $offset): array
+    {
+        return self::query($categorySlug, max(1, $limit), max(0, $offset));
+    }
+
+    private static function query(
+        ?string $categorySlug,
+        ?int $limit = null,
+        int $offset = 0
+    ): array
+    {
         $sql =
             "SELECT publicacao.id_publicacao AS id,
                     publicacao.titulo AS title,
@@ -63,16 +79,25 @@ class ForumTopic
                 ON usuario.id_usuario = publicacao.id_usuario
              WHERE publicacao.status = 'ativa'
                AND categoria.ativa = 1";
-        $params = [];
 
         if ($categorySlug !== null) {
-            $sql .= ' AND categoria.slug = ?';
-            $params[] = $categorySlug;
+            $sql .= ' AND categoria.slug = :category_slug';
         }
 
         $sql .= ' ORDER BY publicacao.data_publicacao DESC, publicacao.id_publicacao DESC';
+        if ($limit !== null) {
+            $sql .= ' LIMIT :topic_limit OFFSET :topic_offset';
+        }
+
         $stmt = Database::connect()->prepare($sql);
-        $stmt->execute($params);
+        if ($categorySlug !== null) {
+            $stmt->bindValue(':category_slug', $categorySlug, PDO::PARAM_STR);
+        }
+        if ($limit !== null) {
+            $stmt->bindValue(':topic_limit', $limit, PDO::PARAM_INT);
+            $stmt->bindValue(':topic_offset', $offset, PDO::PARAM_INT);
+        }
+        $stmt->execute();
 
         return $stmt->fetchAll();
     }

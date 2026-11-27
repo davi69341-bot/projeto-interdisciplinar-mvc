@@ -29,7 +29,7 @@
                     <p class="forum-eyebrow">Temas para conversar</p>
                     <h2 id="topics-title">Tópicos da comunidade</h2>
                 </div>
-                <span class="forum-topic-count"><?= count($topics) ?> <?= count($topics) === 1 ? 'tópico' : 'tópicos' ?></span>
+                <span class="forum-topic-count"><?= $totalTopics ?> <?= $totalTopics === 1 ? 'tópico' : 'tópicos' ?></span>
             </header>
 
             <nav class="forum-category-filters" aria-label="Filtrar tópicos por tema">
@@ -47,26 +47,10 @@
                 <?php endforeach; ?>
             </nav>
 
-            <div class="forum-topic-list">
+            <div class="forum-topic-list" id="forum-topic-list">
                 <?php if ($topics): ?>
                     <?php foreach ($topics as $topic): ?>
-                        <article class="forum-topic-card">
-                            <span class="forum-topic-icon" aria-hidden="true"><i class="bi bi-chat-square-text"></i></span>
-                            <div class="forum-topic-copy">
-                                <span class="forum-topic-category"><?= e($topic['category_name']) ?></span>
-                                <h3><a href="<?= url('forum/topic/' . (int) $topic['id']) ?>"><?= e($topic['title']) ?></a></h3>
-                                <p><?= e(mb_strimwidth($topic['body'], 0, 220, '…', 'UTF-8')) ?></p>
-                                <span class="forum-topic-prompt">
-                                    <?= e($topic['author_name']) ?> ·
-                                    <?= e(date('d/m/Y', strtotime($topic['created_at']))) ?> ·
-                                    <?= (int) $topic['reply_count'] ?> <?= (int) $topic['reply_count'] === 1 ? 'resposta' : 'respostas' ?>
-                                </span>
-                            </div>
-                            <a class="forum-topic-arrow" href="<?= url('forum/topic/' . (int) $topic['id']) ?>"
-                                aria-label="Abrir tópico: <?= e($topic['title']) ?>">
-                                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                            </a>
-                        </article>
+                        <?php require __DIR__ . '/topic-card.php'; ?>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <div class="forum-comments-empty">
@@ -76,6 +60,43 @@
                     </div>
                 <?php endif; ?>
             </div>
+
+            <?php if ($hasMoreTopics): ?>
+                <?php $progressPercent = (int) round(($loadedTopics / $totalTopics) * 100); ?>
+                <div class="forum-load-more-panel">
+                    <div class="forum-load-more-heading">
+                        <span class="forum-load-more-flower" aria-hidden="true">✳</span>
+                        <div>
+                            <p class="forum-eyebrow">A conversa continua</p>
+                            <p class="forum-load-more-progress-copy" data-forum-progress-copy>
+                                <?= $loadedTopics ?> de <?= $totalTopics ?> tópicos explorados
+                            </p>
+                        </div>
+                    </div>
+                    <div class="forum-load-progress" role="progressbar"
+                        aria-label="Tópicos carregados"
+                        aria-valuemin="0" aria-valuemax="<?= $totalTopics ?>"
+                        aria-valuenow="<?= $loadedTopics ?>">
+                        <span style="width: <?= $progressPercent ?>%"></span>
+                    </div>
+                    <a class="forum-load-more-button"
+                        href="<?= e($fallbackNextPageUrl) ?>"
+                        data-forum-load-more
+                        data-next-page="<?= e($moreTopicsUrl) ?>"
+                        aria-controls="forum-topic-list">
+                        <span class="forum-load-more-icon" aria-hidden="true"><i class="bi bi-chat-square-heart"></i></span>
+                        <span class="forum-load-more-copy">
+                            <strong data-forum-load-more-label>Descobrir mais conversas</strong>
+                            <small data-forum-load-more-count>
+                                Mais <?= min(12, $totalTopics - $loadedTopics) ?> tópicos para explorar
+                            </small>
+                        </span>
+                        <span class="forum-load-more-arrow" aria-hidden="true"><i class="bi bi-arrow-down-right"></i></span>
+                    </a>
+                    <p class="forum-load-more-status" data-forum-load-more-status
+                        role="status" aria-live="polite" aria-atomic="true"></p>
+                </div>
+            <?php endif; ?>
 
             <section class="forum-comment-compose forum-topic-compose" id="novo-topico" aria-labelledby="new-topic-title">
                 <p class="forum-eyebrow">Sua voz importa</p>

@@ -7,9 +7,76 @@ use App\Models\ForumTopic;
 
 class ForumController extends Controller
 {
+    private const TOPICS_PER_PAGE = 12;
+
     public function index(): void
     {
         $this->renderForum();
+    }
+
+    public function moreTopics(): void
+    {
+        $requestedCategory = $_GET['categoria'] ?? '';
+        $requestedPage = $_GET['pagina'] ?? null;
+        $page = filter_var(
+            $requestedPage,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 2]]
+        );
+
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+
+        if (!is_string($requestedCategory)) {
+            $this->respondJson(['error' => 'O tema solicitado é inválido.'], 400);
+            return;
+        }
+
+        $categories = ForumTopic::categories();
+        $categorySlugs = array_column($categories, 'slug');
+        if (
+            $requestedCategory !== ''
+            && !in_array($requestedCategory, $categorySlugs, true)
+        ) {
+            $this->respondJson(['error' => 'O tema solicitado não foi encontrado.'], 400);
+            return;
+        }
+
+        $totalTopics = $this->topicCount($categories, $requestedCategory);
+        $lastPage = max(1, (int) ceil($totalTopics / self::TOPICS_PER_PAGE));
+        if ($page === false || $page > $lastPage) {
+            $this->respondJson(['error' => 'Não há mais tópicos para carregar.'], 404);
+            return;
+        }
+
+        $categorySlug = $requestedCategory !== '' ? $requestedCategory : null;
+        $offset = ($page - 1) * self::TOPICS_PER_PAGE;
+        $topics = ForumTopic::page(
+            $categorySlug,
+            self::TOPICS_PER_PAGE,
+            $offset
+        );
+        if (!$topics) {
+            $this->respondJson(['error' => 'Não há mais tópicos para carregar.'], 404);
+            return;
+        }
+
+        $loadedTopics = $offset + count($topics);
+        $hasMoreTopics = $loadedTopics < $totalTopics;
+        $nextPage = $page + 1;
+
+        $this->respondJson([
+            'html' => $this->renderTopicCards($topics),
+            'loaded' => $loadedTopics,
+            'total' => $totalTopics,
+            'hasMore' => $hasMoreTopics,
+            'nextUrl' => $hasMoreTopics
+                ? $this->moreTopicsUrl($requestedCategory, $nextPage)
+                : null,
+            'fallbackUrl' => $hasMoreTopics
+                ? $this->forumPageUrl($requestedCategory, $nextPage)
+                : null,
+        ]);
     }
 
     public function topic(string $id = ''): void
@@ -193,13 +260,38 @@ class ForumController extends Controller
                 ? $requestedCategory
                 : '';
         $inspirationCards = $this->forumInspirationalCards();
+        $totalTopics = $this->topicCount($categories, $selectedCategory);
+        $pageCount = max(1, (int) ceil($totalTopics / self::TOPICS_PER_PAGE));
+        $requestedPage = filter_var(
+            $_GET['pagina'] ?? 1,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+        $page = min($requestedPage === false ? 1 : $requestedPage, $pageCount);
+        $offset = ($page - 1) * self::TOPICS_PER_PAGE;
+        $topics = ForumTopic::page(
+            $selectedCategory !== '' ? $selectedCategory : null,
+            self::TOPICS_PER_PAGE,
+            $offset
+        );
+        $loadedTopics = $offset + count($topics);
+        $hasMoreTopics = $loadedTopics < $totalTopics;
 
         $this->render('forum/index', array_merge([
             'title' => 'Fórum',
-            'topics' => ForumTopic::all($selectedCategory !== '' ? $selectedCategory : null),
+            'topics' => $topics,
             'categories' => $categories,
             'inspirationCards' => $inspirationCards,
             'selectedCategorySlug' => $selectedCategory,
+            'totalTopics' => $totalTopics,
+            'loadedTopics' => $loadedTopics,
+            'hasMoreTopics' => $hasMoreTopics,
+            'moreTopicsUrl' => $hasMoreTopics
+                ? $this->moreTopicsUrl($selectedCategory, $page + 1)
+                : '',
+            'fallbackNextPageUrl' => $hasMoreTopics
+                ? $this->forumPageUrl($selectedCategory, $page + 1)
+                : '',
             'isForumPage' => true,
             'isAuthenticated' => $viewerId > 0,
             'notice' => $_SESSION['forum_notice'] ?? null,
@@ -207,6 +299,63 @@ class ForumController extends Controller
             'oldTopic' => [],
         ], $formData));
         unset($_SESSION['forum_notice']);
+    }
+
+    private function topicCount(array $categories, string $selectedCategory): int
+    {
+        $count = 0;
+        foreach ($categories as $category) {
+            if ($selectedCategory === '' || $category['slug'] === $selectedCategory) {
+                $count += (int) $category['topic_count'];
+            }
+        }
+
+        return $count;
+    }
+
+    private function moreTopicsUrl(string $category, int $page): string
+    {
+        return url('forum/moreTopics') . '?' . http_build_query([
+            'categoria' => $category,
+            'pagina' => $page,
+        ]);
+    }
+
+    private function forumPageUrl(string $category, int $page): string
+    {
+        return url('forum/index') . '?' . http_build_query([
+            'categoria' => $category,
+            'pagina' => $page,
+        ]);
+    }
+
+    private function renderTopicCards(array $topics): string
+    {
+        ob_start();
+        foreach ($topics as $topic) {
+            require dirname(__DIR__) . '/views/forum/topic-card.php';
+        }
+
+        $html = ob_get_clean();
+        if ($html === false) {
+            throw new \RuntimeException('Não foi possível renderizar os tópicos do fórum.');
+        }
+
+        return $html;
+    }
+
+    private function respondJson(array $payload, int $status = 200): void
+    {
+        http_response_code($status);
+        $json = json_encode(
+            $payload,
+            JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
+        );
+        if ($json === false) {
+            throw new \RuntimeException('Não foi possível preparar a resposta do fórum.');
+        }
+
+        echo $json;
     }
 
     private function forumInspirationalCards(): array

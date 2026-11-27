@@ -23,6 +23,27 @@
         <div class="forum-topic-detail-body"><?= nl2br(e($topic['body'])) ?></div>
     </article>
 
+    <div class="forum-reply-invitation">
+        <a class="forum-reply-invitation-link" href="#responder">
+            <span class="forum-reply-invitation-icon" aria-hidden="true">
+                <i class="bi bi-chat-heart"></i>
+            </span>
+            <span class="forum-reply-invitation-copy">
+                <strong>Tem algo a acrescentar?</strong>
+                <small>
+                    <?php if ((int) $topic['reply_count'] > 0): ?>
+                        <?= (int) $topic['reply_count'] ?> <?= (int) $topic['reply_count'] === 1 ? 'pessoa já respondeu' : 'pessoas já responderam' ?>. Sua voz também tem espaço.
+                    <?php else: ?>
+                        Seja a primeira pessoa a responder com acolhimento.
+                    <?php endif; ?>
+                </small>
+            </span>
+            <span class="forum-reply-invitation-action">
+                Responder <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+            </span>
+        </a>
+    </div>
+
     <section class="forum-comments" id="respostas" aria-labelledby="replies-title">
         <header class="forum-comments-heading">
             <div>
@@ -106,9 +127,13 @@
                 <?php endif; ?>
             </div>
 
-            <aside class="forum-comment-compose">
+            <aside class="forum-comment-compose" id="responder" tabindex="-1"
+                aria-labelledby="reply-compose-title">
                 <p class="forum-eyebrow">Sua voz importa</p>
-                <h3>Escreva uma resposta</h3>
+                <h3 id="reply-compose-title">Escreva uma resposta</h3>
+                <p class="forum-comment-compose-guidance">
+                    Escreva no seu tempo. Sua resposta será compartilhada com a comunidade ao publicar.
+                </p>
 
                 <?php if (isset($commentErrors['comment'])): ?>
                     <p class="forum-comment-error" role="alert"><?= e($commentErrors['comment']) ?></p>
@@ -118,11 +143,22 @@
                     <form method="post" action="<?= url('forum/storeComment/' . (int) $topic['id']) ?>">
                         <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
                         <label for="nova-resposta">Responda com cuidado e respeito.</label>
-                        <textarea id="nova-resposta" name="comentario" rows="6" maxlength="2000" required
+                        <textarea id="nova-resposta" name="comentario" rows="5" maxlength="2000" required
+                            data-character-counter="resposta"
                             placeholder="Escreva sua resposta..."><?= e($oldComment) ?></textarea>
                         <div class="forum-comment-form-footer">
-                            <span>Até 2.000 caracteres</span>
-                            <button type="submit"><i class="bi bi-send" aria-hidden="true"></i> Publicar resposta</button>
+                            <div class="forum-comment-character-counter">
+                                <div class="forum-comment-character-meter" role="progressbar"
+                                    aria-label="Caracteres usados na resposta"
+                                    aria-valuemin="0" aria-valuemax="2000" aria-valuenow="0"
+                                    data-character-meter="resposta">
+                                    <span></span>
+                                </div>
+                                <span data-character-count="resposta">0 de 2.000 caracteres</span>
+                            </div>
+                            <button class="forum-comment-submit" type="submit">
+                                Publicar resposta <i class="bi bi-send" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </form>
                 <?php else: ?>

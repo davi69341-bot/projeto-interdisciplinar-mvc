@@ -8,6 +8,9 @@ apoio, configurações de conta e a página pública Sobre nós. Essa página us
 nomes indicados pela equipe, histórias fictícias de exemplo e reserva um espaço
 para a foto; revisem as biografias antes da apresentação final.
 
+No fórum, os tópicos são carregados em lotes e a resposta fica acessível desde o
+início da conversa.
+
 **Tecnologias:** PHP (MVC e orientação a objetos), MySQL, HTML, CSS, JavaScript
 e Bootstrap.
 

@@ -250,6 +250,248 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  var forumLoadMoreButton = document.querySelector("[data-forum-load-more]");
+  if (forumLoadMoreButton) {
+    var forumTopicList = document.querySelector("#forum-topic-list");
+    var forumProgress = document.querySelector(".forum-load-progress");
+    var forumProgressCopy = document.querySelector("[data-forum-progress-copy]");
+    var forumLoadMoreStatus = document.querySelector(
+      "[data-forum-load-more-status]"
+    );
+    var forumLoadMoreLabel = forumLoadMoreButton.querySelector(
+      "[data-forum-load-more-label]"
+    );
+    var forumLoadMoreCount = forumLoadMoreButton.querySelector(
+      "[data-forum-load-more-count]"
+    );
+    var forumLoadMoreIcon = forumLoadMoreButton.querySelector(
+      ".forum-load-more-icon i"
+    );
+    var forumProgressFill = forumProgress
+      ? forumProgress.querySelector("span")
+      : null;
+
+    if (
+      !forumTopicList ||
+      !forumProgress ||
+      !forumProgressCopy ||
+      !forumLoadMoreStatus ||
+      !forumLoadMoreLabel ||
+      !forumLoadMoreCount ||
+      !forumLoadMoreIcon ||
+      !forumProgressFill
+    ) {
+      console.error("Os controles de carregamento do fórum estão incompletos.");
+    } else {
+      function markForumLoadMoreFailed(message, error) {
+        console.error("Não foi possível carregar mais tópicos do fórum.", error);
+        forumLoadMoreButton.dataset.loadFailed = "true";
+        forumLoadMoreButton.classList.remove("is-loading");
+        forumLoadMoreButton.removeAttribute("aria-busy");
+        forumLoadMoreLabel.textContent = "Abrir a próxima página";
+        forumLoadMoreCount.textContent = "Continuar sem carregamento dinâmico";
+        forumLoadMoreStatus.textContent =
+          message + " Clique novamente para abrir a próxima página.";
+      }
+
+      forumLoadMoreButton.addEventListener("click", function (event) {
+        if (forumLoadMoreButton.dataset.complete === "true") {
+          event.preventDefault();
+          return;
+        }
+
+        if (forumLoadMoreButton.dataset.loadFailed === "true") {
+          return;
+        }
+
+        event.preventDefault();
+        if (forumLoadMoreButton.getAttribute("aria-busy") === "true") {
+          return;
+        }
+
+        var nextUrl;
+        try {
+          nextUrl = new URL(
+            forumLoadMoreButton.dataset.nextPage,
+            window.location.href
+          );
+        } catch (error) {
+          markForumLoadMoreFailed(
+            "O endereço para carregar os tópicos é inválido.",
+            error
+          );
+          return;
+        }
+
+        if (nextUrl.origin !== window.location.origin) {
+          markForumLoadMoreFailed(
+            "O endereço para carregar os tópicos não é confiável.",
+            new Error("A URL de carregamento não pertence a este site.")
+          );
+          return;
+        }
+
+        forumLoadMoreButton.setAttribute("aria-busy", "true");
+        forumLoadMoreButton.classList.add("is-loading");
+        forumLoadMoreStatus.textContent = "Buscando novas conversas...";
+
+        fetch(nextUrl.toString(), {
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+        })
+          .then(function (response) {
+            return response.json().then(function (payload) {
+              if (!response.ok) {
+                throw new Error(
+                  payload && payload.error
+                    ? payload.error
+                    : "O servidor não conseguiu carregar os tópicos."
+                );
+              }
+              return payload;
+            });
+          })
+          .then(function (payload) {
+            if (
+              !payload ||
+              typeof payload.html !== "string" ||
+              !Number.isInteger(payload.loaded) ||
+              !Number.isInteger(payload.total) ||
+              typeof payload.hasMore !== "boolean" ||
+              (payload.hasMore &&
+                (typeof payload.nextUrl !== "string" ||
+                  typeof payload.fallbackUrl !== "string"))
+            ) {
+              throw new Error("A resposta do fórum tem um formato inválido.");
+            }
+
+            var template = document.createElement("template");
+            template.innerHTML = payload.html;
+            var newCards = Array.prototype.slice.call(
+              template.content.querySelectorAll(".forum-topic-card")
+            );
+            var loadedBefore = parseInt(
+              forumProgress.getAttribute("aria-valuenow"),
+              10
+            );
+            if (
+              !newCards.length ||
+              payload.loaded <= loadedBefore ||
+              payload.loaded > payload.total
+            ) {
+              throw new Error("O servidor não retornou novos tópicos válidos.");
+            }
+
+            newCards.forEach(function (card) {
+              card.classList.add("forum-topic-card--new");
+            });
+            forumTopicList.appendChild(template.content);
+
+            var progressPercent =
+              payload.total > 0
+                ? Math.min(100, (payload.loaded / payload.total) * 100)
+                : 100;
+            forumProgress.setAttribute("aria-valuemax", String(payload.total));
+            forumProgress.setAttribute("aria-valuenow", String(payload.loaded));
+            forumProgressFill.style.width = progressPercent + "%";
+            forumProgressCopy.textContent =
+              payload.loaded.toLocaleString("pt-BR") +
+              " de " +
+              payload.total.toLocaleString("pt-BR") +
+              " tópicos explorados";
+            forumLoadMoreButton.classList.remove("is-loading");
+            forumLoadMoreButton.removeAttribute("aria-busy");
+
+            if (payload.hasMore) {
+              var nextBatch = Math.min(12, payload.total - payload.loaded);
+              forumLoadMoreButton.href = payload.fallbackUrl;
+              forumLoadMoreButton.dataset.nextPage = payload.nextUrl;
+              forumLoadMoreLabel.textContent = "Descobrir mais conversas";
+              forumLoadMoreCount.textContent =
+                "Mais " +
+                nextBatch.toLocaleString("pt-BR") +
+                " tópicos para explorar";
+              forumLoadMoreStatus.textContent =
+                newCards.length.toLocaleString("pt-BR") +
+                " novas conversas carregadas. Você já explorou " +
+                payload.loaded.toLocaleString("pt-BR") +
+                " de " +
+                payload.total.toLocaleString("pt-BR") +
+                ".";
+            } else {
+              forumLoadMoreButton.dataset.complete = "true";
+              forumLoadMoreButton.href = "#forum-topic-list";
+              forumLoadMoreButton.setAttribute("aria-disabled", "true");
+              forumLoadMoreButton.classList.add("is-complete");
+              forumLoadMoreLabel.textContent = "Você chegou ao fim da roda";
+              forumLoadMoreCount.textContent =
+                "Todos os " +
+                payload.total.toLocaleString("pt-BR") +
+                " tópicos foram explorados";
+              forumLoadMoreIcon.className = "bi bi-check2-circle";
+              forumLoadMoreStatus.textContent =
+                "Você chegou ao fim da roda de conversas.";
+            }
+
+            window.requestAnimationFrame(function () {
+              if (newCards[0]) {
+                newCards[0].scrollIntoView({
+                  behavior: sitePreferences.reduceMotion ? "auto" : "smooth",
+                  block: "nearest",
+                });
+              }
+            });
+          })
+          .catch(function (error) {
+            markForumLoadMoreFailed(
+              "Não foi possível buscar os próximos tópicos agora.",
+              error
+            );
+          });
+      });
+    }
+  }
+
+  document
+    .querySelectorAll("[data-character-counter]")
+    .forEach(function (textarea) {
+      var counterName = textarea.dataset.characterCounter;
+      var characterCount = document.querySelector(
+        '[data-character-count="' + counterName + '"]'
+      );
+      var characterMeter = document.querySelector(
+        '[data-character-meter="' + counterName + '"]'
+      );
+      var meterFill = characterMeter
+        ? characterMeter.querySelector("span")
+        : null;
+      var maximum = parseInt(textarea.getAttribute("maxlength"), 10);
+
+      if (!characterCount || !characterMeter || !meterFill || maximum < 1) {
+        console.error("O contador de caracteres da resposta está incompleto.");
+        return;
+      }
+
+      function updateCharacterCount() {
+        var characterLength = Array.from(textarea.value).length;
+        var percentage = Math.min(100, (characterLength / maximum) * 100);
+        characterCount.textContent =
+          characterLength.toLocaleString("pt-BR") +
+          " de " +
+          maximum.toLocaleString("pt-BR") +
+          " caracteres";
+        characterMeter.setAttribute("aria-valuenow", String(characterLength));
+        characterMeter.classList.toggle(
+          "is-near-limit",
+          maximum - characterLength <= 100
+        );
+        meterFill.style.width = percentage + "%";
+      }
+
+      textarea.addEventListener("input", updateCharacterCount);
+      updateCharacterCount();
+    });
+
   var form = document.querySelector("form[data-validate]");
   if (form) {
     form.addEventListener("submit", function (ev) {
