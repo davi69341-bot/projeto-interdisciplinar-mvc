@@ -145,17 +145,26 @@ document.addEventListener("DOMContentLoaded", function () {
     "[data-community-chat-toggle]"
   );
   var communityChatPanel = document.querySelector("#community-chat-panel");
-  var communityChatClose = document.querySelector(
-    "[data-community-chat-close]"
-  );
+  var communityChatContent = document.querySelector("#community-chat-content");
 
   if (communityChatLauncher && communityChatPanel) {
     function setCommunityChatOpen(isOpen, focusSearch) {
-      communityChatPanel.hidden = !isOpen;
+      communityChatPanel.classList.toggle("is-open", isOpen);
       communityChatLauncher.setAttribute(
         "aria-expanded",
         isOpen ? "true" : "false"
       );
+      if (communityChatContent) {
+        communityChatContent.setAttribute(
+          "aria-hidden",
+          isOpen ? "false" : "true"
+        );
+        if (isOpen) {
+          communityChatContent.removeAttribute("inert");
+        } else {
+          communityChatContent.setAttribute("inert", "");
+        }
+      }
 
       if (isOpen) {
         window.requestAnimationFrame(function () {
@@ -180,18 +189,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     communityChatLauncher.addEventListener("click", function () {
-      setCommunityChatOpen(communityChatPanel.hidden, true);
+      setCommunityChatOpen(
+        !communityChatPanel.classList.contains("is-open"),
+        true
+      );
     });
 
-    if (communityChatClose) {
-      communityChatClose.addEventListener("click", function () {
-        setCommunityChatOpen(false, false);
-        communityChatLauncher.focus();
-      });
-    }
-
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !communityChatPanel.hidden) {
+      if (
+        event.key === "Escape" &&
+        communityChatPanel.classList.contains("is-open")
+      ) {
         setCommunityChatOpen(false, false);
         communityChatLauncher.focus();
       }

@@ -40,25 +40,28 @@ $chatUnreadCount = array_sum(array_map(
     </section>
 
     <section class="community-chat-widget" id="community-chat" aria-label="Bate-papo da comunidade">
-        <div class="community-chat-panel" id="community-chat-panel" hidden>
-            <header class="community-chat-heading">
-                <div>
-                    <h2 id="community-chat-title"><i class="bi bi-chat-dots" aria-hidden="true"></i> Bate-papo</h2>
-                    <p>Mensagens privadas da comunidade</p>
-                </div>
-                <button class="community-chat-close" type="button" data-community-chat-close
-                    aria-label="Recolher bate-papo">
-                    <i class="bi bi-dash-lg" aria-hidden="true"></i>
-                </button>
-            </header>
+        <div class="community-chat-panel" id="community-chat-panel">
+            <button class="community-chat-launcher" id="community-chat-toggle"
+                type="button" data-community-chat-toggle aria-expanded="false"
+                aria-controls="community-chat-content">
+                <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                <span>Bate-papo</span>
+                <?php if ($chatUnreadCount > 0): ?>
+                    <span class="community-chat-launcher-unread" aria-label="<?= $chatUnreadCount ?> mensagens não lidas">
+                        <?= $chatUnreadCount ?>
+                    </span>
+                <?php endif; ?>
+                <i class="bi bi-chevron-up community-chat-launcher-chevron" aria-hidden="true"></i>
+            </button>
 
-            <?php if (!empty($chatNotice)): ?>
-                <p class="community-chat-notice community-chat-notice--<?= e($chatNotice['type']) ?>" role="status">
-                    <?= e($chatNotice['message']) ?>
-                </p>
-            <?php endif; ?>
+            <div class="community-chat-content" id="community-chat-content" aria-hidden="true" inert>
+                <?php if (!empty($chatNotice)): ?>
+                    <p class="community-chat-notice community-chat-notice--<?= e($chatNotice['type']) ?>" role="status">
+                        <?= e($chatNotice['message']) ?>
+                    </p>
+                <?php endif; ?>
 
-            <div class="community-chat-body">
+                <div class="community-chat-body">
                 <aside class="community-chat-sidebar" aria-label="Pessoas para conversar">
                     <label class="community-chat-search">
                         <i class="bi bi-search" aria-hidden="true"></i>
@@ -158,18 +161,6 @@ $chatUnreadCount = array_sum(array_map(
                 </div>
             </div>
         </div>
-
-        <button class="community-chat-launcher" type="button" data-community-chat-toggle
-            aria-expanded="false" aria-controls="community-chat-panel">
-            <i class="bi bi-chat-dots" aria-hidden="true"></i>
-            <span>Bate-papo</span>
-            <?php if ($chatUnreadCount > 0): ?>
-                <span class="community-chat-launcher-unread" aria-label="<?= $chatUnreadCount ?> mensagens não lidas">
-                    <?= $chatUnreadCount ?>
-                </span>
-            <?php endif; ?>
-            <i class="bi bi-chevron-up community-chat-launcher-chevron" aria-hidden="true"></i>
-        </button>
     </section>
 
     <section class="community-discovery" aria-labelledby="discover-title">

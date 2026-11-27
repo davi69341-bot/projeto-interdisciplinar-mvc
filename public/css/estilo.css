@@ -6432,47 +6432,63 @@ html[data-motion="reduced"] .motion-reveal {
 
 .community-chat-panel {
   display: flex;
-  height: min(520px, calc(100vh - 82px));
+  height: 54px;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid #e6e2e4;
   border-bottom: 0;
   border-radius: 16px 16px 0 0;
   background: #fff;
-  box-shadow: 0 12px 40px rgb(42 32 41 / 19%);
+  box-shadow: 0 6px 26px rgb(42 32 41 / 11%);
+  transition:
+    height 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms ease;
 }
 
-.community-chat-panel[hidden] {
-  display: none;
+.community-chat-panel.is-open {
+  height: min(520px, calc(100vh - 82px));
+  box-shadow: 0 16px 42px rgb(42 32 41 / 20%);
 }
 
-.community-chat-panel:not([hidden]) {
-  animation: community-chat-rise 180ms ease-out;
+.community-chat-content {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.99);
+  transform-origin: top center;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.75, 0.3, 1),
+    visibility 0s linear 220ms;
 }
 
-@keyframes community-chat-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.community-chat-panel.is-open .community-chat-content {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  transition:
+    opacity 220ms ease 70ms,
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1) 40ms,
+    visibility 0s;
 }
 
 .community-chat-launcher {
   display: flex;
   width: 100%;
-  min-height: 54px;
+  height: 53px;
+  flex: 0 0 53px;
   align-items: center;
   gap: 11px;
-  border: 1px solid #e6e2e4;
-  border-bottom: 0;
+  border: 0;
+  border-bottom: 1px solid var(--community-line);
   border-radius: 14px 14px 0 0;
   background: #fff;
-  box-shadow: 0 0 28px rgb(42 32 41 / 14%);
   color: #332b36;
   font-family: Arial, sans-serif;
   font-size: 0.9rem;
@@ -6491,8 +6507,7 @@ html[data-motion="reduced"] .motion-reveal {
   background: #fdfafb;
 }
 
-.community-chat-launcher:focus-visible,
-.community-chat-close:focus-visible {
+.community-chat-launcher:focus-visible {
   outline: 2px solid rgb(169 71 104 / 55%);
   outline-offset: -3px;
 }
@@ -6512,57 +6527,11 @@ html[data-motion="reduced"] .motion-reveal {
 .community-chat-launcher-chevron {
   margin-left: auto;
   color: #746b75;
-  transition: transform 160ms ease;
+  transition: transform 280ms cubic-bezier(0.2, 0.75, 0.3, 1);
 }
 
 .community-chat-launcher[aria-expanded="true"] .community-chat-launcher-chevron {
   transform: rotate(180deg);
-}
-
-.community-chat-heading {
-  display: flex;
-  min-height: 66px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--community-line);
-  background: #fff;
-  padding: 12px 16px;
-}
-
-.community-chat-heading h2 {
-  margin: 0 0 3px;
-  font-family: Arial, sans-serif;
-  font-size: 0.98rem;
-  font-weight: 700;
-}
-
-.community-chat-heading h2 i {
-  color: var(--community-accent);
-  font-size: 0.95rem;
-}
-
-.community-chat-heading p:last-child {
-  margin: 0;
-  color: var(--community-muted);
-  font-size: 0.68rem;
-}
-
-.community-chat-close {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  flex: 0 0 auto;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: #655b66;
-  font-size: 1rem;
-  place-items: center;
-}
-
-.community-chat-close:hover {
-  background: #f5eff1;
 }
 
 .community-chat-body {
@@ -7443,7 +7412,7 @@ html[data-motion="reduced"] .motion-reveal {
     margin-top: 39px;
   }
 
-  .community-chat-panel {
+  .community-chat-panel.is-open {
     height: min(620px, calc(100vh - 76px));
   }
 
@@ -7540,8 +7509,13 @@ html[data-motion="reduced"] .motion-reveal {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .community-chat-panel:not([hidden]) {
-    animation: none;
+  .community-chat-panel {
+    transition: none;
+  }
+
+  .community-chat-content {
+    transition: none;
+    transform: none;
   }
 }
 
