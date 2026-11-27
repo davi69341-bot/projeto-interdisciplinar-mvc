@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Database;
+use App\Models\DirectMessage;
 use App\Models\ForumComment;
 use App\Models\User;
 use App\Validators\UserValidator;
@@ -42,6 +43,26 @@ class UserController extends Controller
         $search = is_string($submittedSearch)
             ? mb_substr(trim($submittedSearch), 0, 80, 'UTF-8')
             : '';
+        $submittedContactId = $_GET['conversa'] ?? '';
+        $contactId = is_string($submittedContactId) && ctype_digit($submittedContactId)
+            ? (int) $submittedContactId
+            : 0;
+        $contacts = DirectMessage::contacts($viewerId);
+        $contact = null;
+        $messages = [];
+
+        foreach ($contacts as $contactIndex => $communityContact) {
+            if ((int) $communityContact['id'] === $contactId) {
+                $contact = $communityContact;
+                $contacts[$contactIndex]['unread_count'] = 0;
+                break;
+            }
+        }
+
+        if ($contact !== null) {
+            DirectMessage::markAsRead($viewerId, $contactId);
+            $messages = DirectMessage::between($viewerId, $contactId);
+        }
 
         $this->render('users/index', [
             'title' => 'Comunidade',
@@ -50,7 +71,62 @@ class UserController extends Controller
             'search' => $search,
             'visibleMemberCount' => User::communityMemberCount(),
             'viewerId' => $viewerId,
+            'chatContacts' => $contacts,
+            'chatContact' => $contact,
+            'chatContactId' => $contactId,
+            'chatMessages' => $messages,
+            'chatNotice' => $_SESSION['community_chat_notice'] ?? null,
         ]);
+        unset($_SESSION['community_chat_notice']);
+    }
+
+    public function sendMessage(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido');
+        }
+
+        $senderId = $this->requireAuthentication();
+        $this->checkCsrf();
+        $submittedRecipientId = $_POST['recipient_id'] ?? '';
+        $recipientId = is_string($submittedRecipientId) && ctype_digit($submittedRecipientId)
+            ? (int) $submittedRecipientId
+            : 0;
+
+        if ($recipientId < 1 || $recipientId === $senderId) {
+            http_response_code(422);
+            exit('Destinatário inválido');
+        }
+
+        $recipient = User::publicProfile($recipientId);
+        if (!$recipient || !(bool) $recipient['community_visible']) {
+            http_response_code(404);
+            exit('Perfil não encontrado');
+        }
+
+        $submittedMessage = $_POST['message'] ?? '';
+        $message = is_string($submittedMessage) ? trim($submittedMessage) : '';
+
+        if ($message === '' || mb_strlen($message, 'UTF-8') > 2000) {
+            $_SESSION['community_chat_notice'] = [
+                'type' => 'error',
+                'message' => 'Escreva uma mensagem de até 2.000 caracteres.',
+            ];
+        } elseif (!DirectMessage::create($senderId, $recipientId, $message)) {
+            $_SESSION['community_chat_notice'] = [
+                'type' => 'error',
+                'message' => 'Este perfil não está mais disponível para mensagens.',
+            ];
+        } else {
+            $_SESSION['community_chat_notice'] = [
+                'type' => 'success',
+                'message' => 'Mensagem enviada. Ela aparecerá na comunidade da outra pessoa.',
+            ];
+        }
+
+        header('Location: ' . url('user/index?conversa=' . $recipientId . '#community-chat'));
+        exit;
     }
 
     public function show(string $id = ''): void

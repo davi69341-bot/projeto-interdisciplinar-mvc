@@ -105,6 +105,44 @@ if (typeof window.matchMedia === "function") {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  var communityContactSearch = document.querySelector(
+    "[data-community-contact-search]"
+  );
+  var communityChatContacts = document.querySelectorAll(
+    "[data-community-chat-contact]"
+  );
+  var noCommunityChatResults = document.querySelector(
+    ".community-chat-no-results"
+  );
+
+  if (communityContactSearch && communityChatContacts.length) {
+    communityContactSearch.addEventListener("input", function () {
+      var query = communityContactSearch.value.trim().toLocaleLowerCase("pt-BR");
+      var visibleContacts = 0;
+
+      communityChatContacts.forEach(function (contact) {
+        var matches = contact.dataset.contactName
+          .toLocaleLowerCase("pt-BR")
+          .indexOf(query) !== -1;
+        contact.hidden = !matches;
+        if (matches) {
+          visibleContacts += 1;
+        }
+      });
+
+      if (noCommunityChatResults) {
+        noCommunityChatResults.hidden = visibleContacts > 0;
+      }
+    });
+  }
+
+  var communityChatMessages = document.querySelector(
+    ".community-chat-messages"
+  );
+  if (communityChatMessages) {
+    communityChatMessages.scrollTop = communityChatMessages.scrollHeight;
+  }
+
   var menuTriggers = document.querySelectorAll(".site-menu-trigger");
   var dashboardMenu = document.querySelector("#site-dashboard");
 
