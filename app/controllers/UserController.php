@@ -80,6 +80,63 @@ class UserController extends Controller
         unset($_SESSION['community_chat_notice']);
     }
 
+    public function conversation(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            $this->respondChatJson(['error' => 'Método não permitido.'], 405);
+            return;
+        }
+
+        $viewerId = $this->requireAuthentication();
+        $submittedContactId = $_GET['contato'] ?? '';
+        $contactId = is_string($submittedContactId) && ctype_digit($submittedContactId)
+            ? (int) $submittedContactId
+            : 0;
+
+        if ($contactId < 1 || $contactId === $viewerId) {
+            $this->respondChatJson(['error' => 'Pessoa inválida para iniciar uma conversa.'], 422);
+            return;
+        }
+
+        $chatContact = null;
+        foreach (DirectMessage::contacts($viewerId) as $contact) {
+            if ((int) $contact['id'] === $contactId) {
+                $chatContact = $contact;
+                break;
+            }
+        }
+
+        if ($chatContact === null) {
+            $this->respondChatJson(['error' => 'Este perfil não está disponível para conversa.'], 404);
+            return;
+        }
+
+        DirectMessage::markAsRead($viewerId, $contactId);
+        $contacts = DirectMessage::contacts($viewerId);
+        foreach ($contacts as $contact) {
+            if ((int) $contact['id'] === $contactId) {
+                $chatContact = $contact;
+                break;
+            }
+        }
+
+        $unreadTotal = array_sum(array_map(
+            static function (array $contact): int {
+                return (int) $contact['unread_count'];
+            },
+            $contacts
+        ));
+
+        $this->respondChatJson([
+            'conversationHtml' => $this->renderChatConversation(
+                $viewerId,
+                $chatContact,
+                DirectMessage::between($viewerId, $contactId)
+            ),
+            'unreadTotal' => $unreadTotal,
+        ]);
+    }
+
     public function sendMessage(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -394,6 +451,37 @@ class UserController extends Controller
         }
 
         return $userId;
+    }
+
+    private function renderChatConversation(int $viewerId, ?array $chatContact, array $chatMessages): string
+    {
+        $csrf = $this->csrfToken();
+        ob_start();
+        require dirname(__DIR__) . '/views/users/_chat-conversation.php';
+
+        $html = ob_get_clean();
+        if ($html === false) {
+            throw new \RuntimeException('Não foi possível renderizar a conversa.');
+        }
+
+        return $html;
+    }
+
+    private function respondChatJson(array $payload, int $status = 200): void
+    {
+        http_response_code($status);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+
+        $json = json_encode(
+            $payload,
+            JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
+        );
+        if ($json === false) {
+            throw new \RuntimeException('Não foi possível preparar a resposta da conversa.');
+        }
+
+        echo $json;
     }
 
     private function authorizeProfileManagement(int $actorId, int $targetId): void

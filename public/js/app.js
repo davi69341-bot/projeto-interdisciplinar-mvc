@@ -210,12 +210,243 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  var communityChatConversation = document.querySelector(
+    ".community-chat-conversation"
+  );
+  var communityChatBody = document.querySelector(".community-chat-body");
+  var communityChatSidebar = document.querySelector(".community-chat-sidebar");
+  var communityChatResizer = document.querySelector(
+    "[data-community-chat-resizer]"
+  );
+  var communityChatSwitchError = document.querySelector(
+    "[data-community-chat-error]"
+  );
+  var communityChatRequestId = 0;
+
+  if (communityChatBody && communityChatSidebar && communityChatResizer) {
+    var minimumSidebarWidth = 125;
+    var minimumConversationWidth = 190;
+    var resizerWidth = 8;
+
+    function setCommunityChatSidebarWidth(width) {
+      var bodyWidth = communityChatBody.getBoundingClientRect().width;
+      var maximumSidebarWidth = Math.max(
+        minimumSidebarWidth,
+        Math.min(280, bodyWidth - minimumConversationWidth - resizerWidth)
+      );
+      var clampedWidth = Math.max(
+        minimumSidebarWidth,
+        Math.min(maximumSidebarWidth, width)
+      );
+
+      communityChatBody.style.setProperty(
+        "--community-chat-sidebar-width",
+        clampedWidth + "px"
+      );
+      communityChatResizer.setAttribute(
+        "aria-valuemax",
+        String(Math.round(maximumSidebarWidth))
+      );
+      communityChatResizer.setAttribute(
+        "aria-valuenow",
+        String(Math.round(clampedWidth))
+      );
+    }
+
+    if (communityChatResizer.offsetWidth > 0) {
+      setCommunityChatSidebarWidth(
+        communityChatSidebar.getBoundingClientRect().width
+      );
+    }
+
+    communityChatResizer.addEventListener("pointerdown", function (event) {
+      if (event.button !== 0 || communityChatResizer.offsetWidth === 0) {
+        return;
+      }
+
+      event.preventDefault();
+      communityChatResizer.setPointerCapture(event.pointerId);
+      communityChatResizer.classList.add("is-resizing");
+      var bodyLeft = communityChatBody.getBoundingClientRect().left;
+      setCommunityChatSidebarWidth(event.clientX - bodyLeft);
+    });
+
+    communityChatResizer.addEventListener("pointermove", function (event) {
+      if (!communityChatResizer.hasPointerCapture(event.pointerId)) {
+        return;
+      }
+
+      var bodyLeft = communityChatBody.getBoundingClientRect().left;
+      setCommunityChatSidebarWidth(event.clientX - bodyLeft);
+    });
+
+    function finishCommunityChatResize(event) {
+      if (communityChatResizer.hasPointerCapture(event.pointerId)) {
+        communityChatResizer.releasePointerCapture(event.pointerId);
+      }
+      communityChatResizer.classList.remove("is-resizing");
+    }
+
+    communityChatResizer.addEventListener(
+      "pointerup",
+      finishCommunityChatResize
+    );
+    communityChatResizer.addEventListener(
+      "pointercancel",
+      finishCommunityChatResize
+    );
+
+    communityChatResizer.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+        return;
+      }
+
+      event.preventDefault();
+      var step = event.shiftKey ? 30 : 12;
+      var currentWidth = communityChatSidebar.getBoundingClientRect().width;
+      setCommunityChatSidebarWidth(
+        currentWidth + (event.key === "ArrowRight" ? step : -step)
+      );
+    });
+  }
+
+  function updateCommunityChatUnread(total) {
+    if (!communityChatLauncher) {
+      return;
+    }
+
+    var badge = communityChatLauncher.querySelector(
+      ".community-chat-launcher-unread"
+    );
+    if (total > 0) {
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "community-chat-launcher-unread";
+        var chevron = communityChatLauncher.querySelector(
+          ".community-chat-launcher-chevron"
+        );
+        communityChatLauncher.insertBefore(badge, chevron);
+      }
+      badge.setAttribute("aria-label", total + " mensagens não lidas");
+      badge.textContent = total;
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+
+  if (communityChatConversation) {
+    communityChatContacts.forEach(function (contact) {
+      contact.addEventListener("click", function (event) {
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+        var requestId = ++communityChatRequestId;
+        if (contact.classList.contains("is-active")) {
+          communityChatConversation.setAttribute("aria-busy", "false");
+          return;
+        }
+
+        var conversationUrl = contact.dataset.communityConversationUrl;
+        if (!conversationUrl || typeof window.fetch !== "function") {
+          window.location.href = contact.href;
+          return;
+        }
+
+        communityChatConversation.setAttribute("aria-busy", "true");
+        if (communityChatSwitchError) {
+          communityChatSwitchError.hidden = true;
+        }
+
+        window.fetch(conversationUrl, {
+          headers: { Accept: "application/json" },
+          credentials: "same-origin"
+        })
+          .then(function (response) {
+            return response.json().then(function (data) {
+              if (!response.ok) {
+                throw new Error(data.error || "Não foi possível abrir a conversa.");
+              }
+              return data;
+            });
+          })
+          .then(function (data) {
+            if (requestId !== communityChatRequestId) {
+              return;
+            }
+            if (typeof data.conversationHtml !== "string") {
+              throw new Error("A resposta da conversa está incompleta.");
+            }
+
+            communityChatConversation.innerHTML = data.conversationHtml;
+            communityChatConversation.setAttribute("aria-busy", "false");
+            communityChatContacts.forEach(function (chatContact) {
+              chatContact.classList.toggle("is-active", chatContact === contact);
+            });
+            var contactUnread = contact.querySelector(".community-chat-unread");
+            if (contactUnread) {
+              contactUnread.remove();
+            }
+            updateCommunityChatUnread(Number(data.unreadTotal) || 0);
+            window.history.replaceState(null, "", contact.href);
+
+            if (communityChatSwitchError) {
+              communityChatSwitchError.hidden = true;
+            }
+            var messages = communityChatConversation.querySelector(
+              ".community-chat-messages"
+            );
+            if (messages) {
+              messages.scrollTop = messages.scrollHeight;
+            }
+          })
+          .catch(function (error) {
+            if (requestId !== communityChatRequestId) {
+              return;
+            }
+            communityChatConversation.setAttribute("aria-busy", "false");
+            console.error("Não foi possível carregar a conversa.", error);
+            if (communityChatSwitchError) {
+              communityChatSwitchError.textContent =
+                "Não foi possível abrir esta conversa. Tente novamente.";
+              communityChatSwitchError.hidden = false;
+            }
+          });
+      });
+    });
+  }
+
   var communityChatMessages = document.querySelector(
     ".community-chat-messages"
   );
   if (communityChatMessages) {
     communityChatMessages.scrollTop = communityChatMessages.scrollHeight;
   }
+
+  function resizeCommunityChatComposer(textarea) {
+    textarea.style.height = "auto";
+    var maxHeight = parseFloat(window.getComputedStyle(textarea).maxHeight);
+    var contentHeight = textarea.scrollHeight;
+    textarea.style.height = Math.min(contentHeight, maxHeight) + "px";
+    textarea.style.overflowY = contentHeight > maxHeight ? "auto" : "hidden";
+  }
+
+  document
+    .querySelectorAll(".community-chat-compose textarea")
+    .forEach(resizeCommunityChatComposer);
+
+  document.addEventListener("input", function (event) {
+    if (event.target.matches(".community-chat-compose textarea")) {
+      resizeCommunityChatComposer(event.target);
+    }
+  });
 
   var menuTriggers = document.querySelectorAll(".site-menu-trigger");
   var dashboardMenu = document.querySelector("#site-dashboard");

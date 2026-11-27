@@ -6538,14 +6538,49 @@ html[data-motion="reduced"] .motion-reveal {
   display: grid;
   min-height: 0;
   flex: 1;
-  grid-template-columns: minmax(125px, 0.46fr) minmax(0, 1fr);
+  grid-template-columns: minmax(125px, var(--community-chat-sidebar-width, 40%)) 8px minmax(0, 1fr);
 }
 
 .community-chat-sidebar {
   min-width: 0;
   overflow: hidden;
-  border-right: 1px solid var(--community-line);
   background: #fdfafb;
+}
+
+.community-chat-resizer {
+  position: relative;
+  z-index: 1;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.community-chat-resizer::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 1px;
+  background: var(--community-line);
+  content: "";
+}
+
+.community-chat-resizer:hover::before,
+.community-chat-resizer:focus-visible::before {
+  left: 2px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--community-accent);
+}
+
+.community-chat-resizer:focus-visible {
+  outline: 0;
+}
+
+.community-chat-resizer.is-resizing::before {
+  left: 2px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--community-accent);
 }
 
 .community-chat-search {
@@ -6582,6 +6617,18 @@ html[data-motion="reduced"] .motion-reveal {
   padding: 0 8px 10px;
 }
 
+.community-chat-contacts,
+.community-chat-messages,
+.community-chat-compose textarea {
+  scrollbar-width: none;
+}
+
+.community-chat-contacts::-webkit-scrollbar,
+.community-chat-messages::-webkit-scrollbar,
+.community-chat-compose textarea::-webkit-scrollbar {
+  display: none;
+}
+
 .community-chat-contact {
   display: flex;
   min-height: 65px;
@@ -6614,7 +6661,6 @@ html[data-motion="reduced"] .motion-reveal {
   gap: 4px;
 }
 
-.community-chat-contact-copy strong,
 .community-chat-contact-copy small {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -6622,8 +6668,10 @@ html[data-motion="reduced"] .motion-reveal {
 }
 
 .community-chat-contact-copy strong {
+  overflow-wrap: anywhere;
   font-family: Arial, sans-serif;
   font-size: 0.8rem;
+  white-space: normal;
 }
 
 .community-chat-contact-copy small {
@@ -6760,7 +6808,8 @@ html[data-motion="reduced"] .motion-reveal {
   width: 100%;
   min-height: 42px;
   max-height: 120px;
-  resize: vertical;
+  overflow-y: hidden;
+  resize: none;
   border: 1px solid #e8dfe2;
   border-radius: 12px;
   background: #fff;
@@ -6777,10 +6826,11 @@ html[data-motion="reduced"] .motion-reveal {
 
 .community-chat-compose button {
   display: inline-flex;
+  width: 42px;
   min-height: 42px;
   flex: 0 0 auto;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
   border: 0;
   border-radius: 12px;
   background: #473b4b;
@@ -6788,7 +6838,7 @@ html[data-motion="reduced"] .motion-reveal {
   font-family: Arial, sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
-  padding: 0 15px;
+  padding: 0;
 }
 
 .community-chat-compose button:hover {
@@ -6880,6 +6930,13 @@ html[data-motion="reduced"] .motion-reveal {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 18px;
+}
+
+html.site-motion .community-page > .community-discovery.motion-reveal {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
 }
 
 .community-member-card {
@@ -7424,6 +7481,10 @@ html[data-motion="reduced"] .motion-reveal {
   .community-chat-body {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .community-chat-resizer {
+    display: none;
   }
 
   .community-chat-sidebar {

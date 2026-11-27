@@ -60,9 +60,12 @@ $chatUnreadCount = array_sum(array_map(
                         <?= e($chatNotice['message']) ?>
                     </p>
                 <?php endif; ?>
+                <p class="community-chat-notice community-chat-notice--error"
+                    data-community-chat-error role="alert" hidden></p>
 
                 <div class="community-chat-body">
-                <aside class="community-chat-sidebar" aria-label="Pessoas para conversar">
+                <aside class="community-chat-sidebar" id="community-chat-sidebar"
+                    aria-label="Pessoas para conversar">
                     <label class="community-chat-search">
                         <i class="bi bi-search" aria-hidden="true"></i>
                         <span class="visually-hidden">Pesquisar pessoas</span>
@@ -78,11 +81,14 @@ $chatUnreadCount = array_sum(array_map(
                             $chatAvatar = userImageAsset($chatPerson['profile_photo'] ?? null, 'img/profile-avatar.svg');
                             $lastMessage = trim((string) ($chatPerson['last_message'] ?? ''));
                             $contactUrl = url('user/index?conversa=' . $chatPersonId . '#community-chat');
+                            $conversationUrl = url('user/conversation?contato=' . $chatPersonId);
                             ?>
                             <a class="community-chat-contact<?= $chatContactId === $chatPersonId ? ' is-active' : '' ?>"
                                 href="<?= e($contactUrl) ?>" data-community-chat-contact
+                                data-community-conversation-url="<?= e($conversationUrl) ?>"
                                 data-contact-name="<?= e($chatPersonName) ?>">
-                                <img src="<?= e($chatAvatar) ?>" alt="" class="community-chat-avatar">
+                                <img src="<?= e($chatAvatar) ?>" alt="" class="community-chat-avatar"
+                                    loading="lazy" decoding="async">
                                 <span class="community-chat-contact-copy">
                                     <strong><?= e($chatPersonName) ?></strong>
                                     <small><?= e($lastMessage !== '' ? $lastMessage : 'Iniciar uma conversa') ?></small>
@@ -101,63 +107,13 @@ $chatUnreadCount = array_sum(array_map(
                     </nav>
                 </aside>
 
-                <div class="community-chat-conversation">
-                    <?php if ($chatContact): ?>
-                        <?php
-                        $activeChatAvatar = userImageAsset(
-                            $chatContact['profile_photo'] ?? null,
-                            'img/profile-avatar.svg'
-                        );
-                        ?>
-                        <header class="community-chat-conversation-header">
-                            <img src="<?= e($activeChatAvatar) ?>" alt="" class="community-chat-avatar">
-                            <div>
-                                <h3><?= e($chatContact['name']) ?> <?= e($chatContact['last_name']) ?></h3>
-                                <span>Conversa privada</span>
-                            </div>
-                            <a href="<?= url('user/show/' . (int) $chatContact['id']) ?>"
-                                aria-label="Ver perfil de <?= e($chatContact['name']) ?>">
-                                <i class="bi bi-person" aria-hidden="true"></i>
-                                <span>Perfil</span>
-                            </a>
-                        </header>
+                <div class="community-chat-resizer" data-community-chat-resizer
+                    role="separator" aria-orientation="vertical" aria-label="Redimensionar lista de conversas"
+                    aria-controls="community-chat-sidebar community-chat-conversation"
+                    aria-valuemin="125" aria-valuemax="192" aria-valuenow="155" tabindex="0"></div>
 
-                        <div class="community-chat-messages" role="log" aria-label="Mensagens da conversa" aria-live="polite">
-                            <?php if (!$chatMessages): ?>
-                                <p class="community-chat-empty-thread">
-                                    Ainda não há mensagens. Você pode começar com um olá.
-                                </p>
-                            <?php else: ?>
-                                <?php foreach ($chatMessages as $chatMessage): ?>
-                                    <?php $isOwnMessage = (int) $chatMessage['sender_id'] === $viewerId; ?>
-                                    <article class="community-chat-bubble<?= $isOwnMessage ? ' is-own' : '' ?>">
-                                        <p><?= e($chatMessage['body']) ?></p>
-                                        <time datetime="<?= e(date(DATE_ATOM, strtotime($chatMessage['created_at']))) ?>">
-                                            <?= e(date('d/m H:i', strtotime($chatMessage['created_at']))) ?>
-                                        </time>
-                                    </article>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
-                        </div>
-
-                        <form class="community-chat-compose" method="post" action="<?= url('user/sendMessage') ?>">
-                            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                            <input type="hidden" name="recipient_id" value="<?= (int) $chatContact['id'] ?>">
-                            <label class="visually-hidden" for="community-chat-message">Escreva sua mensagem</label>
-                            <textarea id="community-chat-message" name="message" rows="2" maxlength="2000"
-                                placeholder="Escreva uma mensagem..." required></textarea>
-                            <button type="submit" aria-label="Enviar mensagem">
-                                <i class="bi bi-send" aria-hidden="true"></i>
-                                <span>Enviar</span>
-                            </button>
-                        </form>
-                    <?php else: ?>
-                        <div class="community-chat-welcome">
-                            <span><i class="bi bi-chat-heart" aria-hidden="true"></i></span>
-                            <h3>Uma conversa pode começar com um olá.</h3>
-                            <p>Escolha uma pessoa na lista para abrir uma conversa privada.</p>
-                        </div>
-                    <?php endif; ?>
+                <div class="community-chat-conversation" id="community-chat-conversation">
+                    <?php require __DIR__ . '/_chat-conversation.php'; ?>
                 </div>
             </div>
         </div>
@@ -204,7 +160,8 @@ $chatUnreadCount = array_sum(array_map(
                     <article class="community-member-card">
                         <div class="community-member-cover<?= !empty($member['banner_photo']) ? ' has-photo' : '' ?>">
                             <?php if (!empty($member['banner_photo'])): ?>
-                                <img src="<?= e(asset($member['banner_photo'])) ?>" alt="" aria-hidden="true">
+                                <img src="<?= e(asset($member['banner_photo'])) ?>" alt="" aria-hidden="true"
+                                    loading="lazy" decoding="async">
                             <?php endif; ?>
                             <span class="community-member-spark" aria-hidden="true">✳</span>
                             <?php if (in_array($member['role'], ['admin', 'moderador'], true)): ?>
@@ -218,7 +175,7 @@ $chatUnreadCount = array_sum(array_map(
                         <div class="community-member-content">
                             <a class="community-member-avatar" href="<?= url('user/show/' . (int) $member['id']) ?>"
                                 aria-label="Conhecer o perfil de <?= e($member['name'] . ' ' . $member['last_name']) ?>">
-                                <img src="<?= e($avatar) ?>" alt="">
+                                <img src="<?= e($avatar) ?>" alt="" loading="lazy" decoding="async">
                             </a>
                             <h3>
                                 <a href="<?= url('user/show/' . (int) $member['id']) ?>">
