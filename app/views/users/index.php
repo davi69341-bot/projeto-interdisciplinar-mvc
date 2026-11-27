@@ -87,8 +87,7 @@ $chatUnreadCount = array_sum(array_map(
                                 href="<?= e($contactUrl) ?>" data-community-chat-contact
                                 data-community-conversation-url="<?= e($conversationUrl) ?>"
                                 data-contact-name="<?= e($chatPersonName) ?>">
-                                <img src="<?= e($chatAvatar) ?>" alt="" class="community-chat-avatar"
-                                    loading="lazy" decoding="async">
+                                <img src="<?= e($chatAvatar) ?>" alt="" class="community-chat-avatar">
                                 <span class="community-chat-contact-copy">
                                     <strong><?= e($chatPersonName) ?></strong>
                                     <small><?= e($lastMessage !== '' ? $lastMessage : 'Iniciar uma conversa') ?></small>
@@ -160,8 +159,7 @@ $chatUnreadCount = array_sum(array_map(
                     <article class="community-member-card">
                         <div class="community-member-cover<?= !empty($member['banner_photo']) ? ' has-photo' : '' ?>">
                             <?php if (!empty($member['banner_photo'])): ?>
-                                <img src="<?= e(asset($member['banner_photo'])) ?>" alt="" aria-hidden="true"
-                                    loading="lazy" decoding="async">
+                                <img src="<?= e(asset($member['banner_photo'])) ?>" alt="" aria-hidden="true">
                             <?php endif; ?>
                             <span class="community-member-spark" aria-hidden="true">✳</span>
                             <?php if (in_array($member['role'], ['admin', 'moderador'], true)): ?>
@@ -175,7 +173,7 @@ $chatUnreadCount = array_sum(array_map(
                         <div class="community-member-content">
                             <a class="community-member-avatar" href="<?= url('user/show/' . (int) $member['id']) ?>"
                                 aria-label="Conhecer o perfil de <?= e($member['name'] . ' ' . $member['last_name']) ?>">
-                                <img src="<?= e($avatar) ?>" alt="" loading="lazy" decoding="async">
+                                <img src="<?= e($avatar) ?>" alt="">
                             </a>
                             <h3>
                                 <a href="<?= url('user/show/' . (int) $member['id']) ?>">

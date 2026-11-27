@@ -6932,13 +6932,6 @@ html[data-motion="reduced"] .motion-reveal {
   gap: 18px;
 }
 
-html.site-motion .community-page > .community-discovery.motion-reveal {
-  opacity: 1;
-  filter: none;
-  transform: none;
-  transition: none;
-}
-
 .community-member-card {
   overflow: hidden;
   border: 1px solid #eee3e6;
