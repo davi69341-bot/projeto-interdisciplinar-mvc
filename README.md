@@ -1,47 +1,32 @@
 # entrenós
 
-Projeto interdisciplinar do IF Baiano, Campus Guanambi: uma plataforma de
-informação, acolhimento e apoio para mulheres.
+O entrenós é uma plataforma web criada como projeto interdisciplinar do IF
+Baiano, Campus Guanambi. Seu objetivo é aproximar mulheres de informações
+confiáveis, espaços de conversa e caminhos de acolhimento, em uma experiência
+acessível e responsiva.
 
-O sistema oferece perfis e comunidade, fórum de conversas, notícias, central de
-apoio, configurações de conta e a página pública Sobre nós. Essa página usa os
-nomes indicados pela equipe, histórias fictícias de exemplo e reserva um espaço
-para a foto; revisem as biografias antes da apresentação final.
+## Principais recursos
 
-No fórum, os tópicos são carregados em lotes e a resposta fica acessível desde o
-início da conversa.
+- Comunidade com diretório de perfis, controles de privacidade e conversas
+  privadas.
+- Fórum temático com tópicos, discussões, curtidas, denúncias e carregamento
+  progressivo.
+- Central de acolhimento e página de notícias com conteúdo de fontes externas.
+- Configurações de conta, acessibilidade e aparência, incluindo temas claro e
+  escuro.
 
-Na página da comunidade, pessoas autenticadas podem trocar mensagens privadas
-com perfis que estejam visíveis no diretório.
+## Tecnologias
 
-As configurações de leitura e aparência, incluindo tema claro, escuro ou do
-sistema, são salvas no navegador.
+PHP com arquitetura MVC, HTML, CSS, JavaScript e Bootstrap.
 
-**Tecnologias:** PHP (MVC e orientação a objetos), MySQL, HTML, CSS, JavaScript
-e Bootstrap.
+## Estudantes e principais contribuições
 
-O esquema completo do banco de dados para novas instalações está em
-[`database/schema.sql`](database/schema.sql).
+| Estudante | Principais contribuições |
+| --- | --- |
+| Luiz Lacerda | Fórum com categorias, tópicos, comentários, curtidas e denúncias; diretório da comunidade, edição de perfis e controles de privacidade. |
+| Lázaro Barbosa | Página de notícias integrada a fontes RSS e aprimoramentos na navegação, no cabeçalho e no painel lateral. |
+| Davi Fernandes (Dreamer) | Organização e integração de funcionalidades da aplicação, aprimoramentos de perfis e comunidade e evolução do bate-papo para trocar conversas sem recarregar a página. |
+| Felipe Nunes | Implementação inicial das mensagens privadas e contribuições à identidade visual, temas, animações e responsividade do site. |
 
-O esquema também inclui perfis fictícios de demonstração, identificados como
-tais na comunidade. Para adicioná-los a um banco já existente, execute o
-`database/schema.sql` novamente: os perfis de demonstração são atualizados sem
-alterar a conta de administrador nem os demais usuários.
-
-## Banco de dados
-
-O site usa as tabelas `usuario`, `mensagem_privada`, `categoria`, `publicacao`,
-`comentario` e `denuncia`. O arquivo `database/schema.sql` cria o banco `meu_mvc`,
-essas tabelas e os dados de demonstração. Para uma instalação nova, importe esse
-arquivo pelo phpMyAdmin ou pelo cliente MySQL.
-
-Em bancos já existentes, `CREATE TABLE IF NOT EXISTS` não adiciona colunas a
-tabelas antigas. Se a tabela `usuario` ainda não tiver `descricao_perfil`,
-execute uma vez [`database/migrations/20261126_add_profile_description.sql`](database/migrations/20261126_add_profile_description.sql).
-Não execute essa atualização se a coluna já existir.
-
-Para habilitar as mensagens em uma instalação existente, execute uma vez
-[`database/migrations/20261127_create_private_messages.sql`](database/migrations/20261127_create_private_messages.sql).
-
-Curtidas ficam armazenadas em `comentario.curtidos_por`; notícias são carregadas
-de um feed RSS. Por isso, esses recursos não precisam de tabelas próprias.
+As biografias exibidas na página “Sobre nós” são exemplos e devem ser revisadas
+pela equipe antes da apresentação final.
