@@ -105,6 +105,11 @@ if (typeof window.matchMedia === "function") {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  var communityChatWidget = document.querySelector(".community-chat-widget");
+  if (communityChatWidget && communityChatWidget.parentNode !== document.body) {
+    document.body.appendChild(communityChatWidget);
+  }
+
   var communityContactSearch = document.querySelector(
     "[data-community-contact-search]"
   );
@@ -134,6 +139,67 @@ document.addEventListener("DOMContentLoaded", function () {
         noCommunityChatResults.hidden = visibleContacts > 0;
       }
     });
+  }
+
+  var communityChatLauncher = document.querySelector(
+    "[data-community-chat-toggle]"
+  );
+  var communityChatPanel = document.querySelector("#community-chat-panel");
+  var communityChatClose = document.querySelector(
+    "[data-community-chat-close]"
+  );
+
+  if (communityChatLauncher && communityChatPanel) {
+    function setCommunityChatOpen(isOpen, focusSearch) {
+      communityChatPanel.hidden = !isOpen;
+      communityChatLauncher.setAttribute(
+        "aria-expanded",
+        isOpen ? "true" : "false"
+      );
+
+      if (isOpen) {
+        window.requestAnimationFrame(function () {
+          var messages = communityChatPanel.querySelector(
+            ".community-chat-messages"
+          );
+          if (messages) {
+            messages.scrollTop = messages.scrollHeight;
+          }
+
+          if (focusSearch && communityContactSearch) {
+            communityContactSearch.focus();
+          }
+        });
+      } else if (window.location.hash === "#community-chat") {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search
+        );
+      }
+    }
+
+    communityChatLauncher.addEventListener("click", function () {
+      setCommunityChatOpen(communityChatPanel.hidden, true);
+    });
+
+    if (communityChatClose) {
+      communityChatClose.addEventListener("click", function () {
+        setCommunityChatOpen(false, false);
+        communityChatLauncher.focus();
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !communityChatPanel.hidden) {
+        setCommunityChatOpen(false, false);
+        communityChatLauncher.focus();
+      }
+    });
+
+    if (window.location.hash === "#community-chat") {
+      setCommunityChatOpen(true, false);
+    }
   }
 
   var communityChatMessages = document.querySelector(
