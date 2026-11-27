@@ -12,7 +12,10 @@ class User
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
                     perfil AS role, data_cadastro AS registered_at,
                     foto_perfil AS profile_photo, banner_perfil AS banner_photo,
-                    descricao_perfil AS description
+                    descricao_perfil AS description,
+                    CASE WHEN perfil <> \'admin\'
+                               AND email LIKE \'%@exemplo.invalid\'
+                         THEN 1 ELSE 0 END AS is_demo
              FROM usuario
              WHERE visivel_comunidade = 1';
         $params = [];
@@ -60,6 +63,9 @@ class User
                     perfil AS role, data_cadastro AS registered_at,
                     foto_perfil AS profile_photo, banner_perfil AS banner_photo,
                     descricao_perfil AS description,
+                    CASE WHEN perfil <> \'admin\'
+                               AND email LIKE \'%@exemplo.invalid\'
+                         THEN 1 ELSE 0 END AS is_demo,
                     visivel_comunidade AS community_visible
              FROM usuario
              WHERE id_usuario = ?'
