@@ -11,6 +11,9 @@ para a foto; revisem as biografias antes da apresentação final.
 No fórum, os tópicos são carregados em lotes e a resposta fica acessível desde o
 início da conversa.
 
+As configurações de leitura e aparência, incluindo tema claro, escuro ou do
+sistema, são salvas no navegador.
+
 **Tecnologias:** PHP (MVC e orientação a objetos), MySQL, HTML, CSS, JavaScript
 e Bootstrap.
 

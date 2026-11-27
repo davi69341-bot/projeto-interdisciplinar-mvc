@@ -3,6 +3,7 @@ var sitePreferencesStorageAvailable = true;
 
 function defaultSitePreferences() {
   return {
+    theme: "system",
     fontSize: "normal",
     highContrast: false,
     reduceMotion:
@@ -42,6 +43,10 @@ function readSitePreferences() {
   }
 
   return {
+    theme:
+      ["system", "light", "dark"].indexOf(stored.theme) !== -1
+        ? stored.theme
+        : defaults.theme,
     fontSize:
       ["normal", "large", "larger"].indexOf(stored.fontSize) !== -1
         ? stored.fontSize
@@ -63,6 +68,18 @@ function readSitePreferences() {
 
 function applySitePreferences(preferences) {
   var root = document.documentElement;
+  var prefersDark =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var theme =
+    preferences.theme === "system"
+      ? prefersDark
+        ? "dark"
+        : "light"
+      : preferences.theme;
+
+  root.dataset.theme = theme;
+  root.dataset.bsTheme = theme;
   root.dataset.fontSize = preferences.fontSize;
   root.dataset.contrast = preferences.highContrast ? "high" : "normal";
   root.dataset.motion = preferences.reduceMotion ? "reduced" : "full";
@@ -71,6 +88,21 @@ function applySitePreferences(preferences) {
 
 var sitePreferences = readSitePreferences();
 applySitePreferences(sitePreferences);
+
+if (typeof window.matchMedia === "function") {
+  var systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  var updateSystemTheme = function () {
+    if (sitePreferences.theme === "system") {
+      applySitePreferences(sitePreferences);
+    }
+  };
+
+  if (typeof systemThemeQuery.addEventListener === "function") {
+    systemThemeQuery.addEventListener("change", updateSystemTheme);
+  } else if (typeof systemThemeQuery.addListener === "function") {
+    systemThemeQuery.addListener(updateSystemTheme);
+  }
+}
 
 document.addEventListener("DOMContentLoaded", function () {
   var menuTriggers = document.querySelectorAll(".site-menu-trigger");
@@ -126,8 +158,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     controls.forEach(function (control) {
       var preference = control.dataset.preference;
-      control[control.type === "checkbox" ? "checked" : "value"] =
-        sitePreferences[preference];
+      if (control.type === "radio") {
+        control.checked = control.value === sitePreferences[preference];
+      } else {
+        control[control.type === "checkbox" ? "checked" : "value"] =
+          sitePreferences[preference];
+      }
     });
 
     function saveSettings(preferences, message) {
@@ -155,8 +191,14 @@ document.addEventListener("DOMContentLoaded", function () {
         var updatedPreferences = {};
 
         controls.forEach(function (setting) {
-          updatedPreferences[setting.dataset.preference] =
-            setting.type === "checkbox" ? setting.checked : setting.value;
+          if (setting.type === "radio") {
+            if (setting.checked) {
+              updatedPreferences[setting.dataset.preference] = setting.value;
+            }
+          } else {
+            updatedPreferences[setting.dataset.preference] =
+              setting.type === "checkbox" ? setting.checked : setting.value;
+          }
         });
 
         saveSettings(updatedPreferences, "Preferências salvas neste navegador.");
@@ -170,8 +212,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         controls.forEach(function (control) {
           var preference = control.dataset.preference;
-          control[control.type === "checkbox" ? "checked" : "value"] =
-            defaults[preference];
+          if (control.type === "radio") {
+            control.checked = control.value === defaults[preference];
+          } else {
+            control[control.type === "checkbox" ? "checked" : "value"] =
+              defaults[preference];
+          }
         });
 
         saveSettings(defaults, "Preferências restauradas ao padrão.");

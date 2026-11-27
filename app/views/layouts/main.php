@@ -25,6 +25,30 @@ $ornamentTheme = $isHome ? 'home'
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'entrenós') ?></title>
 
+    <script>
+        (function () {
+            var themePreference = 'system';
+            try {
+                var storedPreferences = JSON.parse(
+                    window.localStorage.getItem('entrenos.site-preferences') || '{}'
+                );
+                if (storedPreferences && ['system', 'light', 'dark'].indexOf(storedPreferences.theme) !== -1) {
+                    themePreference = storedPreferences.theme;
+                }
+            } catch (error) {
+                console.error('Não foi possível aplicar o tema salvo.', error);
+            }
+
+            var prefersDark = typeof window.matchMedia === 'function'
+                && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = themePreference === 'system'
+                ? (prefersDark ? 'dark' : 'light')
+                : themePreference;
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.dataset.bsTheme = theme;
+        })();
+    </script>
+
     <link rel="icon" type="image/png" href="<?= e(asset('img/site/favicon.png')) ?>">
 
     <!-- Bootstrap 5.3 (CSS) -->

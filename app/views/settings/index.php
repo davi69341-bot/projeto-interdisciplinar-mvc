@@ -14,6 +14,50 @@
         </p>
     <?php endif; ?>
 
+    <section class="settings-card settings-appearance-card" aria-labelledby="appearance-title">
+        <div class="settings-card-heading">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i>
+            <div>
+                <h2 id="appearance-title">Aparência do site</h2>
+                <p>Escolha uma atmosfera que combine com o seu momento. A preferência fica salva neste navegador.</p>
+            </div>
+        </div>
+
+        <fieldset class="settings-theme-options">
+            <legend>Escolher tema</legend>
+            <label class="settings-theme-option">
+                <span class="settings-theme-option-icon settings-theme-option-icon--system" aria-hidden="true">
+                    <i class="bi bi-circle-half"></i>
+                </span>
+                <span class="settings-theme-option-copy">
+                    <strong>Sistema</strong>
+                    <small>Acompanha seu dispositivo</small>
+                </span>
+                <input type="radio" name="theme" value="system" data-preference="theme">
+            </label>
+            <label class="settings-theme-option">
+                <span class="settings-theme-option-icon settings-theme-option-icon--light" aria-hidden="true">
+                    <i class="bi bi-sun"></i>
+                </span>
+                <span class="settings-theme-option-copy">
+                    <strong>Claro</strong>
+                    <small>Leve e luminoso</small>
+                </span>
+                <input type="radio" name="theme" value="light" data-preference="theme">
+            </label>
+            <label class="settings-theme-option">
+                <span class="settings-theme-option-icon settings-theme-option-icon--dark" aria-hidden="true">
+                    <i class="bi bi-moon-stars"></i>
+                </span>
+                <span class="settings-theme-option-copy">
+                    <strong>Escuro</strong>
+                    <small>Plum noturno e rosé</small>
+                </span>
+                <input type="radio" name="theme" value="dark" data-preference="theme">
+            </label>
+        </fieldset>
+    </section>
+
     <section class="settings-card" aria-labelledby="privacy-title">
         <div class="settings-card-heading">
             <i class="bi bi-eye" aria-hidden="true"></i>
