@@ -499,6 +499,9 @@ class UserController extends Controller
             'name' => trim($_POST['name'] ?? ''),
             'last_name' => trim($_POST['last_name'] ?? ''),
             'email' => trim($_POST['email'] ?? ''),
+            'profile_frame' => in_array($_POST['profile_frame'] ?? 'classica', [
+                'classica', 'rosa', 'dourada', 'oceano', 'lavanda'
+            ], true) ? $_POST['profile_frame'] : 'classica',
             'description' => is_string($_POST['description'] ?? null)
                 ? trim($_POST['description'])
                 : '',

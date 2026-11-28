@@ -927,4 +927,26 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
     });
+
+  document
+    .querySelectorAll('input[name="profile_frame"]')
+    .forEach(function (input) {
+      input.addEventListener("change", function () {
+        var preview = document.querySelector(
+          ".profile-edit-avatar-preview-large"
+        );
+        if (!preview) {
+          return;
+        }
+
+        preview.classList.remove(
+          "profile-frame--classica",
+          "profile-frame--rosa",
+          "profile-frame--dourada",
+          "profile-frame--oceano",
+          "profile-frame--lavanda"
+        );
+        preview.classList.add("profile-frame--" + input.value);
+      });
+    });
 });

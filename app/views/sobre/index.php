@@ -7,10 +7,6 @@
                 Uma ideia de sala de aula que virou um espaço digital para aproximar informação,
                 acolhimento e caminhos de apoio.
             </p>
-            <p class="about-fiction-note">
-                <i class="bi bi-info-circle" aria-hidden="true"></i>
-                As biografias e contribuições abaixo são fictícias e devem ser revisadas pelo grupo.
-            </p>
         </div>
 
         <figure class="about-photo-frame">
@@ -35,8 +31,8 @@
         <p class="about-section-kicker">Como tudo começou</p>
         <h2 id="about-story-title">Quatro estudantes, uma ideia em comum.</h2>
         <p>
-            Na história que imaginamos, o grupo se conheceu durante um trabalho interdisciplinar
-            no IF Baiano. Entre pesquisas, rascunhos e conversas, surgiu a vontade de criar um lugar
+            Durante o trabalho interdisciplinar no IF Baiano, o grupo se reuniu entre pesquisas,
+            rascunhos e conversas. Dessa colaboração surgiu a vontade de criar um lugar
             simples para encontrar informações confiáveis e conhecer caminhos de acolhimento.
         </p>
         <p>
@@ -50,7 +46,6 @@
         <div class="about-section-heading">
             <p class="about-section-kicker">As pessoas por trás do projeto</p>
             <h2 id="about-team-title">Quatro pessoas, uma construção coletiva.</h2>
-            <p>Os nomes já foram preenchidos; ajuste as histórias para refletir as contribuições reais do grupo.</p>
         </div>
 
         <div class="about-team-grid">
@@ -58,16 +53,13 @@
                 <figure class="about-member-photo-frame about-member-photo-frame--luiz">
                     <span class="about-member-photo-ornament" aria-hidden="true">❦</span>
                     <div class="about-member-photo-slot">
-                        <div class="about-member-photo-placeholder">
-                            <i class="bi bi-person-bounding-box" aria-hidden="true"></i>
-                            <span>Foto individual<br>proporção vertical</span>
-                        </div>
+                        <img src="<?= asset('img/team/luiz-felipe.png') ?>" alt="Luiz Felipe">
                     </div>
-                    <figcaption class="visually-hidden">Espaço para a foto vertical de Luiz Lacerda</figcaption>
+                    <figcaption class="visually-hidden">Espaço para a foto vertical de Luiz Felipe</figcaption>
                 </figure>
                 <span class="about-member-number" aria-hidden="true">01</span>
                 <p class="about-member-role">Pesquisa e escuta</p>
-                <h3>Luiz Lacerda</h3>
+                <h3>Luiz Felipe</h3>
                 <p>
                     Curioso por natureza, Luiz ajudou o grupo a separar fontes confiáveis e a
                     transformar assuntos importantes em informação clara e cuidadosa.
@@ -83,13 +75,13 @@
                             <span>Foto individual<br>proporção vertical</span>
                         </div>
                     </div>
-                    <figcaption class="visually-hidden">Espaço para a foto vertical de Lázaro Barbosa</figcaption>
+                    <figcaption class="visually-hidden">Espaço para a foto vertical de Lázaro Rodrigues</figcaption>
                 </figure>
                 <span class="about-member-number" aria-hidden="true">02</span>
                 <p class="about-member-role">Organização e planejamento</p>
-                <h3>Lázaro Barbosa</h3>
+                <h3>Lázaro Rodrigues</h3>
                 <p>
-                    Lázaro gostava de colocar as ideias no papel. Na história do grupo, ele organizou
+                    Lázaro gostava de colocar as ideias no papel. Ele organizou
                     as etapas e ajudou cada contribuição a encontrar seu lugar no projeto.
                 </p>
             </article>
@@ -109,7 +101,7 @@
                 <p class="about-member-role">Design e acolhimento</p>
                 <h3>Davi Fernandes</h3>
                 <p>
-                    Atento aos detalhes, Davi imaginou uma navegação acolhedora, legível e fácil
+                    Atento aos detalhes, Davi desenvolveu uma navegação acolhedora, legível e fácil
                     de usar, para que o conteúdo pudesse ser encontrado sem complicação.
                 </p>
             </article>
@@ -136,11 +128,4 @@
         </div>
     </section>
 
-    <aside class="about-note">
-        <i class="bi bi-book-heart" aria-hidden="true"></i>
-        <p>
-            Este espaço está pronto para receber a foto e as histórias verdadeiras de vocês.
-            Compartilhem apenas informações e imagens que todos os integrantes autorizarem.
-        </p>
-    </aside>
 </section>

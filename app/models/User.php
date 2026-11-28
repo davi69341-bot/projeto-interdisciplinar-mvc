@@ -12,6 +12,7 @@ class User
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
                     perfil AS role, data_cadastro AS registered_at,
                     foto_perfil AS profile_photo, banner_perfil AS banner_photo,
+                    moldura_perfil AS profile_frame,
                     descricao_perfil AS description,
                     CASE WHEN perfil <> \'admin\'
                                AND email LIKE \'%@exemplo.invalid\'
@@ -27,7 +28,14 @@ class User
             $params = [$term, $term, $term, $term];
         }
 
-        $sql .= ' ORDER BY data_cadastro DESC, nome, sobrenome';
+        $sql .= ' ORDER BY
+                    CASE WHEN perfil = \'admin\' THEN 0
+                         WHEN email LIKE \'%@exemplo.invalid\' THEN 2
+                         ELSE 1
+                    END,
+                    data_cadastro DESC,
+                    nome,
+                    sobrenome';
         $stmt = Database::connect()->prepare($sql);
         $stmt->execute($params);
 
@@ -47,6 +55,7 @@ class User
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
                     email, perfil AS role, data_cadastro AS registered_at,
                     foto_perfil AS profile_photo, banner_perfil AS banner_photo,
+                    moldura_perfil AS profile_frame,
                     descricao_perfil AS description,
                     visivel_comunidade AS community_visible
              FROM usuario
@@ -62,6 +71,7 @@ class User
             'SELECT id_usuario AS id, nome AS name, sobrenome AS last_name,
                     perfil AS role, data_cadastro AS registered_at,
                     foto_perfil AS profile_photo, banner_perfil AS banner_photo,
+                    moldura_perfil AS profile_frame,
                     descricao_perfil AS description,
                     CASE WHEN perfil <> \'admin\'
                                AND email LIKE \'%@exemplo.invalid\'
@@ -151,7 +161,8 @@ class User
              SET nome = ?, sobrenome = ?, email = ?,
                  descricao_perfil = NULLIF(?, ''),
                  foto_perfil = COALESCE(?, foto_perfil),
-                 banner_perfil = COALESCE(?, banner_perfil)
+                 banner_perfil = COALESCE(?, banner_perfil),
+                 moldura_perfil = ?
              WHERE id_usuario = ?"
         );
         return $stmt->execute([
@@ -161,6 +172,7 @@ class User
             $data['description'] ?? '',
             $data['profile_photo'] ?? null,
             $data['banner_photo'] ?? null,
+            $data['profile_frame'] ?? 'classica',
             $id,
         ]);
     }

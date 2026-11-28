@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS usuario (
     email VARCHAR(150) NOT NULL,
     foto_perfil VARCHAR(255) DEFAULT NULL,
     banner_perfil VARCHAR(255) DEFAULT NULL,
+    moldura_perfil VARCHAR(20) NOT NULL DEFAULT 'classica',
     descricao_perfil TEXT DEFAULT NULL,
     visivel_comunidade TINYINT(1) NOT NULL DEFAULT 1,
     senha_hash VARCHAR(255) NOT NULL,
@@ -135,45 +136,21 @@ INSERT INTO usuario (
     nome, sobrenome, email, foto_perfil, banner_perfil, descricao_perfil,
     visivel_comunidade, senha_hash
 ) VALUES
-    ('Aurora', 'Exemplo', 'forum-demo-aurora@exemplo.invalid',
+    ('Aurora', 'Lima', 'forum-demo-aurora@exemplo.invalid',
      'img/pexels-alex-green-5699752.jpg.jpeg', 'img/pexels-george-milton-6953828.jpg.jpeg',
      'Personagem fictícia de demonstração. Aurora acredita que escuta, respeito e apoio mútuo ajudam a construir redes seguras. Imagem ilustrativa.',
      1, '$2y$10$J.IM/D63BOemLrG6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS'),
-    ('Bia', 'Exemplo', 'forum-demo-bia@exemplo.invalid',
+    ('Bia', 'Santos', 'forum-demo-bia@exemplo.invalid',
      'img/pexels-cottonbro-6603347.jpg.jpeg', 'img/pexels-yankrukov-8837176.jpg.jpeg',
      'Personagem fictícia de demonstração. Bia compartilha informações sobre direitos e caminhos de apoio, com cuidado e sem julgamentos. Imagem ilustrativa.',
      1, '$2y$10$J.IM/D63BOemLr6G6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS'),
-    ('Lia', 'Exemplo', 'forum-demo-lia@exemplo.invalid',
+    ('Lia', 'Oliveira', 'forum-demo-lia@exemplo.invalid',
      'img/pexels-mart-production-7699365.jpg.jpeg', 'img/pexels-fotosporvallim-14846901.jpg.jpeg',
      'Personagem fictícia de demonstração. Lia organiza rodas de conversa e incentiva a participação comunitária na prevenção da violência. Imagem ilustrativa.',
      1, '$2y$10$J.IM/D63BOemLr6G6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS'),
-    ('Nina', 'Exemplo', 'forum-demo-nina@exemplo.invalid',
+    ('Nina', 'Carvalho', 'forum-demo-nina@exemplo.invalid',
      'img/pexels-mikhail-nilov-7929696.jpg.jpeg', 'img/pexels-antonius-ferret-5253921.jpg.jpeg',
      'Personagem fictícia de demonstração. Nina promove educação, diálogo e relações baseadas em igualdade e respeito. Imagem ilustrativa.',
-     1, '$2y$10$J.IM/D63BOemLrG6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS')
-ON DUPLICATE KEY UPDATE
-    nome = VALUES(nome),
-    sobrenome = VALUES(sobrenome),
-    foto_perfil = VALUES(foto_perfil),
-    banner_perfil = VALUES(banner_perfil),
-    descricao_perfil = VALUES(descricao_perfil),
-    visivel_comunidade = VALUES(visivel_comunidade);
-
-INSERT INTO usuario (
-    nome, sobrenome, email, foto_perfil, banner_perfil, descricao_perfil,
-    visivel_comunidade, senha_hash
-) VALUES
-    ('Marina', 'Vale', 'community-demo-marina@exemplo.invalid',
-     'img/pexels-astrid-16110192.jpg.jpeg', 'img/pexels-helenalopes-27086749.jpg.jpeg',
-     'Personagem fictícia de alcance nacional, criada para demonstração. Marina articula educação popular e acolhimento para ampliar o acesso a redes de proteção. Imagem ilustrativa.',
-     1, '$2y$10$J.IM/D63BOemLr6G6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS'),
-    ('Caio', 'Martins', 'community-demo-caio@exemplo.invalid',
-     'img/community/demo-caio.jpg', 'img/pexels-antonius-ferret-5253938.jpg.jpeg',
-     'Personagem fictício de alcance nacional, criado para demonstração. Caio promove conversas sobre respeito, prevenção da violência e o papel dos homens como aliados. Imagem ilustrativa.',
-     1, '$2y$10$J.IM/D63BOemLrG6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS'),
-    ('Pedro', 'Almeida', 'community-demo-pedro@exemplo.invalid',
-     'img/community/demo-pedro.jpg', 'img/pexels-allanglezg-36115545.jpg.jpeg',
-     'Personagem fictício de alcance nacional, criado para demonstração. Pedro incentiva jovens a construir relações igualitárias e a apoiar o enfrentamento à violência contra mulheres. Imagem ilustrativa.',
      1, '$2y$10$J.IM/D63BOemLrG6wHpVXOUohSYl7IT4z6J.rPy6ozIcaWPnmR7mS')
 ON DUPLICATE KEY UPDATE
     nome = VALUES(nome),

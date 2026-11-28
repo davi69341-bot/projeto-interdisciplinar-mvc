@@ -20,7 +20,7 @@ $description = trim((string) ($user['description'] ?? ''));
 
     <div class="profile-shell">
         <header class="profile-identity">
-            <div class="profile-avatar">
+            <div class="profile-avatar profile-frame--<?= e($user['profile_frame'] ?? 'classica') ?>">
                 <img src="<?= e($profilePhoto) ?>" alt="Foto de perfil de <?= e($user['name']) ?>">
             </div>
 

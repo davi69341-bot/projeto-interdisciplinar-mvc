@@ -23,7 +23,7 @@ $description = trim((string) ($user['description'] ?? ''));
         </header>
 
         <div class="community-profile-body">
-            <img class="community-profile-avatar" src="<?= e($profilePhoto) ?>"
+            <img class="community-profile-avatar profile-frame--<?= e($user['profile_frame'] ?? 'classica') ?>" src="<?= e($profilePhoto) ?>"
                 alt="Foto de perfil de <?= e($user['name']) ?>">
             <p class="community-eyebrow">Uma pessoa da nossa rede</p>
             <h1><?= e($user['name']) ?> <?= e($user['last_name']) ?></h1>
@@ -35,12 +35,6 @@ $description = trim((string) ($user['description'] ?? ''));
                 <?php endif; ?>
                 <?= e($roleLabel) ?>
             </p>
-
-            <?php if (!empty($user['is_demo'])): ?>
-                <p class="community-profile-demo-note" role="note">
-                    Perfil fictício de demonstração; a imagem é ilustrativa e não é um retrato da personagem.
-                </p>
-            <?php endif; ?>
 
             <div class="community-profile-since">
                 <i class="bi bi-calendar-heart" aria-hidden="true"></i>

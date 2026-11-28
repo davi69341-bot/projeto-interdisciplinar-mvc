@@ -1,6 +1,14 @@
 <?php
 $profilePhoto = userImageAsset($user['profile_photo'] ?? null, 'img/profile-avatar.svg');
 $bannerPhoto = userImageAsset($user['banner_photo'] ?? null, 'img/site/perfil-conversa.jpg');
+$profileFrame = $old['profile_frame'] ?? $user['profile_frame'] ?? 'classica';
+$frameOptions = [
+    'classica' => 'Clássica',
+    'rosa' => 'Rosa',
+    'dourada' => 'Dourada',
+    'oceano' => 'Oceano',
+    'lavanda' => 'Lavanda',
+];
 ?>
 <section class="profile-edit-page" aria-labelledby="profile-edit-title">
     <header class="profile-edit-heading">
@@ -68,7 +76,7 @@ $bannerPhoto = userImageAsset($user['banner_photo'] ?? null, 'img/site/perfil-co
                     </div>
 
                     <div class="profile-edit-avatar-control">
-                        <div class="profile-edit-avatar-preview profile-edit-avatar-preview-large">
+                        <div class="profile-edit-avatar-preview profile-edit-avatar-preview-large profile-frame--<?= e($profileFrame) ?>">
                             <img src="<?= e($profilePhoto) ?>" alt=""
                                 data-profile-preview="profile">
                         </div>
@@ -82,6 +90,22 @@ $bannerPhoto = userImageAsset($user['banner_photo'] ?? null, 'img/site/perfil-co
                             <small id="profile-photo-help">Prefira uma imagem quadrada. JPG, PNG ou WebP, até 2 MB.</small>
                         </div>
                     </div>
+
+                    <fieldset class="profile-frame-picker">
+                        <legend>Moldura da foto</legend>
+                        <p>Escolha o acabamento que representa você melhor.</p>
+                        <div class="profile-frame-options">
+                            <?php foreach ($frameOptions as $frameValue => $frameLabel): ?>
+                                <label class="profile-frame-option profile-frame-option--<?= e($frameValue) ?>">
+                                    <input type="radio" name="profile_frame"
+                                        value="<?= e($frameValue) ?>"
+                                        <?= $profileFrame === $frameValue ? 'checked' : '' ?>>
+                                    <span class="profile-frame-swatch" aria-hidden="true"></span>
+                                    <span><?= e($frameLabel) ?></span>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </fieldset>
 
                     <p class="profile-edit-note">
                         <i class="bi bi-info-circle" aria-hidden="true"></i>

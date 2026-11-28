@@ -156,22 +156,21 @@ $chatUnreadCount = array_sum(array_map(
                             . (mb_strlen($description, 'UTF-8') > 100 ? '...' : '')
                         : $communityNotes[$index % count($communityNotes)];
                     ?>
-                    <article class="community-member-card">
+                    <article class="community-member-card<?= $member['role'] === 'admin' ? ' community-member-card--admin' : '' ?>">
                         <div class="community-member-cover<?= !empty($member['banner_photo']) ? ' has-photo' : '' ?>">
                             <?php if (!empty($member['banner_photo'])): ?>
                                 <img src="<?= e(asset($member['banner_photo'])) ?>" alt="" aria-hidden="true">
                             <?php endif; ?>
-                            <span class="community-member-spark" aria-hidden="true">✳</span>
                             <?php if (in_array($member['role'], ['admin', 'moderador'], true)): ?>
                                 <span class="community-member-role">
-                                    <i class="bi bi-shield-heart" aria-hidden="true"></i>
+                                    <i class="<?= $member['role'] === 'admin' ? 'bi bi-stars' : 'bi bi-shield-heart' ?>" aria-hidden="true"></i>
                                     <?= $member['role'] === 'admin' ? 'Administração' : 'Moderação' ?>
                                 </span>
                             <?php endif; ?>
                         </div>
 
                         <div class="community-member-content">
-                            <a class="community-member-avatar" href="<?= url('user/show/' . (int) $member['id']) ?>"
+                            <a class="community-member-avatar profile-frame--<?= e($member['profile_frame'] ?? 'classica') ?>" href="<?= url('user/show/' . (int) $member['id']) ?>"
                                 aria-label="Conhecer o perfil de <?= e($member['name'] . ' ' . $member['last_name']) ?>">
                                 <img src="<?= e($avatar) ?>" alt="">
                             </a>
@@ -180,9 +179,6 @@ $chatUnreadCount = array_sum(array_map(
                                     <?= e($member['name']) ?> <?= e($member['last_name']) ?>
                                 </a>
                             </h3>
-                            <?php if (!empty($member['is_demo'])): ?>
-                                <span class="community-demo-badge">Perfil fictício de demonstração</span>
-                            <?php endif; ?>
                             <p class="community-member-note"><?= e($note) ?></p>
                             <p class="community-member-date">
                                 <i class="bi bi-flower1" aria-hidden="true"></i>
