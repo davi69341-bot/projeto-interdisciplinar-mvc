@@ -46,17 +46,23 @@
                     </a>
                 <?php endforeach; ?>
             </nav>
+        </section>
 
+        <section class="forum-topic-results" aria-label="Conversas da comunidade">
             <div class="forum-topic-list" id="forum-topic-list">
                 <?php if ($topics): ?>
                     <?php foreach ($topics as $topic): ?>
                         <?php require __DIR__ . '/topic-card.php'; ?>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <div class="forum-comments-empty">
-                        <span aria-hidden="true">♡</span>
+                    <div class="forum-comments-empty forum-topic-empty">
+                        <span aria-hidden="true"><i class="bi bi-chat-heart"></i></span>
                         <h3>Nenhum tópico neste tema ainda.</h3>
                         <p>Se quiser, você pode iniciar uma conversa com uma pergunta.</p>
+                        <a class="forum-empty-action" href="#novo-topico">
+                            Comece uma conversa
+                            <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                        </a>
                     </div>
                 <?php endif; ?>
             </div>
@@ -97,79 +103,9 @@
                         role="status" aria-live="polite" aria-atomic="true"></p>
                 </div>
             <?php endif; ?>
-
-            <section class="forum-comment-compose forum-topic-compose" id="novo-topico" aria-labelledby="new-topic-title">
-                <p class="forum-eyebrow">Sua voz importa</p>
-                <h3 id="new-topic-title">Comece um tópico</h3>
-
-                <?php if (!empty($notice)): ?>
-                    <p class="forum-comment-notice forum-comment-notice-<?= e($notice['type']) ?>" role="status">
-                        <?= e($notice['message']) ?>
-                    </p>
-                <?php endif; ?>
-
-                <?php if ($isAuthenticated): ?>
-                    <?php if (!empty($topicErrors)): ?>
-                        <div class="forum-form-errors" role="alert">
-                            <?php foreach ($topicErrors as $error): ?>
-                                <p><?= e($error) ?></p>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
-                    <form method="post" action="<?= url('forum/storeTopic') ?>">
-                        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                        <label for="topico-titulo">Pergunta ou título</label>
-                        <input id="topico-titulo" name="titulo" type="text" maxlength="150" required
-                            value="<?= e($oldTopic['title'] ?? '') ?>"
-                            placeholder="Ex.: Como encontrar uma rede de apoio?">
-                        <label for="topico-categoria">Tema</label>
-                        <select id="topico-categoria" name="categoria" required>
-                            <option value="">Escolha um tema</option>
-                            <?php foreach ($categories as $category): ?>
-                                <option value="<?= (int) $category['id'] ?>"
-                                    <?= (string) ($oldTopic['category_id'] ?? '') === (string) $category['id'] ? 'selected' : '' ?>>
-                                    <?= e($category['name']) ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                        <label for="topico-texto">Conte mais sobre sua pergunta</label>
-                        <textarea id="topico-texto" name="texto" rows="5" maxlength="5000" required
-                            placeholder="Inclua o contexto que considerar importante."><?= e($oldTopic['body'] ?? '') ?></textarea>
-                        <label class="forum-anonymous-option" for="topico-anonimo">
-                            <input id="topico-anonimo" name="anonima" type="checkbox" value="1"
-                                <?= !empty($oldTopic['anonymous']) ? 'checked' : '' ?>>
-                            Publicar este tópico anonimamente
-                        </label>
-                        <div class="forum-comment-form-footer">
-                            <span>Até 5.000 caracteres</span>
-                            <button type="submit"><i class="bi bi-send" aria-hidden="true"></i> Publicar tópico</button>
-                        </div>
-                    </form>
-                <?php else: ?>
-                    <p class="forum-comment-login-copy">Entre na sua conta para iniciar um tópico e participar das conversas.</p>
-                    <a class="forum-comment-login-button" href="<?= url('auth/login') ?>">
-                        <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar para participar
-                    </a>
-                    <a class="forum-comment-signup" href="<?= url('user/create') ?>">Criar uma conta</a>
-                <?php endif; ?>
-            </section>
         </section>
 
-        <aside class="forum-sidebar" aria-label="Inspiração e apoio">
-            <section class="forum-inspiration-stack" aria-label="Frases para levar com você">
-                <?php foreach ($inspirationCards as $index => $card): ?>
-                    <blockquote class="forum-inspiration-card forum-inspiration-card--<?= e($card['tone']) ?>">
-                        <span class="forum-inspiration-glyph" aria-hidden="true">“</span>
-                        <div class="forum-inspiration-card-heading">
-                            <span class="forum-inspiration-kicker"><?= e($card['kicker']) ?></span>
-                            <span class="forum-inspiration-number"><?= sprintf('%02d', $index + 1) ?></span>
-                        </div>
-                        <p class="forum-inspiration-quote"><?= e($card['quote']) ?></p>
-                        <span class="forum-inspiration-footer"><?= e($card['footer']) ?></span>
-                    </blockquote>
-                <?php endforeach; ?>
-            </section>
-
+        <aside class="forum-sidebar" aria-label="Nossos princípios">
             <section class="forum-guidelines" aria-labelledby="guidelines-title">
                 <p class="forum-eyebrow">Nossos princípios</p>
                 <h2 id="guidelines-title">Um espaço de cuidado</h2>
@@ -179,17 +115,153 @@
                     <li><span aria-hidden="true">03</span> Compartilhar informação responsável</li>
                 </ul>
             </section>
+        </aside>
 
-            <a class="forum-help-card" href="tel:180">
-                <span class="forum-help-number">180</span>
-                <span class="forum-help-copy">
-                    <strong>Precisa de apoio?</strong>
-                    <small>Central de Atendimento à Mulher · gratuita, 24 horas</small>
-                </span>
-                <span class="forum-help-arrow" aria-hidden="true"><i class="bi bi-telephone"></i></span>
-            </a>
+        <a class="forum-help-card" href="tel:180">
+            <span class="forum-help-number">180</span>
+            <span class="forum-help-copy">
+                <strong>Precisa de apoio?</strong>
+                <small>Central de Atendimento à Mulher · gratuita, 24 horas</small>
+            </span>
+            <span class="forum-help-arrow" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+        </a>
+    </div>
+
+    <div class="forum-compose-grid">
+        <section class="forum-comment-compose forum-topic-compose" id="novo-topico" aria-labelledby="new-topic-title">
+            <p class="forum-eyebrow">Sua voz importa</p>
+            <h3 id="new-topic-title">Comece um tópico</h3>
+
+            <?php if (!empty($notice)): ?>
+                <p class="forum-comment-notice forum-comment-notice-<?= e($notice['type']) ?>" role="status">
+                    <?= e($notice['message']) ?>
+                </p>
+            <?php endif; ?>
+
+            <?php if ($isAuthenticated): ?>
+                <?php if (!empty($topicErrors)): ?>
+                    <div class="forum-form-errors" role="alert">
+                        <?php foreach ($topicErrors as $error): ?>
+                            <p><?= e($error) ?></p>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+                <form method="post" action="<?= url('forum/storeTopic') ?>">
+                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                    <label for="topico-titulo">Pergunta ou título</label>
+                    <input id="topico-titulo" name="titulo" type="text" maxlength="150" required
+                        value="<?= e($oldTopic['title'] ?? '') ?>"
+                        placeholder="Ex.: Como encontrar uma rede de apoio?">
+                    <label for="topico-categoria">Tema</label>
+                    <select id="topico-categoria" name="categoria" required>
+                        <option value="">Escolha um tema</option>
+                        <?php foreach ($categories as $category): ?>
+                            <option value="<?= (int) $category['id'] ?>"
+                                <?= (string) ($oldTopic['category_id'] ?? '') === (string) $category['id'] ? 'selected' : '' ?>>
+                                <?= e($category['name']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <label for="topico-texto">Conte mais sobre sua pergunta</label>
+                    <textarea id="topico-texto" name="texto" rows="5" maxlength="5000" required
+                        placeholder="Inclua o contexto que considerar importante."><?= e($oldTopic['body'] ?? '') ?></textarea>
+                    <label class="forum-anonymous-option" for="topico-anonimo">
+                        <input id="topico-anonimo" name="anonima" type="checkbox" value="1"
+                            <?= !empty($oldTopic['anonymous']) ? 'checked' : '' ?>>
+                        Publicar este tópico anonimamente
+                    </label>
+                    <div class="forum-comment-form-footer">
+                        <span>Até 5.000 caracteres</span>
+                        <button type="submit"><i class="bi bi-send" aria-hidden="true"></i> Publicar tópico</button>
+                    </div>
+                </form>
+            <?php else: ?>
+                <p class="forum-comment-login-copy">Entre na sua conta para iniciar um tópico e participar das conversas.</p>
+                <a class="forum-comment-login-button" href="<?= url('auth/login') ?>">
+                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar para participar
+                </a>
+                <a class="forum-comment-signup" href="<?= url('user/create') ?>">Criar uma conta</a>
+            <?php endif; ?>
+        </section>
+
+        <aside class="forum-sidebar forum-compose-sidebar" aria-label="Cuidados e sugestões para iniciar um tópico">
+            <section class="forum-safety-note" aria-labelledby="forum-safety-title">
+                <div class="forum-safety-note-heading">
+                    <span class="forum-safety-note-icon" aria-hidden="true">
+                        <i class="bi bi-shield-check"></i>
+                    </span>
+                    <span class="forum-safety-note-label">Compartilhe com cuidado</span>
+                </div>
+                <h3 id="forum-safety-title">Sua história, no seu tempo.</h3>
+                <p>
+                    Evite incluir endereço, telefone ou detalhes que identifiquem você ou outras pessoas.
+                </p>
+                <?php if ($isAuthenticated): ?>
+                    <a href="#topico-anonimo">
+                        Você também pode publicar anonimamente
+                        <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                    </a>
+                <?php else: ?>
+                    <a href="<?= url('auth/login') ?>">
+                        Entre para iniciar uma conversa
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                <?php endif; ?>
+            </section>
+
+            <section class="forum-writing-prompt" aria-labelledby="forum-writing-prompt-title">
+                <div class="forum-writing-prompt-heading">
+                    <span class="forum-writing-prompt-icon" aria-hidden="true">
+                        <i class="bi bi-chat-square-heart"></i>
+                    </span>
+                    <p class="forum-eyebrow">Ideias para começar</p>
+                </div>
+                <h3 id="forum-writing-prompt-title">Um primeiro passo, no seu tempo.</h3>
+                <p>Você pode começar com uma pergunta simples e compartilhar só o que fizer sentido para você.</p>
+                <ul>
+                    <li>O que eu gostaria de entender?</li>
+                    <li>Que apoio seria útil agora?</li>
+                    <li>O que me ajudaria a sentir mais segurança?</li>
+                </ul>
+                <?php if ($isAuthenticated): ?>
+                    <a href="#topico-titulo">
+                        Começar meu tópico
+                        <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                    </a>
+                <?php else: ?>
+                    <a href="<?= url('auth/login') ?>">
+                        Entre para participar
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                <?php endif; ?>
+            </section>
         </aside>
     </div>
+
+    <section class="forum-inspiration-section" aria-labelledby="forum-inspiration-title">
+        <header class="forum-inspiration-heading">
+            <div>
+                <p class="forum-eyebrow">Um lembrete gentil</p>
+                <h2 id="forum-inspiration-title">Palavras para levar com você</h2>
+            </div>
+            <p class="forum-inspiration-intro">
+                Leia no seu tempo: cada frase é um pequeno convite a cuidar de si.
+            </p>
+        </header>
+        <div class="forum-inspiration-stack" aria-label="Frases para levar com você">
+            <?php foreach ($inspirationCards as $index => $card): ?>
+                <blockquote class="forum-inspiration-card forum-inspiration-card--<?= e($card['tone']) ?>">
+                    <span class="forum-inspiration-glyph" aria-hidden="true">“</span>
+                    <div class="forum-inspiration-card-heading">
+                        <span class="forum-inspiration-kicker"><?= e($card['kicker']) ?></span>
+                        <span class="forum-inspiration-number"><?= sprintf('%02d', $index + 1) ?></span>
+                    </div>
+                    <p class="forum-inspiration-quote"><?= e($card['quote']) ?></p>
+                    <span class="forum-inspiration-footer"><?= e($card['footer']) ?></span>
+                </blockquote>
+            <?php endforeach; ?>
+        </div>
+    </section>
 
     <div class="forum-back-link">
         <a href="<?= url('home/index') ?>"><i class="bi bi-house" aria-hidden="true"></i> Voltar para a página inicial</a>

@@ -103,12 +103,6 @@ $ornamentTheme = $isHome ? 'home'
                     <a class="site-auth-link" href="<?= url('auth/login') ?>"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar</a>
                     <a class="site-auth-link site-auth-register" href="<?= url('user/create') ?>"><i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta</a>
                 <?php endif; ?>
-                <a class="site-header-quick-exit" href="https://www.google.com"
-                    onclick="window.location.replace(this.href); return false;"
-                    aria-label="Saída rápida; isso não apaga o histórico do navegador"
-                    title="Saída rápida; isso não apaga o histórico do navegador">
-                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                </a>
             </div>
         </div>
     </nav>
@@ -191,14 +185,6 @@ $ornamentTheme = $isHome ? 'home'
                 <?php endif; ?>
             </div>
 
-            <?php if ($isHome || $isCentral || $isNoticias || $isSignup || $isLogin): ?>
-                <a class="site-dashboard-quick-exit" href="https://www.google.com"
-                    onclick="window.location.replace(this.href); return false;"
-                    data-bs-dismiss="offcanvas" aria-label="Sair rapidamente desta página"
-                    title="Saída rápida; isso não apaga o histórico do navegador">
-                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Saída rápida
-                </a>
-            <?php endif; ?>
         </div>
     </div>
 

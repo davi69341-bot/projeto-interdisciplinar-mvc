@@ -608,10 +608,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if ("IntersectionObserver" in window) {
     var animatedElements = document.querySelectorAll(
-      "main > div:not(.home-page):not(.forum-page), main > section, main > div > section, " +
+      "main > div:not(.home-page):not(.forum-page):not(.site-page-ornaments), main > section, " +
+        "main > div > section:not(.forum-content-grid):not(.forum-inspiration-section), " +
+        "main :is(section, article, aside, [class*='-card'], [class*='-panel'], " +
+        "[class*='-note'], [class*='-banner'], [class*='-detail'], [class*='-result'], " +
+        "[class*='-empty'], [class*='-heading'], [class*='-intro'], [class*='-button'], " +
+        "[class*='-action'], [class*='-link'], button, .btn), " +
         "main .home-hero-copy, main .hero-illustration, main .forum-hero-copy, main .forum-hero-art, " +
-        "main .forum-content-grid, main .forum-topic-card, main .forum-inspiration-card, " +
-        "main .forum-guidelines, main .forum-help-card, main .forum-back-link, " +
+        "main .forum-topic-card, main .forum-topic-compose, main .forum-comments-empty, " +
+        "main .forum-inspiration-card, main .forum-inspiration-heading, " +
+        "main .forum-back-link, " +
         "main .section-heading, main .forum-section-heading, main .stories-heading, " +
         "main .support-section, " +
         "main .signup-intro, main .signup-card, main .login-intro, main .login-card, " +
@@ -638,6 +644,39 @@ document.addEventListener("DOMContentLoaded", function () {
       observer.observe(element);
     });
   }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest(
+      '.forum-safety-note a[href="#topico-anonimo"], ' +
+        '.forum-writing-prompt a[href="#topico-titulo"]'
+    );
+
+    if (!link) {
+      return;
+    }
+
+    var target = document.getElementById(link.hash.slice(1));
+    if (!target) {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (window.location.hash !== link.hash) {
+      window.history.pushState(null, "", link.hash);
+    }
+
+    if (typeof target.focus === "function") {
+      target.focus({ preventScroll: true });
+    }
+
+    var scrollTarget =
+      target.closest(".forum-anonymous-option") || target;
+    scrollTarget.scrollIntoView({
+      behavior: sitePreferences.reduceMotion ? "auto" : "smooth",
+      block: "center",
+    });
+  });
 
   var forumLoadMoreButton = document.querySelector("[data-forum-load-more]");
   if (forumLoadMoreButton) {
