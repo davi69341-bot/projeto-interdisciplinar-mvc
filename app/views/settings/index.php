@@ -51,7 +51,7 @@
                 </span>
                 <span class="settings-theme-option-copy">
                     <strong>Escuro</strong>
-                    <small>Plum noturno e rosé</small>
+                    <small>Azul noturno, violeta e turquesa</small>
                 </span>
                 <input type="radio" name="theme" value="dark" data-preference="theme">
             </label>

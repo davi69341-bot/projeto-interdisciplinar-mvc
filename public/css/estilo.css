@@ -10925,9 +10925,9 @@ html[data-theme="dark"] {
   --night-accent-violet: #baa7ff;
   --night-accent-teal: #5fe0c8;
   --night-hover-lift-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 12%),
-    0 24px 48px rgb(255 255 255 / 16%),
-    0 18px 38px rgb(105 185 255 / 18%),
+    inset 0 1px 0 rgb(255 255 255 / 6%),
+    0 28px 56px rgb(255 255 255 / 8%),
+    0 22px 44px rgb(105 185 255 / 12%),
     0 16px 34px rgb(12 9 17 / 42%);
   --bs-body-color: var(--night-ink);
   --bs-body-bg: var(--night-canvas);
@@ -12702,6 +12702,53 @@ html[data-motion="reduced"] :where(
 }
 
 html[data-theme="dark"] :is(
+  button:not(:disabled):not([aria-disabled="true"]),
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  .button,
+  .btn,
+  a[class*="-button"],
+  a[class*="-btn"],
+  [class*="-card"],
+  .site-brand,
+  .site-menu-trigger,
+  .site-auth-link,
+  .site-profile,
+  .site-dashboard-logout,
+  .site-search-topic-result,
+  .site-search-user-result,
+  .navbar-nav .nav-link,
+  .home-quick-exit,
+  .forum-preview,
+  .forum-hero-publish,
+  .forum-load-more-button,
+  .forum-comment-action,
+  .forum-comment-login-button,
+  .forum-empty-action,
+  .forum-reply-invitation-link,
+  .central-primary-link,
+  .central-emergency-link,
+  .settings-reset,
+  .settings-privacy-save,
+  .settings-theme-option,
+  .profile-action-primary,
+  .profile-edit-save,
+  .noticia-ler,
+  .btn-atualizar,
+  .femicide-quote,
+  .urgent-resource,
+  .home-nav-signup,
+  .home-nav-login,
+  .home-nav-register,
+  .home-nav-share
+) {
+  transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[data-theme="dark"] :is(
   .site-brand,
   .site-menu-trigger,
   .site-search-topic-result,
@@ -13477,4 +13524,317 @@ html[data-theme="dark"] .community-chat-notice--success {
 html[data-theme="dark"] .community-chat-notice--error {
   background: #302b52;
   color: #ded6ff;
+}
+
+html[data-theme="dark"] .profile-edit-card-heading h2,
+html[data-theme="dark"] .profile-edit-help-card h2,
+html[data-theme="dark"] .profile-frame-picker legend {
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .profile-edit-page {
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .profile-edit-heading h1 {
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .profile-edit-heading > p:last-child {
+  color: var(--night-muted);
+}
+
+html[data-theme="dark"] .profile-edit-back,
+html[data-theme="dark"] .profile-edit-eyebrow {
+  color: var(--night-accent-violet);
+}
+
+html[data-theme="dark"] .profile-edit-back:hover {
+  color: #d6cbff;
+}
+
+html[data-theme="dark"] .profile-edit-card-heading p,
+html[data-theme="dark"] .profile-frame-picker > p,
+html[data-theme="dark"] .profile-edit-file-control small,
+html[data-theme="dark"] .profile-edit-field small,
+html[data-theme="dark"] .profile-edit-help-card p {
+  color: var(--night-muted);
+}
+
+html[data-theme="dark"] .profile-edit-icon {
+  border: 1px solid #536b9c;
+  background: #293451;
+  color: var(--night-accent-teal);
+}
+
+html[data-theme="dark"] .profile-edit-file-control label,
+html[data-theme="dark"] .profile-edit-field label {
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .profile-frame-option {
+  border-color: var(--night-border);
+  background: #202941;
+  color: #d6e2f5;
+}
+
+html[data-theme="dark"] .profile-frame-option:has(input:checked) {
+  border-color: var(--night-accent);
+  background: #293451;
+  box-shadow: 0 0 0 2px rgb(104 216 255 / 24%), 0 0 18px rgb(104 216 255 / 14%);
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .profile-frame-option:has(input:focus-visible) {
+  outline: 2px solid var(--night-accent-violet);
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] .profile-frame-swatch {
+  border-color: #9bb2ff;
+  background: #344878;
+  box-shadow: inset 0 0 0 3px #171b29, 0 0 12px rgb(107 156 255 / 24%);
+}
+
+html[data-theme="dark"] .profile-frame-option--rosa .profile-frame-swatch {
+  border-color: #ed9bff;
+  background: #552b70;
+  box-shadow: inset 0 0 0 3px #171b29, 0 0 12px rgb(237 155 255 / 28%);
+}
+
+html[data-theme="dark"] .profile-frame-option--dourada .profile-frame-swatch {
+  border-color: #f3d37a;
+  background: #5c4a24;
+  box-shadow: inset 0 0 0 3px #171b29, 0 0 12px rgb(243 211 122 / 22%);
+}
+
+html[data-theme="dark"] .profile-frame-option--oceano .profile-frame-swatch {
+  border-color: #63dfd3;
+  background: #215866;
+  box-shadow: inset 0 0 0 3px #171b29, 0 0 12px rgb(99 223 211 / 25%);
+}
+
+html[data-theme="dark"] .profile-frame-option--lavanda .profile-frame-swatch {
+  border-color: #9d8aff;
+  background: #3d3471;
+  box-shadow: inset 0 0 0 3px #171b29, 0 0 12px rgb(157 138 255 / 30%);
+}
+
+html[data-theme="dark"] .profile-frame--classica {
+  box-shadow: 0 0 0 4px var(--night-surface), 0 0 0 7px #9bb2ff, 0 0 16px rgb(107 156 255 / 32%);
+}
+
+html[data-theme="dark"] .profile-frame--rosa {
+  box-shadow: 0 0 0 4px var(--night-surface), 0 0 0 7px #ed9bff, 0 0 16px rgb(237 155 255 / 36%);
+}
+
+html[data-theme="dark"] .profile-frame--dourada {
+  box-shadow: 0 0 0 4px var(--night-surface), 0 0 0 7px #f3d37a, 0 0 16px rgb(243 211 122 / 28%);
+}
+
+html[data-theme="dark"] .profile-frame--oceano {
+  box-shadow: 0 0 0 4px var(--night-surface), 0 0 0 7px #63dfd3, 0 0 16px rgb(99 223 211 / 32%);
+}
+
+html[data-theme="dark"] .profile-frame--lavanda {
+  box-shadow: 0 0 0 4px var(--night-surface), 0 0 0 7px #9d8aff, 0 0 16px rgb(157 138 255 / 36%);
+}
+
+html[data-theme="dark"] .profile-edit-note {
+  border: 1px solid var(--night-border);
+  background: #202941;
+  color: var(--night-muted);
+}
+
+html[data-theme="dark"] .profile-edit-note i {
+  color: var(--night-accent-teal);
+}
+
+html[data-theme="dark"] .profile-edit-tip-card {
+  border-color: #536b9c;
+  background: linear-gradient(145deg, #293d68, #202941);
+  box-shadow: 0 16px 42px rgb(12 18 34 / 38%), 0 0 22px rgb(104 216 255 / 10%);
+}
+
+html[data-theme="dark"] .profile-edit-tip-card .profile-edit-eyebrow,
+html[data-theme="dark"] .profile-edit-tip-icon {
+  color: #d6cbff;
+}
+
+html[data-theme="dark"] .profile-edit-tip-icon {
+  background: rgb(186 167 255 / 14%);
+}
+
+html[data-theme="dark"] .profile-edit-help-card h2 i {
+  color: var(--night-accent-teal);
+}
+
+html[data-theme="dark"] .profile-edit-form input[type="file"]::file-selector-button {
+  background: #293451;
+  color: #d6e2f5;
+}
+
+html[data-theme="dark"] .profile-edit-form .form-control:focus {
+  border-color: var(--night-accent);
+  box-shadow: 0 0 0 0.2rem rgb(104 216 255 / 18%);
+}
+
+html[data-theme="dark"] .profile-edit-cancel {
+  border-color: var(--night-border);
+  background: #252b40;
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .profile-edit-cancel:hover {
+  border-color: var(--night-accent-violet);
+  background: #303758;
+  color: #fff;
+}
+
+html[data-theme="dark"] .profile-edit-save {
+  border-color: #536b9c;
+  background: linear-gradient(125deg, #536b9c, #405070);
+  color: #f4f8ff;
+}
+
+html[data-theme="dark"] .profile-edit-save:hover {
+  border-color: var(--night-accent);
+  background: linear-gradient(125deg, #6681b8, #536b9c);
+  color: #fff;
+}
+
+html[data-theme="dark"] .profile-edit-back:focus-visible,
+html[data-theme="dark"] .profile-edit-cancel:focus-visible,
+html[data-theme="dark"] .profile-edit-save:focus-visible {
+  outline-color: var(--night-accent);
+}
+
+html[data-theme="dark"] .signup-intro {
+  border-color: #46567a;
+  background:
+    radial-gradient(circle at 100% 0, rgb(104 216 255 / 10%), transparent 38%),
+    linear-gradient(155deg, #252f49, #1c2030 78%);
+  box-shadow: 0 18px 42px rgb(0 0 0 / 24%), 0 0 26px rgb(104 216 255 / 8%);
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .signup-intro::before {
+  border-color: rgb(104 216 255 / 18%);
+  box-shadow: 0 0 0 22px rgb(104 216 255 / 5%), 0 0 0 48px rgb(186 167 255 / 4%);
+}
+
+html[data-theme="dark"] .signup-intro-copy {
+  color: var(--night-muted);
+}
+
+html[data-theme="dark"] .signup-art-orbit {
+  border-color: #657ba9;
+  background: #293451;
+  color: var(--night-ink);
+  box-shadow: 0 0 16px rgb(104 216 255 / 12%);
+}
+
+html[data-theme="dark"] .signup-art-orbit strong {
+  color: var(--night-accent-violet);
+}
+
+html[data-theme="dark"] .signup-art-spark {
+  color: var(--night-accent);
+}
+
+html[data-theme="dark"] .forum-preview-content p strong,
+html[data-theme="dark"] .quote-caption,
+html[data-theme="dark"] .forum-topic-prompt,
+html[data-theme="dark"] .site-search-page-heading > span {
+  color: var(--night-muted);
+}
+
+html[data-theme="dark"] .community-profile-card {
+  border-color: var(--night-border);
+  background: linear-gradient(145deg, #252f49, #1c2030 78%);
+  box-shadow: 0 18px 42px rgb(0 0 0 / 28%);
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .community-profile-cover {
+  background: linear-gradient(135deg, #405070, #2b4560 55%, #263849);
+}
+
+html[data-theme="dark"] .community-profile-body h1 {
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .community-profile-role {
+  border: 1px solid #536b9c;
+  background: #293451;
+  color: #d6e2f5;
+}
+
+html[data-theme="dark"] .community-profile-since {
+  color: var(--night-muted);
+}
+
+html[data-theme="dark"] .community-profile-since i {
+  color: var(--night-accent-teal);
+}
+
+html[data-theme="dark"] .community-profile-since strong {
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .community-profile-message {
+  color: var(--night-muted);
+}
+
+html[data-theme="dark"] .community-profile-private {
+  border-color: var(--night-border);
+  background: #202941;
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .community-profile-edit {
+  border-color: #536b9c;
+  background: linear-gradient(125deg, #536b9c, #405070);
+  color: #fff;
+}
+
+html[data-theme="dark"] .community-profile-edit:hover {
+  border-color: var(--night-accent);
+  background: linear-gradient(125deg, #6681b8, #536b9c);
+}
+
+html[data-theme="dark"] .community-profile-delete {
+  border-color: #735e78;
+  background: #2a2435;
+  color: #f0c4d2;
+}
+
+html[data-theme="dark"] .community-profile-delete:hover {
+  border-color: var(--night-accent-violet);
+  background: #3b2b48;
+  color: #fff;
+}
+
+html[data-theme="dark"] .settings-theme-option-icon--dark {
+  border: 1px solid #536b9c;
+  background: #293451;
+  color: var(--night-accent-teal);
+}
+
+html[data-theme="dark"] .community-art-note {
+  border-color: #536b9c;
+  background: linear-gradient(145deg, #293451, #202941);
+  box-shadow: 0 18px 45px rgb(0 0 0 / 30%), 0 0 18px rgb(104 216 255 / 10%);
+}
+
+html[data-theme="dark"] .community-art-note > span:first-child {
+  color: var(--night-muted);
+}
+
+html[data-theme="dark"] .community-art-note strong {
+  color: var(--night-ink);
+}
+
+html[data-theme="dark"] .community-art-heart {
+  color: var(--night-accent-teal);
 }
