@@ -40,10 +40,6 @@ $frameOptions = [
                     <p class="profile-edit-banner-label">PRÉVIA DO SEU PERFIL</p>
                     <h2 id="profile-banner-title">Uma imagem para dar boas-vindas.</h2>
                 </div>
-                <span class="profile-edit-avatar-preview" aria-hidden="true">
-                    <img src="<?= e($profilePhoto) ?>" alt=""
-                        data-profile-preview="profile">
-                </span>
             </div>
 
             <div class="profile-edit-banner-control">
