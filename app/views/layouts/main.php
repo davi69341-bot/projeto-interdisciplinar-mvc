@@ -191,9 +191,13 @@ $ornamentTheme = $isHome ? 'home'
     <main id="conteudo-principal" class="<?= $isAbout ? 'about-main' : ($isProfile ? 'profile-main' : ($isCommunity ? 'community-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isNoticias ? 'noticias-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4'))))))))) ?>">
         <?php if (!$isProfile): ?>
             <div class="site-page-ornaments site-page-ornaments--<?= e($ornamentTheme) ?>" aria-hidden="true">
-                <span class="site-page-ornament site-page-ornament-flower"></span>
+                <span class="site-page-ornament site-page-ornament-flower site-page-ornament-flower--primary"></span>
                 <span class="site-page-ornament site-page-ornament-branch"></span>
                 <span class="site-page-ornament site-page-ornament-glow"></span>
+                <span class="site-page-ornament site-page-ornament-flower site-page-ornament-flower--two"></span>
+                <span class="site-page-ornament site-page-ornament-flower site-page-ornament-flower--three"></span>
+                <span class="site-page-ornament site-page-ornament-flower site-page-ornament-flower--four"></span>
+                <span class="site-page-ornament site-page-ornament-flower site-page-ornament-flower--five"></span>
             </div>
         <?php endif; ?>
         <?= $content ?>

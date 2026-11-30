@@ -7,7 +7,7 @@ use App\Models\ForumTopic;
 
 class ForumController extends Controller
 {
-    private const TOPICS_PER_PAGE = 12;
+    private const TOPICS_PER_PAGE = 10;
 
     public function index(): void
     {

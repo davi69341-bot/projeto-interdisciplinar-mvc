@@ -11,6 +11,7 @@
                 <span class="forum-note-mark" aria-hidden="true">♡</span>
                 <span>Compartilhe apenas o que se sentir confortável.</span>
             </div>
+            <a class="forum-hero-publish" href="#novo-topico">Publicar</a>
         </div>
         <div class="forum-hero-art" aria-hidden="true">
             <img class="forum-hero-photo" src="<?= asset('img/site/forum-comunidade.jpg') ?>" alt="">
@@ -48,7 +49,8 @@
             </nav>
         </section>
 
-        <section class="forum-topic-results" aria-label="Conversas da comunidade">
+        <section class="forum-topic-results<?= $hasMoreTopics ? ' forum-topic-results--has-more' : '' ?>"
+            aria-label="Conversas da comunidade">
             <div class="forum-topic-list" id="forum-topic-list">
                 <?php if ($topics): ?>
                     <?php foreach ($topics as $topic): ?>
@@ -92,9 +94,9 @@
                         aria-controls="forum-topic-list">
                         <span class="forum-load-more-icon" aria-hidden="true"><i class="bi bi-chat-square-heart"></i></span>
                         <span class="forum-load-more-copy">
-                            <strong data-forum-load-more-label>Descobrir mais conversas</strong>
+                            <strong data-forum-load-more-label>Ler mais tópicos</strong>
                             <small data-forum-load-more-count>
-                                Mais <?= min(12, $totalTopics - $loadedTopics) ?> tópicos para explorar
+                                Mais <?= min(10, $totalTopics - $loadedTopics) ?> tópicos para explorar
                             </small>
                         </span>
                         <span class="forum-load-more-arrow" aria-hidden="true"><i class="bi bi-arrow-down-right"></i></span>

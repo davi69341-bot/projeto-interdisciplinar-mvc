@@ -681,6 +681,9 @@ document.addEventListener("DOMContentLoaded", function () {
   var forumLoadMoreButton = document.querySelector("[data-forum-load-more]");
   if (forumLoadMoreButton) {
     var forumTopicList = document.querySelector("#forum-topic-list");
+    var forumTopicResults = forumTopicList
+      ? forumTopicList.closest(".forum-topic-results")
+      : null;
     var forumProgress = document.querySelector(".forum-load-progress");
     var forumProgressCopy = document.querySelector("[data-forum-progress-copy]");
     var forumLoadMoreStatus = document.querySelector(
@@ -701,6 +704,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (
       !forumTopicList ||
+      !forumTopicResults ||
       !forumProgress ||
       !forumProgressCopy ||
       !forumLoadMoreStatus ||
@@ -831,10 +835,10 @@ document.addEventListener("DOMContentLoaded", function () {
             forumLoadMoreButton.removeAttribute("aria-busy");
 
             if (payload.hasMore) {
-              var nextBatch = Math.min(12, payload.total - payload.loaded);
+              var nextBatch = Math.min(10, payload.total - payload.loaded);
               forumLoadMoreButton.href = payload.fallbackUrl;
               forumLoadMoreButton.dataset.nextPage = payload.nextUrl;
-              forumLoadMoreLabel.textContent = "Descobrir mais conversas";
+              forumLoadMoreLabel.textContent = "Ler mais tópicos";
               forumLoadMoreCount.textContent =
                 "Mais " +
                 nextBatch.toLocaleString("pt-BR") +
@@ -847,6 +851,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 payload.total.toLocaleString("pt-BR") +
                 ".";
             } else {
+              forumTopicResults.classList.remove(
+                "forum-topic-results--has-more"
+              );
               forumLoadMoreButton.dataset.complete = "true";
               forumLoadMoreButton.href = "#forum-topic-list";
               forumLoadMoreButton.setAttribute("aria-disabled", "true");

@@ -1,5 +1,16 @@
+<?php
+$authorInitial = empty($topic['anonymous'])
+    ? mb_strtoupper(mb_substr(trim((string) $topic['author_name']), 0, 1, 'UTF-8'), 'UTF-8')
+    : '';
+?>
 <article class="forum-topic-card">
-    <span class="forum-topic-icon" aria-hidden="true"><i class="bi bi-chat-square-text"></i></span>
+    <span class="forum-topic-icon" aria-hidden="true">
+        <?php if ($authorInitial !== ''): ?>
+            <?= e($authorInitial) ?>
+        <?php else: ?>
+            <i class="bi bi-person-fill" aria-hidden="true"></i>
+        <?php endif; ?>
+    </span>
     <div class="forum-topic-copy">
         <span class="forum-topic-category"><?= e($topic['category_name']) ?></span>
         <h3><a href="<?= url('forum/topic/' . (int) $topic['id']) ?>"><?= e($topic['title']) ?></a></h3>
