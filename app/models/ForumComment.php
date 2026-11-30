@@ -74,6 +74,31 @@ class ForumComment
         return $topicId === false ? null : (int) $topicId;
     }
 
+    public static function deleteOwned(int $commentId, int $userId): ?int
+    {
+        $pdo = Database::connect();
+        $comment = $pdo->prepare(
+            "SELECT id_publicacao
+             FROM comentario
+             WHERE id_comentario = ? AND id_usuario = ? AND status = 'ativo'"
+        );
+        $comment->execute([$commentId, $userId]);
+        $topicId = $comment->fetchColumn();
+
+        if ($topicId === false) {
+            return null;
+        }
+
+        $delete = $pdo->prepare(
+            "UPDATE comentario
+             SET status = 'removido'
+             WHERE id_comentario = ? AND id_usuario = ? AND status = 'ativo'"
+        );
+        $delete->execute([$commentId, $userId]);
+
+        return $delete->rowCount() > 0 ? (int) $topicId : null;
+    }
+
     public static function toggleLike(int $commentId, int $userId): ?bool
     {
         $pdo = Database::connect();

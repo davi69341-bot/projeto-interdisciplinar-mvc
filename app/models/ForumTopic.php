@@ -138,6 +138,7 @@ class ForumTopic
                     publicacao.texto AS body,
                     publicacao.anonima AS anonymous,
                     publicacao.data_publicacao AS created_at,
+                    publicacao.id_usuario AS author_id,
                     categoria.id_categoria AS category_id,
                     categoria.nome AS category_name,
                     categoria.slug AS category_slug,
@@ -163,6 +164,41 @@ class ForumTopic
         $stmt->execute([$id]);
 
         return $stmt->fetch() ?: null;
+    }
+
+    public static function deleteOwned(int $topicId, int $userId): bool
+    {
+        $pdo = Database::connect();
+        $pdo->beginTransaction();
+
+        try {
+            $comments = $pdo->prepare(
+                "UPDATE comentario
+                 SET status = 'removido'
+                 WHERE id_publicacao = ?"
+            );
+            $comments->execute([$topicId]);
+
+            $topic = $pdo->prepare(
+                "UPDATE publicacao
+                 SET status = 'removida'
+                 WHERE id_publicacao = ? AND id_usuario = ? AND status = 'ativa'"
+            );
+            $topic->execute([$topicId, $userId]);
+
+            if ($topic->rowCount() === 0) {
+                $pdo->rollBack();
+                return false;
+            }
+
+            $pdo->commit();
+            return true;
+        } catch (\Throwable $error) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $error;
+        }
     }
 
     public static function create(

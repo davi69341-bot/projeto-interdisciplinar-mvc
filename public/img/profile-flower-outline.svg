@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 640">
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 650c42-124 126-206 145-322 12-73-1-123-34-190" stroke-width="11"/>
+    <path d="M136 478c-41-43-79-50-111-30 23 43 57 59 111 53m99-121c48-55 92-69 132-47-26 52-67 75-128 71m-47-129c-45-47-54-87-26-123 40 28 57 63 47 115" stroke-width="5"/>
+    <path d="M104 646c39-59 54-116 57-165m98-1c17-27 37-45 63-55M145 337c-6-27-19-47-40-63" stroke-width="6"/>
+  </g>
+  <g transform="translate(250 132)" fill="none" stroke="#fff" stroke-linejoin="round">
+    <g stroke-width="4">
+      <ellipse cy="-63" rx="35" ry="75"/>
+      <ellipse cy="-63" rx="35" ry="75" transform="rotate(45)"/>
+      <ellipse cy="-63" rx="35" ry="75" transform="rotate(90)"/>
+      <ellipse cy="-63" rx="35" ry="75" transform="rotate(135)"/>
+      <ellipse cy="-63" rx="35" ry="75" transform="rotate(180)"/>
+      <ellipse cy="-63" rx="35" ry="75" transform="rotate(225)"/>
+      <ellipse cy="-63" rx="35" ry="75" transform="rotate(270)"/>
+      <ellipse cy="-63" rx="35" ry="75" transform="rotate(315)"/>
+    </g>
+    <circle r="35" stroke-width="4"/>
+    <circle r="20" stroke-width="3"/>
+    <g stroke-width="2" opacity=".8">
+      <circle cx="-8" cy="-4" r="2"/><circle cx="7" cy="-9" r="2"/>
+      <circle cx="11" cy="6" r="2"/><circle cx="-5" cy="10" r="2"/>
+    </g>
+  </g>
+  <g transform="translate(104 354) scale(.66)" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="4">
+    <ellipse cy="-52" rx="31" ry="62"/>
+    <ellipse cy="-52" rx="31" ry="62" transform="rotate(60)"/>
+    <ellipse cy="-52" rx="31" ry="62" transform="rotate(120)"/>
+    <ellipse cy="-52" rx="31" ry="62" transform="rotate(180)"/>
+    <ellipse cy="-52" rx="31" ry="62" transform="rotate(240)"/>
+    <ellipse cy="-52" rx="31" ry="62" transform="rotate(300)"/>
+    <circle r="29" stroke-width="4"/>
+  </g>
+  <g transform="translate(333 407) scale(.38)" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="5">
+    <ellipse cy="-50" rx="28" ry="58"/>
+    <ellipse cy="-50" rx="28" ry="58" transform="rotate(60)"/>
+    <ellipse cy="-50" rx="28" ry="58" transform="rotate(120)"/>
+    <ellipse cy="-50" rx="28" ry="58" transform="rotate(180)"/>
+    <ellipse cy="-50" rx="28" ry="58" transform="rotate(240)"/>
+    <ellipse cy="-50" rx="28" ry="58" transform="rotate(300)"/>
+    <circle r="27" stroke-width="5"/>
+  </g>
+</svg>

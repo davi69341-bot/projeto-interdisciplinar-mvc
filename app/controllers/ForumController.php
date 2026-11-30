@@ -248,6 +248,43 @@ class ForumController extends Controller
         exit;
     }
 
+    public function deleteTopic(string $id = ''): void
+    {
+        $userId = $this->requireAuthenticatedPost();
+        $topicId = $this->parseId($id);
+
+        if (!ForumTopic::deleteOwned($topicId, $userId)) {
+            http_response_code(404);
+            exit('Tópico não encontrado');
+        }
+
+        $_SESSION['forum_notice'] = [
+            'type' => 'success',
+            'message' => 'Seu tópico foi excluído.',
+        ];
+        header('Location: ' . url('forum/index'));
+        exit;
+    }
+
+    public function deleteComment(string $id = ''): void
+    {
+        $userId = $this->requireAuthenticatedPost();
+        $commentId = $this->parseId($id);
+        $topicId = ForumComment::deleteOwned($commentId, $userId);
+
+        if ($topicId === null) {
+            http_response_code(404);
+            exit('Resposta não encontrada');
+        }
+
+        $_SESSION['forum_notice'] = [
+            'type' => 'success',
+            'message' => 'Sua resposta foi excluída.',
+        ];
+        header('Location: ' . url('forum/topic/' . $topicId));
+        exit;
+    }
+
     private function renderForum(array $formData = []): void
     {
         $this->startSession();
@@ -415,42 +452,9 @@ class ForumController extends Controller
                 'footer' => 'TODO RITMO MERECE RESPEITO.',
                 'tone' => 'sage',
             ],
-            [
-                'kicker' => 'OLHE O QUANTO JÁ CAMINHOU',
-                'quote' => 'Seu futuro não precisa ser decidido pelos seus dias mais difíceis.',
-                'footer' => 'O AMANHÃ AINDA PODE SURPREENDER.',
-                'tone' => 'blue',
-            ],
-            [
-                'kicker' => 'TEMPO DE FLORESCER',
-                'quote' => 'Nem toda semente aparece no mesmo tempo; ainda assim, cresce.',
-                'footer' => 'CRESCER TAMBÉM PODE SER SILENCIOSO.',
-                'tone' => 'sand',
-            ],
-            [
-                'kicker' => 'SEGUIMOS MAIS JUNTAS',
-                'quote' => 'O mundo fica mais possível quando a gente não precisa atravessá-lo só.',
-                'footer' => 'VOCÊ MERECE TER COM QUEM CONTAR.',
-                'tone' => 'lilac',
-            ],
         ];
 
-        $order = array_keys($cards);
-        $previousOrder = $_SESSION['forum_inspiration_order'] ?? [];
-        shuffle($order);
-
-        if (count($order) > 1 && $order === $previousOrder) {
-            $order[] = array_shift($order);
-        }
-
-        $_SESSION['forum_inspiration_order'] = $order;
-
-        $orderedCards = [];
-        foreach ($order as $index) {
-            $orderedCards[] = $cards[$index];
-        }
-
-        return $orderedCards;
+        return $cards;
     }
 
     private function renderTopic(array $topic, array $formData = []): void

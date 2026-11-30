@@ -21,6 +21,17 @@
             </time>
         </div>
         <div class="forum-topic-detail-body"><?= nl2br(e($topic['body'])) ?></div>
+        <?php if ($isAuthenticated && (int) $topic['author_id'] === $viewerId): ?>
+            <form class="forum-topic-delete"
+                method="post"
+                action="<?= url('forum/deleteTopic/' . (int) $topic['id']) ?>"
+                onsubmit="return confirm('Deseja excluir este tópico? Esta ação não pode ser desfeita.');">
+                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                <button type="submit">
+                    <i class="bi bi-trash3" aria-hidden="true"></i> Excluir tópico
+                </button>
+            </form>
+        <?php endif; ?>
     </article>
 
     <div class="forum-reply-invitation">
@@ -92,7 +103,17 @@
                                         </a>
                                     <?php endif; ?>
 
-                                    <?php if ($isAuthenticated && (int) $comment['user_id'] !== $viewerId): ?>
+                                    <?php if ($isAuthenticated && (int) $comment['user_id'] === $viewerId): ?>
+                                        <form class="forum-comment-delete"
+                                            method="post"
+                                            action="<?= url('forum/deleteComment/' . (int) $comment['id']) ?>"
+                                            onsubmit="return confirm('Deseja excluir esta resposta? Esta ação não pode ser desfeita.');">
+                                            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                            <button type="submit">
+                                                <i class="bi bi-trash3" aria-hidden="true"></i> Excluir
+                                            </button>
+                                        </form>
+                                    <?php elseif ($isAuthenticated): ?>
                                         <?php if (!empty($comment['reported_by_me'])): ?>
                                             <span class="forum-comment-reported">
                                                 <i class="bi bi-flag-fill" aria-hidden="true"></i> Denúncia enviada
