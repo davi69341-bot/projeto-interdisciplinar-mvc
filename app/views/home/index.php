@@ -150,4 +150,115 @@
         </div>
     </section>
 
+    <section class="home-faq" id="duvidas" aria-labelledby="faq-title">
+        <div class="home-faq-inner">
+            <div class="section-heading home-faq-heading">
+                <p class="eyebrow">Respostas para seguir no seu tempo</p>
+                <h2 id="faq-title">Perguntas frequentes.</h2>
+                <p>Informações gerais para ajudar você a encontrar caminhos, sem pressão para decidir tudo agora.</p>
+            </div>
+
+            <div class="home-faq-list">
+                <details class="home-faq-item">
+                    <summary>O entrenós é um serviço de emergência ou atendimento profissional?</summary>
+                    <div class="home-faq-answer">
+                        <p>
+                            Não. O entrenós é um projeto de informação e comunidade; não realiza atendimento individual
+                            e não substitui serviços profissionais ou de emergência. Para conhecer canais oficiais de
+                            orientação e apoio, acesse a <a href="<?= url('central/index') ?>">Central de acolhimento</a>.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="home-faq-item">
+                    <summary>O que fazer se houver perigo imediato?</summary>
+                    <div class="home-faq-answer">
+                        <p>
+                            Em perigo imediato, ligue <a href="tel:190">190</a>. Em uma urgência de saúde, ligue
+                            <a href="tel:192">192 (SAMU)</a>. O <a href="tel:180">Ligue 180</a> oferece orientação
+                            sobre direitos e serviços, mas não substitui o 190 em uma emergência. Considere sempre
+                            o que é seguro na sua situação.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="home-faq-item">
+                    <summary>Não tenho certeza se estou vivendo violência. Posso buscar orientação?</summary>
+                    <div class="home-faq-answer">
+                        <p>
+                            Sim. Você não precisa saber como nomear o que está acontecendo nem decidir o que fazer
+                            antes de pedir orientação. O Ligue 180 pode informar sobre direitos e serviços; compartilhe
+                            apenas o que se sentir confortável em contar.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="home-faq-item">
+                    <summary>Preciso contar tudo ou reunir provas para pedir ajuda?</summary>
+                    <div class="home-faq-answer">
+                        <p>
+                            Não. Você pode pedir orientação sem contar todos os detalhes ou reunir documentos e registros.
+                            Se algo estiver à mão e for seguro, pode ser útil, mas não se coloque em risco para obter
+                            essas informações.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="home-faq-item">
+                    <summary>Como encontro serviços de atendimento na minha região?</summary>
+                    <div class="home-faq-answer">
+                        <p>
+                            A <a href="<?= url('central/index#atendimento-especializado') ?>">Central de acolhimento</a>
+                            reúne links para consultar a rede oficial por região. Você também pode ligar para o 180 e
+                            perguntar quais serviços atendem sua cidade. Horários e formas de atendimento podem variar;
+                            confirme as informações antes de se deslocar.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="home-faq-item">
+                    <summary>Preciso criar uma conta para usar o site?</summary>
+                    <div class="home-faq-answer">
+                        <p>
+                            Não para consultar as páginas informativas e ler tópicos públicos. Para criar um tópico,
+                            responder ou interagir no fórum, é necessário entrar em uma conta.
+                            <a href="<?= url('user/create') ?>">Criar conta</a>.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="home-faq-item">
+                    <summary>Posso publicar anonimamente no fórum?</summary>
+                    <div class="home-faq-answer">
+                        <p>
+                            Ao criar um tópico, você pode marcar a opção “Publicar este tópico anonimamente”.
+                            Isso altera como sua autoria aparece naquele tópico, mas não garante anonimato total nem
+                            se aplica a outros espaços. Evite incluir nomes, endereço, telefone ou detalhes que possam
+                            identificar você ou outra pessoa.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="home-faq-item">
+                    <summary>Como posso apoiar alguém que me contou sobre uma situação de violência?</summary>
+                    <div class="home-faq-answer">
+                        <p>
+                            Escute sem julgar, acredite no que a pessoa conta e evite pressioná-la por decisões.
+                            Respeite o tempo dela e pergunte que tipo de apoio seria útil. Se houver perigo imediato,
+                            ligue 190; a <a href="<?= url('central/index') ?>">Central de acolhimento</a> reúne outros
+                            caminhos oficiais de orientação.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="home-faq-cta">
+                <p>Quer conhecer os canais oficiais e outras opções de atendimento?</p>
+                <a class="button button-dark" href="<?= url('central/index') ?>">
+                    <i class="bi bi-heart-pulse" aria-hidden="true"></i> Acessar a Central de acolhimento
+                </a>
+            </div>
+        </div>
+    </section>
+
 </div>

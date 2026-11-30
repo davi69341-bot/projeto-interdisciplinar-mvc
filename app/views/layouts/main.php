@@ -218,6 +218,7 @@ $ornamentTheme = $isHome ? 'home'
                 <a href="<?= url('forum/index') ?>">Acessar o fórum</a>
                 <a href="<?= url('sobre/index') ?>">Sobre nós</a>
                 <a href="<?= url('home/index#sobre') ?>">Nossos princípios</a>
+                <a href="<?= url('home/index#duvidas') ?>">Perguntas frequentes</a>
             </div>
             <div class="footer-links footer-support-links">
                 <h2>Precisa de apoio?</h2>
