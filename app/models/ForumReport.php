@@ -81,6 +81,10 @@ class ForumReport
                     END AS target_type,
                     denuncia.id_comentario AS comment_id,
                     COALESCE(denuncia.id_publicacao, comentario.id_publicacao) AS topic_id,
+                    CASE
+                        WHEN denuncia.id_comentario IS NOT NULL THEN comentario.status
+                        ELSE publicacao.status
+                    END AS target_status,
                     publicacao.titulo AS topic_title,
                     CASE
                         WHEN denuncia.id_comentario IS NULL THEN publicacao.texto
@@ -145,6 +149,127 @@ class ForumReport
         $exists->execute([$reportId]);
 
         return (bool) $exists->fetchColumn();
+    }
+
+    public static function clearAnalyzed(): int
+    {
+        $stmt = Database::connect()->prepare(
+            "DELETE FROM denuncia WHERE status = 'analisada'"
+        );
+        $stmt->execute();
+
+        return $stmt->rowCount();
+    }
+
+    public static function removeReportedComment(int $reportId): bool
+    {
+        $pdo = Database::connect();
+        $ownsTransaction = !$pdo->inTransaction();
+        if ($ownsTransaction) {
+            $pdo->beginTransaction();
+        }
+
+        try {
+            $report = $pdo->prepare(
+                'SELECT id_comentario
+                 FROM denuncia
+                 WHERE id_denuncia = ? AND id_comentario IS NOT NULL
+                 FOR UPDATE'
+            );
+            $report->execute([$reportId]);
+            $commentId = $report->fetchColumn();
+
+            if ($commentId === false) {
+                if ($ownsTransaction) {
+                    $pdo->rollBack();
+                }
+                return false;
+            }
+
+            $removeComment = $pdo->prepare(
+                "UPDATE comentario
+                 SET status = 'removido'
+                 WHERE id_comentario = ? AND status <> 'removido'"
+            );
+            $removeComment->execute([(int) $commentId]);
+
+            $review = $pdo->prepare(
+                "UPDATE denuncia
+                 SET status = 'analisada'
+                 WHERE id_denuncia = ?"
+            );
+            $review->execute([$reportId]);
+
+            if ($ownsTransaction) {
+                $pdo->commit();
+            }
+
+            return true;
+        } catch (\Throwable $error) {
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $error;
+        }
+    }
+
+    public static function removeReportedTopic(int $reportId): bool
+    {
+        $pdo = Database::connect();
+        $ownsTransaction = !$pdo->inTransaction();
+        if ($ownsTransaction) {
+            $pdo->beginTransaction();
+        }
+
+        try {
+            $report = $pdo->prepare(
+                'SELECT id_publicacao
+                 FROM denuncia
+                 WHERE id_denuncia = ? AND id_publicacao IS NOT NULL
+                 FOR UPDATE'
+            );
+            $report->execute([$reportId]);
+            $topicId = $report->fetchColumn();
+
+            if ($topicId === false) {
+                if ($ownsTransaction) {
+                    $pdo->rollBack();
+                }
+                return false;
+            }
+
+            $removeComments = $pdo->prepare(
+                "UPDATE comentario
+                 SET status = 'removido'
+                 WHERE id_publicacao = ? AND status <> 'removido'"
+            );
+            $removeComments->execute([(int) $topicId]);
+
+            $removeTopic = $pdo->prepare(
+                "UPDATE publicacao
+                 SET status = 'removida'
+                 WHERE id_publicacao = ? AND status <> 'removida'"
+            );
+            $removeTopic->execute([(int) $topicId]);
+
+            $review = $pdo->prepare(
+                "UPDATE denuncia
+                 SET status = 'analisada'
+                 WHERE id_denuncia = ?"
+            );
+            $review->execute([$reportId]);
+
+            if ($ownsTransaction) {
+                $pdo->commit();
+            }
+
+            return true;
+        } catch (\Throwable $error) {
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $error;
+        }
     }
 
     private static function create(

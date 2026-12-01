@@ -7327,6 +7327,35 @@ html.site-motion .settings-privacy-save:hover {
   outline-offset: 3px;
 }
 
+.settings-account-note > p {
+  margin: 0 0 16px;
+  color: #655c65;
+  line-height: 1.65;
+}
+
+.settings-login-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: #473b4b;
+  color: #fff;
+  font-weight: 700;
+  padding: 10px 17px;
+  text-decoration: none;
+}
+
+.settings-login-link:hover {
+  background: #604d63;
+  color: #fff;
+}
+
+.settings-login-link:focus-visible {
+  outline: 3px solid rgb(135 62 85 / 45%);
+  outline-offset: 3px;
+}
+
 .settings-theme-options {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -9142,6 +9171,19 @@ html.site-motion .settings-privacy-save:hover {
   border-color: #c99bad;
   background: #fff;
   color: #713e56;
+}
+
+.profile-action-danger {
+  border-color: #b63149;
+  background: #b63149;
+  color: #fff;
+  cursor: pointer;
+}
+
+.profile-action-danger:hover {
+  border-color: #92253a;
+  background: #92253a;
+  color: #fff;
 }
 
 .profile-action:focus-visible,
@@ -12005,6 +12047,16 @@ html[data-theme="dark"] .settings-privacy-save:hover {
   box-shadow: 0 9px 20px rgb(0 0 0 / 30%);
 }
 
+html[data-theme="dark"] .settings-account-note > p {
+  color: var(--night-muted);
+}
+
+html[data-theme="dark"] .settings-login-link,
+html[data-theme="dark"] .settings-login-link:hover {
+  background: #60445b;
+  color: #fff;
+}
+
 html[data-theme="dark"] .settings-reset:hover {
   border-color: #8296BD;
   background-color: #493348;
@@ -12322,6 +12374,18 @@ html[data-theme="dark"] .profile-text-link:hover {
 html[data-theme="dark"] .profile-action-secondary:hover {
   border-color: #8296BD;
   background: #3a2c40;
+}
+
+html[data-theme="dark"] .profile-action-danger {
+  border-color: #b8445c;
+  background: #b8445c;
+  color: #fff;
+}
+
+html[data-theme="dark"] .profile-action-danger:hover {
+  border-color: #d05e74;
+  background: #d05e74;
+  color: #fff;
 }
 
 html[data-theme="dark"] .profile-cover {
@@ -14086,6 +14150,32 @@ html[data-theme="dark"] .home-faq-cta {
   gap: 16px;
 }
 
+.admin-reports-clear {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 18px;
+}
+
+.admin-reports-clear button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #b63149;
+  border-radius: 999px;
+  background: #b63149;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 16px;
+}
+
+.admin-reports-clear button:hover {
+  border-color: #92253a;
+  background: #92253a;
+}
+
 .admin-report-card,
 .admin-reports-empty {
   border: 1px solid #e8dfe6;
@@ -14199,6 +14289,22 @@ html[data-theme="dark"] .home-faq-cta {
   font-weight: 700;
 }
 
+.admin-report-actions .admin-report-remove-button {
+  border-color: #b63149;
+  background: #b63149;
+  color: #fff;
+}
+
+.admin-report-actions .admin-report-remove-button:hover {
+  border-color: #92253a;
+  background: #92253a;
+}
+
+.admin-report-removed {
+  color: #6c626d;
+  font-size: 0.82rem;
+}
+
 .admin-reports-empty {
   padding: 44px 20px;
   text-align: center;
@@ -14250,6 +14356,17 @@ html[data-theme="dark"] .admin-reports-empty {
   background: #29242c;
 }
 
+html[data-theme="dark"] .admin-reports-clear button {
+  border-color: #b8445c;
+  background: #b8445c;
+  color: #fff;
+}
+
+html[data-theme="dark"] .admin-reports-clear button:hover {
+  border-color: #d05e74;
+  background: #d05e74;
+}
+
 html[data-theme="dark"] .admin-reports-filters a,
 html[data-theme="dark"] .admin-report-actions > a {
   border-color: #514752;
@@ -14271,6 +14388,21 @@ html[data-theme="dark"] .admin-report-actions select {
   border-color: #514752;
   background: #29242c;
   color: #eee5ef;
+}
+
+html[data-theme="dark"] .admin-report-actions .admin-report-remove-button {
+  border-color: #b8445c;
+  background: #b8445c;
+  color: #fff;
+}
+
+html[data-theme="dark"] .admin-report-actions .admin-report-remove-button:hover {
+  border-color: #d05e74;
+  background: #d05e74;
+}
+
+html[data-theme="dark"] .admin-report-removed {
+  color: #c1b5c3;
 }
 
 html[data-theme="dark"] .admin-report-status--analisada {

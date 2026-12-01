@@ -18,6 +18,16 @@
         <?php endforeach; ?>
     </nav>
 
+    <?php if ($selectedStatus === 'analisada' && $reports): ?>
+        <form class="admin-reports-clear" method="post" action="<?= url('admin/clearAnalyzed') ?>"
+            onsubmit="return confirm('Esvaziar a caixa apagando os registros de todas as denúncias analisadas? Os conteúdos removidos não serão restaurados.');">
+            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+            <button type="submit">
+                <i class="bi bi-trash3" aria-hidden="true"></i> Esvaziar denúncias analisadas
+            </button>
+        </form>
+    <?php endif; ?>
+
     <?php if (!$reports): ?>
         <div class="admin-reports-empty">
             <i class="bi bi-inbox" aria-hidden="true"></i>
@@ -76,6 +86,39 @@
                             </select>
                             <button type="submit">Atualizar status</button>
                         </form>
+                        <?php if (!empty($report['comment_id'])): ?>
+                            <?php if ($report['target_status'] !== 'removido'): ?>
+                                <form method="post"
+                                    action="<?= url('admin/removeReportedComment/' . (int) $report['id']) ?>"
+                                    onsubmit="return confirm('Excluir este comentário do fórum? A denúncia será marcada como analisada.');">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="filtro" value="<?= e($selectedStatus) ?>">
+                                    <button class="admin-report-remove-button" type="submit">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i> Excluir comentário
+                                    </button>
+                                </form>
+                            <?php else: ?>
+                                <span class="admin-report-removed">
+                                    <i class="bi bi-check-circle" aria-hidden="true"></i> Comentário já removido
+                                </span>
+                            <?php endif; ?>
+                        <?php elseif ($report['target_type'] === 'Tópico'): ?>
+                            <?php if ($report['target_status'] !== 'removida'): ?>
+                                <form method="post"
+                                    action="<?= url('admin/removeReportedTopic/' . (int) $report['id']) ?>"
+                                    onsubmit="return confirm('Excluir este tópico e todas as respostas? A denúncia será marcada como analisada.');">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="filtro" value="<?= e($selectedStatus) ?>">
+                                    <button class="admin-report-remove-button" type="submit">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i> Excluir tópico
+                                    </button>
+                                </form>
+                            <?php else: ?>
+                                <span class="admin-report-removed">
+                                    <i class="bi bi-check-circle" aria-hidden="true"></i> Tópico já removido
+                                </span>
+                            <?php endif; ?>
+                        <?php endif; ?>
                     </footer>
                 </article>
             <?php endforeach; ?>

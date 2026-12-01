@@ -8,7 +8,7 @@ class SettingsController extends Controller
 {
     public function index(): void
     {
-        $this->requireAuthentication();
+        $this->startSession();
         $this->renderSettings($_SESSION['settings_notice'] ?? null);
         unset($_SESSION['settings_notice']);
     }
@@ -49,15 +49,17 @@ class SettingsController extends Controller
 
     private function renderSettings(?array $notice = null): void
     {
-        $user = User::find((int) $_SESSION['user_id']);
-        if (!$user) {
+        $userId = (int) ($_SESSION['user_id'] ?? 0);
+        $user = $userId > 0 ? User::find($userId) : null;
+        if ($userId > 0 && !$user) {
             http_response_code(404);
             exit('Usuário não encontrado');
         }
 
         $this->render('settings/index', [
             'title' => 'Configurações',
-            'communityVisible' => (bool) $user['community_visible'],
+            'canManagePrivacy' => $user !== null,
+            'communityVisible' => $user !== null && (bool) $user['community_visible'],
             'notice' => $notice,
         ]);
     }

@@ -434,7 +434,7 @@ class UserController extends Controller
         if ($isCurrentUser) {
             $_SESSION = [];
             session_regenerate_id(true);
-            header('Location: ' . url('home/index'));
+            header('Location: ' . url('user/create'));
             exit;
         }
 

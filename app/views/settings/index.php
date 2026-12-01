@@ -58,34 +58,50 @@
         </fieldset>
     </section>
 
-    <section class="settings-card" aria-labelledby="privacy-title">
-        <div class="settings-card-heading">
-            <i class="bi bi-eye" aria-hidden="true"></i>
-            <div>
-                <h2 id="privacy-title">Sua presença na comunidade</h2>
-                <p>Você decide se outras pessoas podem encontrar seu perfil no diretório.</p>
-            </div>
-        </div>
-
-        <form method="post" action="<?= url('settings/visibility') ?>" class="settings-privacy-form">
-            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-            <div class="settings-option">
-                <div class="settings-option-copy">
-                    <label for="community-visibility">Mostrar meu perfil na comunidade</label>
-                    <p id="community-visibility-help">
-                        Quando desativado, seu perfil sai da busca e não pode ser aberto por outras pessoas.
-                        Você, moderadores e administradores ainda podem acessá-lo.
-                    </p>
+    <?php if ($canManagePrivacy): ?>
+        <section class="settings-card" aria-labelledby="privacy-title">
+            <div class="settings-card-heading">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+                <div>
+                    <h2 id="privacy-title">Sua presença na comunidade</h2>
+                    <p>Você decide se outras pessoas podem encontrar seu perfil no diretório.</p>
                 </div>
-                <input id="community-visibility" name="visivel_comunidade" type="checkbox" value="1"
-                    aria-describedby="community-visibility-help"
-                    <?= $communityVisible ? 'checked' : '' ?>>
             </div>
-            <button class="settings-privacy-save" type="submit">
-                <i class="bi bi-shield-check" aria-hidden="true"></i> Salvar privacidade
-            </button>
-        </form>
-    </section>
+
+            <form method="post" action="<?= url('settings/visibility') ?>" class="settings-privacy-form">
+                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                <div class="settings-option">
+                    <div class="settings-option-copy">
+                        <label for="community-visibility">Mostrar meu perfil na comunidade</label>
+                        <p id="community-visibility-help">
+                            Quando desativado, seu perfil sai da busca e não pode ser aberto por outras pessoas.
+                            Você, moderadores e administradores ainda podem acessá-lo.
+                        </p>
+                    </div>
+                    <input id="community-visibility" name="visivel_comunidade" type="checkbox" value="1"
+                        aria-describedby="community-visibility-help"
+                        <?= $communityVisible ? 'checked' : '' ?>>
+                </div>
+                <button class="settings-privacy-save" type="submit">
+                    <i class="bi bi-shield-check" aria-hidden="true"></i> Salvar privacidade
+                </button>
+            </form>
+        </section>
+    <?php else: ?>
+        <section class="settings-card settings-account-note" aria-labelledby="privacy-title">
+            <div class="settings-card-heading">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+                <div>
+                    <h2 id="privacy-title">Privacidade da conta</h2>
+                    <p>As preferências de aparência e acessibilidade desta página funcionam sem login.</p>
+                </div>
+            </div>
+            <p>Entre na sua conta para controlar se seu perfil aparece no diretório da comunidade.</p>
+            <a class="settings-login-link" href="<?= url('auth/login') ?>">
+                <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar para gerenciar a privacidade
+            </a>
+        </section>
+    <?php endif; ?>
 
     <section class="settings-card" aria-labelledby="accessibility-title">
         <div class="settings-card-heading">

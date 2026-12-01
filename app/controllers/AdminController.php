@@ -70,4 +70,100 @@ class AdminController extends Controller
         header('Location: ' . url('admin/reports?status=' . rawurlencode($filter)));
         exit;
     }
+
+    public function removeReportedComment(string $id = ''): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido');
+        }
+
+        $this->requireAdmin();
+        $this->checkCsrf();
+        $reportId = filter_var(
+            $id,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+        if ($reportId === false) {
+            http_response_code(404);
+            exit('Denúncia não encontrada');
+        }
+
+        if (!ForumReport::removeReportedComment((int) $reportId)) {
+            http_response_code(404);
+            exit('Denúncia de comentário não encontrada');
+        }
+
+        $submittedFilter = $_POST['filtro'] ?? 'aberta';
+        $statuses = ForumReport::statuses();
+        $filter = is_string($submittedFilter)
+            && ($submittedFilter === 'todas' || array_key_exists($submittedFilter, $statuses))
+                ? $submittedFilter
+                : 'aberta';
+        $_SESSION['admin_notice'] = [
+            'type' => 'success',
+            'message' => 'Comentário excluído e denúncia marcada como analisada.',
+        ];
+        header('Location: ' . url('admin/reports?status=' . rawurlencode($filter)));
+        exit;
+    }
+
+    public function removeReportedTopic(string $id = ''): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido');
+        }
+
+        $this->requireAdmin();
+        $this->checkCsrf();
+        $reportId = filter_var(
+            $id,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+        if ($reportId === false) {
+            http_response_code(404);
+            exit('Denúncia não encontrada');
+        }
+
+        if (!ForumReport::removeReportedTopic((int) $reportId)) {
+            http_response_code(404);
+            exit('Denúncia de tópico não encontrada');
+        }
+
+        $submittedFilter = $_POST['filtro'] ?? 'aberta';
+        $statuses = ForumReport::statuses();
+        $filter = is_string($submittedFilter)
+            && ($submittedFilter === 'todas' || array_key_exists($submittedFilter, $statuses))
+                ? $submittedFilter
+                : 'aberta';
+        $_SESSION['admin_notice'] = [
+            'type' => 'success',
+            'message' => 'Tópico e respostas excluídos; denúncia marcada como analisada.',
+        ];
+        header('Location: ' . url('admin/reports?status=' . rawurlencode($filter)));
+        exit;
+    }
+
+    public function clearAnalyzed(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido');
+        }
+
+        $this->requireAdmin();
+        $this->checkCsrf();
+        $deletedReports = ForumReport::clearAnalyzed();
+        $_SESSION['admin_notice'] = [
+            'type' => 'success',
+            'message' => $deletedReports === 1
+                ? 'A denúncia analisada foi removida da caixa.'
+                : $deletedReports . ' denúncias analisadas foram removidas da caixa.',
+        ];
+        header('Location: ' . url('admin/reports?status=analisada'));
+        exit;
+    }
 }

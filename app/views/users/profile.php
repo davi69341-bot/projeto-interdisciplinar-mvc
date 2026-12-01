@@ -36,6 +36,13 @@ $description = trim((string) ($user['description'] ?? ''));
                 <a class="profile-action profile-action-secondary" href="<?= url('forum/index') ?>">
                     <i class="bi bi-chat-heart" aria-hidden="true"></i> Ir ao fórum
                 </a>
+                <form method="post" action="<?= url('user/destroy/' . (int) $user['id']) ?>"
+                    onsubmit="return confirm('Excluir sua conta permanentemente? Seus dados serão removidos e você será redirecionado para o cadastro. Esta ação não pode ser desfeita.');">
+                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                    <button class="profile-action profile-action-danger" type="submit">
+                        <i class="bi bi-person-x" aria-hidden="true"></i> Excluir perfil
+                    </button>
+                </form>
             </div>
         </header>
 
