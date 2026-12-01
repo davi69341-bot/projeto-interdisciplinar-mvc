@@ -1,0 +1,172 @@
+<?php
+
+namespace App\Models;
+
+use PDOException;
+
+class ForumReport
+{
+    public static function statuses(): array
+    {
+        return [
+            'aberta' => 'Abertas',
+            'analisada' => 'Analisadas',
+            'arquivada' => 'Arquivadas',
+        ];
+    }
+
+    public static function reportReasons(): array
+    {
+        return [
+            'Spam ou publicidade' => 'Spam ou publicidade',
+            'Assédio ou discurso de ódio' => 'Assédio ou discurso de ódio',
+            'Conteúdo ofensivo ou violento' => 'Conteúdo ofensivo ou violento',
+            'Informação potencialmente falsa' => 'Informação potencialmente falsa',
+            'Outro motivo' => 'Outro motivo',
+        ];
+    }
+
+    public static function reportComment(int $commentId, int $userId, string $reason): string
+    {
+        $stmt = Database::connect()->prepare(
+            "SELECT id_usuario
+             FROM comentario
+             WHERE id_comentario = ? AND status = 'ativo'"
+        );
+        $stmt->execute([$commentId]);
+        $authorId = $stmt->fetchColumn();
+
+        if ($authorId === false) {
+            return 'missing';
+        }
+        if ((int) $authorId === $userId) {
+            return 'own';
+        }
+
+        return self::create($userId, $reason, $commentId, null);
+    }
+
+    public static function reportTopic(int $topicId, int $userId, string $reason): string
+    {
+        $stmt = Database::connect()->prepare(
+            "SELECT id_usuario
+             FROM publicacao
+             WHERE id_publicacao = ? AND status = 'ativa'"
+        );
+        $stmt->execute([$topicId]);
+        $authorId = $stmt->fetchColumn();
+
+        if ($authorId === false) {
+            return 'missing';
+        }
+        if ((int) $authorId === $userId) {
+            return 'own';
+        }
+
+        return self::create($userId, $reason, null, $topicId);
+    }
+
+    public static function inbox(string $status): array
+    {
+        $sql =
+            "SELECT denuncia.id_denuncia AS id,
+                    denuncia.motivo AS reason,
+                    denuncia.status,
+                    denuncia.data_denuncia AS created_at,
+                    reporter.nome AS reporter_name,
+                    reporter.sobrenome AS reporter_last_name,
+                    CASE
+                        WHEN denuncia.id_comentario IS NULL THEN 'Tópico'
+                        ELSE 'Comentário'
+                    END AS target_type,
+                    denuncia.id_comentario AS comment_id,
+                    COALESCE(denuncia.id_publicacao, comentario.id_publicacao) AS topic_id,
+                    publicacao.titulo AS topic_title,
+                    CASE
+                        WHEN denuncia.id_comentario IS NULL THEN publicacao.texto
+                        ELSE comentario.texto
+                    END AS target_content,
+                    CASE
+                        WHEN denuncia.id_comentario IS NOT NULL
+                            THEN CONCAT(comment_author.nome, ' ', comment_author.sobrenome)
+                        WHEN publicacao.anonima = 1 THEN 'Participação anônima'
+                        ELSE CONCAT(topic_author.nome, ' ', topic_author.sobrenome)
+                    END AS target_author
+             FROM denuncia
+             INNER JOIN usuario AS reporter
+                ON reporter.id_usuario = denuncia.id_usuario
+             LEFT JOIN comentario
+                ON comentario.id_comentario = denuncia.id_comentario
+             LEFT JOIN publicacao
+                ON publicacao.id_publicacao =
+                    COALESCE(denuncia.id_publicacao, comentario.id_publicacao)
+             LEFT JOIN usuario AS comment_author
+                ON comment_author.id_usuario = comentario.id_usuario
+             LEFT JOIN usuario AS topic_author
+                ON topic_author.id_usuario = publicacao.id_usuario";
+
+        if ($status !== 'todas') {
+            $sql .= ' WHERE denuncia.status = ?';
+        }
+
+        $sql .=
+            " ORDER BY
+                CASE denuncia.status
+                    WHEN 'aberta' THEN 0
+                    WHEN 'analisada' THEN 1
+                    ELSE 2
+                END,
+                denuncia.data_denuncia DESC,
+                denuncia.id_denuncia DESC";
+
+        $stmt = Database::connect()->prepare($sql);
+        $stmt->execute($status === 'todas' ? [] : [$status]);
+
+        return $stmt->fetchAll();
+    }
+
+    public static function updateStatus(int $reportId, string $status): bool
+    {
+        if (!array_key_exists($status, self::statuses())) {
+            return false;
+        }
+
+        $pdo = Database::connect();
+        $stmt = $pdo->prepare(
+            'UPDATE denuncia SET status = ? WHERE id_denuncia = ?'
+        );
+        $stmt->execute([$status, $reportId]);
+
+        if ($stmt->rowCount() > 0) {
+            return true;
+        }
+
+        $exists = $pdo->prepare('SELECT 1 FROM denuncia WHERE id_denuncia = ?');
+        $exists->execute([$reportId]);
+
+        return (bool) $exists->fetchColumn();
+    }
+
+    private static function create(
+        int $userId,
+        string $reason,
+        ?int $commentId,
+        ?int $topicId
+    ): string {
+        try {
+            $stmt = Database::connect()->prepare(
+                'INSERT INTO denuncia (motivo, id_comentario, id_publicacao, id_usuario)
+                 VALUES (?, ?, ?, ?)'
+            );
+            $stmt->execute([$reason, $commentId, $topicId, $userId]);
+        } catch (PDOException $error) {
+            if ((int) ($error->errorInfo[1] ?? 0) === 1062) {
+                return 'duplicate';
+            }
+
+            throw $error;
+        }
+
+        return 'reported';
+    }
+}

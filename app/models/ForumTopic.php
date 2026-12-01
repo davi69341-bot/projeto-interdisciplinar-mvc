@@ -130,7 +130,7 @@ class ForumTopic
         return $stmt->fetchAll();
     }
 
-    public static function find(int $id): ?array
+    public static function find(int $id, int $viewerId = 0): ?array
     {
         $stmt = Database::connect()->prepare(
             "SELECT publicacao.id_publicacao AS id,
@@ -139,6 +139,12 @@ class ForumTopic
                     publicacao.anonima AS anonymous,
                     publicacao.data_publicacao AS created_at,
                     publicacao.id_usuario AS author_id,
+                    EXISTS (
+                        SELECT 1
+                        FROM denuncia
+                        WHERE denuncia.id_publicacao = publicacao.id_publicacao
+                          AND denuncia.id_usuario = ?
+                    ) AS reported_by_me,
                     categoria.id_categoria AS category_id,
                     categoria.nome AS category_name,
                     categoria.slug AS category_slug,
@@ -161,7 +167,7 @@ class ForumTopic
                AND publicacao.status = 'ativa'
                AND categoria.ativa = 1"
         );
-        $stmt->execute([$id]);
+        $stmt->execute([$viewerId, $id]);
 
         return $stmt->fetch() ?: null;
     }

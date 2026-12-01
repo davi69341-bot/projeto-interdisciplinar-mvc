@@ -2,21 +2,8 @@
 
 namespace App\Models;
 
-use PDOException;
-
 class ForumComment
 {
-    public static function reportReasons(): array
-    {
-        return [
-            'Spam ou publicidade' => 'Spam ou publicidade',
-            'Assédio ou discurso de ódio' => 'Assédio ou discurso de ódio',
-            'Conteúdo ofensivo ou violento' => 'Conteúdo ofensivo ou violento',
-            'Informação potencialmente falsa' => 'Informação potencialmente falsa',
-            'Outro motivo' => 'Outro motivo',
-        ];
-    }
-
     public static function all(int $topicId, int $viewerId = 0): array
     {
         $stmt = Database::connect()->prepare(
@@ -160,43 +147,4 @@ class ForumComment
         }
     }
 
-    public static function report(int $commentId, int $userId, string $reason): string
-    {
-        $pdo = Database::connect();
-        $comment = $pdo->prepare(
-            "SELECT id_usuario FROM comentario WHERE id_comentario = ? AND status = 'ativo'"
-        );
-        $comment->execute([$commentId]);
-        $authorId = $comment->fetchColumn();
-
-        if ($authorId === false) {
-            return 'missing';
-        }
-        if ((int) $authorId === $userId) {
-            return 'own';
-        }
-
-        $existing = $pdo->prepare(
-            'SELECT 1 FROM denuncia WHERE id_comentario = ? AND id_usuario = ?'
-        );
-        $existing->execute([$commentId, $userId]);
-        if ($existing->fetchColumn()) {
-            return 'duplicate';
-        }
-
-        try {
-            $insert = $pdo->prepare(
-                'INSERT INTO denuncia (motivo, id_comentario, id_usuario) VALUES (?, ?, ?)'
-            );
-            $insert->execute([$reason, $commentId, $userId]);
-        } catch (PDOException $error) {
-            if ((int) ($error->errorInfo[1] ?? 0) === 1062) {
-                return 'duplicate';
-            }
-
-            throw $error;
-        }
-
-        return 'reported';
-    }
 }

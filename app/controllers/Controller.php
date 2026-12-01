@@ -30,6 +30,19 @@ abstract class Controller
         return (int) $_SESSION['user_id'];
     }
 
+    protected function requireAdmin(): int
+    {
+        $userId = $this->requireAuthentication();
+        $user = User::find($userId);
+
+        if (!$user || $user['role'] !== 'admin') {
+            http_response_code(403);
+            exit('Acesso restrito à administração');
+        }
+
+        return $userId;
+    }
+
     protected function csrfToken(): string
     {
         $this->startSession();

@@ -19,6 +19,14 @@ acessível e responsiva.
 
 PHP com arquitetura MVC, HTML, CSS, JavaScript e Bootstrap.
 
+## Atualização do banco de dados
+
+Para instalações existentes, execute uma única vez o script
+`database/migrations/2026_12_01_topic_denuncias.sql` no banco `meu_mvc`.
+Ele atualiza a tabela `denuncia` para armazenar denúncias de tópicos além das
+denúncias de comentários. Em instalações novas, o `database/schema.sql` já
+inclui essa estrutura.
+
 ## Estudantes e principais contribuições
 
 | Estudante | Principais contribuições |

@@ -14022,3 +14022,280 @@ html[data-theme="dark"] .home-faq-answer a {
 html[data-theme="dark"] .home-faq-cta {
   border-color: var(--night-border);
 }
+
+.admin-reports-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 0 56px;
+  color: #3f3541;
+}
+
+.admin-reports-header {
+  margin-bottom: 24px;
+}
+
+.admin-reports-eyebrow,
+.admin-report-type {
+  margin: 0 0 7px;
+  color: #8a5871;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-reports-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 500;
+}
+
+.admin-reports-header > p:last-child {
+  margin: 0;
+  color: #6c626d;
+}
+
+.admin-reports-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.admin-reports-filters a,
+.admin-report-actions > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #e5dce4;
+  border-radius: 999px;
+  color: #574a58;
+  font-size: 0.84rem;
+  padding: 8px 13px;
+  text-decoration: none;
+}
+
+.admin-reports-filters a[aria-current="page"] {
+  border-color: #634b64;
+  background: #634b64;
+  color: #fff;
+}
+
+.admin-reports-list {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-report-card,
+.admin-reports-empty {
+  border: 1px solid #e8dfe6;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(61 43 57 / 6%);
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.admin-report-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.admin-report-card-header h2 {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.admin-report-type {
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+.admin-report-status {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #fff2d6;
+  color: #735219;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 10px;
+}
+
+.admin-report-status--analisada {
+  background: #e7f2ff;
+  color: #345b7a;
+}
+
+.admin-report-status--arquivada {
+  background: #efedf0;
+  color: #625a65;
+}
+
+.admin-report-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.admin-report-meta dt {
+  color: #817581;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.admin-report-meta dd {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-report-content {
+  margin: 0;
+  border-left: 3px solid #e8dce6;
+  background: #faf7fa;
+  color: #514853;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  padding: 12px 15px;
+  overflow-wrap: anywhere;
+}
+
+.admin-report-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.admin-report-actions form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-report-actions select,
+.admin-report-actions button {
+  min-height: 38px;
+  border: 1px solid #ded4df;
+  border-radius: 8px;
+  background: #fff;
+  color: #514853;
+  font-size: 0.82rem;
+  padding: 7px 10px;
+}
+
+.admin-report-actions button {
+  border-color: #634b64;
+  background: #634b64;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.admin-reports-empty {
+  padding: 44px 20px;
+  text-align: center;
+}
+
+.admin-reports-empty > i {
+  color: #8a5871;
+  font-size: 2rem;
+}
+
+.admin-reports-empty h2 {
+  margin: 10px 0 6px;
+  font-size: 1.2rem;
+}
+
+.admin-reports-empty p {
+  margin: 0;
+  color: #6c626d;
+}
+
+.admin-reports-notice {
+  margin: 0 0 18px;
+  border: 1px solid #d5e7db;
+  background: #f0f8f2;
+  color: #355e43;
+  padding: 11px 14px;
+}
+
+.forum-topic-report,
+.forum-topic-report-status {
+  display: block;
+  width: fit-content;
+  margin: 14px 0 0 4px;
+}
+
+html[data-theme="dark"] .admin-reports-page {
+  color: #eee5ef;
+}
+
+html[data-theme="dark"] .admin-reports-header > p:last-child,
+html[data-theme="dark"] .admin-report-meta dt,
+html[data-theme="dark"] .admin-reports-empty p {
+  color: #c1b5c3;
+}
+
+html[data-theme="dark"] .admin-report-card,
+html[data-theme="dark"] .admin-reports-empty {
+  border-color: #514752;
+  background: #29242c;
+}
+
+html[data-theme="dark"] .admin-reports-filters a,
+html[data-theme="dark"] .admin-report-actions > a {
+  border-color: #514752;
+  color: #e8dce9;
+}
+
+html[data-theme="dark"] .admin-reports-filters a[aria-current="page"] {
+  background: #634b64;
+  color: #fff;
+}
+
+html[data-theme="dark"] .admin-report-content {
+  border-color: #735e73;
+  background: #322c35;
+  color: #e2d8e3;
+}
+
+html[data-theme="dark"] .admin-report-actions select {
+  border-color: #514752;
+  background: #29242c;
+  color: #eee5ef;
+}
+
+html[data-theme="dark"] .admin-report-status--analisada {
+  background: #263d4f;
+  color: #c4e3fb;
+}
+
+html[data-theme="dark"] .admin-report-status--arquivada {
+  background: #47414a;
+  color: #e0d9e2;
+}
+
+@media (max-width: 600px) {
+  .admin-report-card-header {
+    flex-direction: column;
+  }
+
+  .admin-report-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-report-actions form,
+  .admin-report-actions select,
+  .admin-report-actions button {
+    width: 100%;
+  }
+}

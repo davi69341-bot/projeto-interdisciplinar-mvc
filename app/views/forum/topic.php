@@ -21,6 +21,28 @@
             </time>
         </div>
         <div class="forum-topic-detail-body"><?= nl2br(e($topic['body'])) ?></div>
+        <?php if ($isAuthenticated && (int) $topic['author_id'] !== $viewerId): ?>
+            <?php if (!empty($topic['reported_by_me'])): ?>
+                <span class="forum-comment-reported forum-topic-report-status">
+                    <i class="bi bi-flag-fill" aria-hidden="true"></i> Denúncia do tópico enviada
+                </span>
+            <?php else: ?>
+                <details class="forum-comment-report forum-topic-report">
+                    <summary><i class="bi bi-flag" aria-hidden="true"></i> Denunciar tópico</summary>
+                    <form method="post" action="<?= url('forum/reportTopic/' . (int) $topic['id']) ?>">
+                        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                        <label class="visually-hidden" for="motivo-topico">Motivo da denúncia</label>
+                        <select id="motivo-topico" name="motivo" required>
+                            <option value="">Selecione um motivo</option>
+                            <?php foreach ($reportReasons as $reason => $label): ?>
+                                <option value="<?= e($reason) ?>"><?= e($label) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit">Enviar denúncia</button>
+                    </form>
+                </details>
+            <?php endif; ?>
+        <?php endif; ?>
         <?php if ($isAuthenticated && (int) $topic['author_id'] === $viewerId): ?>
             <form class="forum-topic-delete"
                 method="post"

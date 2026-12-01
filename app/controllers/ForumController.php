@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\ForumComment;
+use App\Models\ForumReport;
 use App\Models\ForumTopic;
 
 class ForumController extends Controller
@@ -81,8 +82,10 @@ class ForumController extends Controller
 
     public function topic(string $id = ''): void
     {
+        $this->startSession();
+        $viewerId = (int) ($_SESSION['user_id'] ?? 0);
         $topicId = $this->parseId($id);
-        $topic = ForumTopic::find($topicId);
+        $topic = ForumTopic::find($topicId, $viewerId);
 
         if (!$topic) {
             http_response_code(404);
@@ -154,7 +157,7 @@ class ForumController extends Controller
     {
         $userId = $this->requireAuthenticatedPost();
         $topicId = $this->parseId($id);
-        $topic = ForumTopic::find($topicId);
+        $topic = ForumTopic::find($topicId, $userId);
 
         if (!$topic) {
             http_response_code(404);
@@ -220,7 +223,7 @@ class ForumController extends Controller
         }
 
         $submittedReason = $_POST['motivo'] ?? null;
-        $reasons = ForumComment::reportReasons();
+        $reasons = ForumReport::reportReasons();
         if (!is_string($submittedReason) || !array_key_exists($submittedReason, $reasons)) {
             $_SESSION['forum_notice'] = [
                 'type' => 'error',
@@ -230,7 +233,7 @@ class ForumController extends Controller
             exit;
         }
 
-        $result = ForumComment::report($commentId, $userId, $reasons[$submittedReason]);
+        $result = ForumReport::reportComment($commentId, $userId, $reasons[$submittedReason]);
         $notices = [
             'reported' => ['success', 'Denúncia enviada para análise.'],
             'duplicate' => ['warning', 'Você já denunciou esta resposta.'],
@@ -245,6 +248,40 @@ class ForumController extends Controller
         [$type, $message] = $notices[$result];
         $_SESSION['forum_notice'] = ['type' => $type, 'message' => $message];
         header('Location: ' . url('forum/topic/' . $topicId . '#comentario-' . $commentId));
+        exit;
+    }
+
+    public function reportTopic(string $id = ''): void
+    {
+        $userId = $this->requireAuthenticatedPost();
+        $topicId = $this->parseId($id);
+        $submittedReason = $_POST['motivo'] ?? null;
+        $reasons = ForumReport::reportReasons();
+
+        if (!is_string($submittedReason) || !array_key_exists($submittedReason, $reasons)) {
+            $_SESSION['forum_notice'] = [
+                'type' => 'error',
+                'message' => 'Selecione um motivo válido para a denúncia.',
+            ];
+            header('Location: ' . url('forum/topic/' . $topicId));
+            exit;
+        }
+
+        $result = ForumReport::reportTopic($topicId, $userId, $reasons[$submittedReason]);
+        $notices = [
+            'reported' => ['success', 'Denúncia enviada para análise.'],
+            'duplicate' => ['warning', 'Você já denunciou este tópico.'],
+            'own' => ['error', 'Não é possível denunciar seu próprio tópico.'],
+        ];
+
+        if ($result === 'missing') {
+            http_response_code(404);
+            exit('Tópico não encontrado');
+        }
+
+        [$type, $message] = $notices[$result];
+        $_SESSION['forum_notice'] = ['type' => $type, 'message' => $message];
+        header('Location: ' . url('forum/topic/' . $topicId));
         exit;
     }
 
@@ -473,7 +510,7 @@ class ForumController extends Controller
             'notice' => $_SESSION['forum_notice'] ?? null,
             'commentErrors' => [],
             'oldComment' => '',
-            'reportReasons' => ForumComment::reportReasons(),
+            'reportReasons' => ForumReport::reportReasons(),
         ], $formData));
         unset($_SESSION['forum_notice']);
     }

@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Models\ForumReport;
+
+class AdminController extends Controller
+{
+    public function reports(): void
+    {
+        $this->requireAdmin();
+        $submittedStatus = $_GET['status'] ?? 'aberta';
+        $statuses = ForumReport::statuses();
+        $status = is_string($submittedStatus)
+            && ($submittedStatus === 'todas' || array_key_exists($submittedStatus, $statuses))
+                ? $submittedStatus
+                : 'aberta';
+
+        $this->render('admin/reports', [
+            'title' => 'Denúncias',
+            'isAdminPage' => true,
+            'reports' => ForumReport::inbox($status),
+            'reportStatuses' => $statuses,
+            'selectedStatus' => $status,
+            'notice' => $_SESSION['admin_notice'] ?? null,
+        ]);
+        unset($_SESSION['admin_notice']);
+    }
+
+    public function updateReportStatus(string $id = ''): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido');
+        }
+
+        $this->requireAdmin();
+        $this->checkCsrf();
+        $reportId = filter_var(
+            $id,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+        if ($reportId === false) {
+            http_response_code(404);
+            exit('Denúncia não encontrada');
+        }
+
+        $submittedStatus = $_POST['status'] ?? '';
+        $statuses = ForumReport::statuses();
+        if (!is_string($submittedStatus) || !array_key_exists($submittedStatus, $statuses)) {
+            http_response_code(422);
+            exit('Status inválido');
+        }
+
+        if (!ForumReport::updateStatus((int) $reportId, $submittedStatus)) {
+            http_response_code(404);
+            exit('Denúncia não encontrada');
+        }
+
+        $submittedFilter = $_POST['filtro'] ?? 'aberta';
+        $filter = is_string($submittedFilter)
+            && ($submittedFilter === 'todas' || array_key_exists($submittedFilter, $statuses))
+                ? $submittedFilter
+                : 'aberta';
+        $_SESSION['admin_notice'] = [
+            'type' => 'success',
+            'message' => 'Status da denúncia atualizado.',
+        ];
+        header('Location: ' . url('admin/reports?status=' . rawurlencode($filter)));
+        exit;
+    }
+}
