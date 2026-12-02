@@ -5,8 +5,10 @@ namespace App\Controllers;
 use App\Models\ForumReport;
 use App\Models\User;
 
+/** Apresenta e processa a caixa de denúncias para a equipe de moderação. */
 class AdminController extends Controller
 {
+    /** Lista denúncias por status e informa se o usuário pode excluir perfis. */
     public function reports(): void
     {
         $viewerId = $this->requireModeratorOrAdmin();
@@ -30,6 +32,7 @@ class AdminController extends Controller
         unset($_SESSION['admin_notice']);
     }
 
+    /** Atualiza o status de uma denúncia e preserva o filtro atual da caixa. */
     public function updateReportStatus(string $id = ''): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -74,6 +77,7 @@ class AdminController extends Controller
         exit;
     }
 
+    /** Remove o comentário denunciado e registra a denúncia como analisada. */
     public function removeReportedComment(string $id = ''): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -112,6 +116,7 @@ class AdminController extends Controller
         exit;
     }
 
+    /** Remove o tópico denunciado com suas respostas e registra a análise. */
     public function removeReportedTopic(string $id = ''): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -150,6 +155,7 @@ class AdminController extends Controller
         exit;
     }
 
+    /** Apaga da caixa somente denúncias que já foram analisadas. */
     public function clearAnalyzed(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -170,6 +176,7 @@ class AdminController extends Controller
         exit;
     }
 
+    /** Autoriza exclusivamente administradores a excluir o perfil denunciado. */
     public function removeReportedProfile(string $id = ''): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

@@ -1,6 +1,8 @@
 <?php
+/** Calcula a quantidade para o cabeçalho antes de renderizar a lista do feed. */
 $totalNoticias = isset($noticias) && is_array($noticias) ? count($noticias) : 0;
 ?>
+<!-- Feed externo de notícias, com estados de conteúdo disponível e vazio. -->
 <section class="noticias-container" aria-labelledby="noticias-titulo">
     <header class="noticias-hero">
         <div class="noticias-hero-copy">

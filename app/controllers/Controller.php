@@ -4,8 +4,12 @@ namespace App\Controllers;
 
 use App\Models\User;
 
+/**
+ * Base comum dos controllers: sessão, autenticação, CSRF e renderização das views.
+ */
 abstract class Controller
 {
+    /** Inicia uma sessão com atributos de cookie seguros, sem reiniciar sessões existentes. */
     protected function startSession(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
@@ -18,6 +22,7 @@ abstract class Controller
         }
     }
 
+    /** Redireciona visitantes não autenticados e devolve o ID do usuário conectado. */
     protected function requireAuthentication(): int
     {
         $this->startSession();
@@ -30,6 +35,7 @@ abstract class Controller
         return (int) $_SESSION['user_id'];
     }
 
+    /** Exige uma conta administradora antes de permitir operações exclusivas de administração. */
     protected function requireAdmin(): int
     {
         $userId = $this->requireAuthentication();
@@ -43,6 +49,7 @@ abstract class Controller
         return $userId;
     }
 
+    /** Permite acesso a recursos compartilhados entre moderadores e administradores. */
     protected function requireModeratorOrAdmin(): int
     {
         $userId = $this->requireAuthentication();
@@ -56,6 +63,7 @@ abstract class Controller
         return $userId;
     }
 
+    /** Cria um token CSRF por sessão ou recupera o token já existente. */
     protected function csrfToken(): string
     {
         $this->startSession();
@@ -63,6 +71,7 @@ abstract class Controller
         return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
     }
 
+    /** Valida o token CSRF enviado em uma requisição antes de processar alterações. */
     protected function checkCsrf(): void
     {
         $this->startSession();
@@ -78,6 +87,7 @@ abstract class Controller
         }
     }
 
+    /** Renderiza a view solicitada dentro do layout principal e fornece dados comuns. */
     protected function render(string $view, array $data = []): void
     {
         $this->startSession();

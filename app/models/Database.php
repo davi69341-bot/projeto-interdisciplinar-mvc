@@ -4,10 +4,12 @@ namespace App\Models;
 
 use PDO;
 
+/** Mantém e configura a conexão PDO reutilizada pela camada de modelos. */
 class Database
 {
     private static ?PDO $pdo = null;
 
+    /** Abre a conexão MySQL usando variáveis de ambiente ou o arquivo de configuração local. */
     public static function connect(): PDO
     {
         $db = require __DIR__ . '/../../config/database.php';

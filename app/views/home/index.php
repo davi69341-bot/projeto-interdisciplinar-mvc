@@ -1,3 +1,4 @@
+<!-- Página inicial com apresentação do projeto, fórum, apoio, valores e perguntas frequentes. -->
 <div class="home-page">
     <section class="home-hero" aria-labelledby="home-title">
         <div class="home-hero-copy">

@@ -1,5 +1,6 @@
 <?php if ($chatContact): ?>
     <?php
+    /** A imagem de fallback mantém o cabeçalho visível quando o contato não envia foto. */
     $activeChatAvatar = userImageAsset(
         $chatContact['profile_photo'] ?? null,
         'img/profile-avatar.svg'

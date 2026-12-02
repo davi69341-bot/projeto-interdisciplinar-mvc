@@ -1,4 +1,5 @@
 <?php
+/** Frases de acolhimento e total de mensagens não lidas para os componentes da comunidade. */
 $communityNotes = [
     'Um novo rosto, uma nova possibilidade de conexão.',
     'Cada pessoa chega com seu próprio tempo e sua própria história.',
@@ -39,6 +40,7 @@ $chatUnreadCount = array_sum(array_map(
         </div>
     </section>
 
+    <!-- Chat com contatos, contadores de não lidas e carregamento de conversa selecionada. -->
     <section class="community-chat-widget" id="community-chat" aria-label="Bate-papo da comunidade">
         <div class="community-chat-panel" id="community-chat-panel">
             <button class="community-chat-launcher" id="community-chat-toggle"
@@ -118,6 +120,7 @@ $chatUnreadCount = array_sum(array_map(
         </div>
     </section>
 
+    <!-- Diretório pesquisável; cada cartão permite abrir, contatar ou denunciar outro perfil. -->
     <section class="community-discovery" aria-labelledby="discover-title">
         <header class="community-section-heading">
             <div>

@@ -5,8 +5,10 @@ namespace App\Controllers;
 use App\Models\ForumTopic;
 use App\Models\User;
 
+/** Pesquisa conteúdo público e, para usuários conectados, perfis da comunidade. */
 class SearchController extends Controller
 {
+    /** Normaliza a busca e carrega os resultados disponíveis para o visitante. */
     public function index(): void
     {
         $this->startSession();

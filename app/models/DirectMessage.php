@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+/** Consultas e gravações de conversas privadas entre membros da comunidade. */
 class DirectMessage
 {
+    /** Lista contatos visíveis, última mensagem e quantidade de mensagens não lidas. */
     public static function contacts(int $userId): array
     {
         $stmt = Database::connect()->prepare(
@@ -52,6 +54,7 @@ class DirectMessage
         return $stmt->fetchAll();
     }
 
+    /** Retorna as mensagens mais recentes entre duas pessoas em ordem cronológica. */
     public static function between(int $userId, int $contactId): array
     {
         $stmt = Database::connect()->prepare(
@@ -74,6 +77,7 @@ class DirectMessage
         return $stmt->fetchAll();
     }
 
+    /** Marca como lidas as mensagens recebidas do contato selecionado. */
     public static function markAsRead(int $userId, int $contactId): void
     {
         $stmt = Database::connect()->prepare(
@@ -84,6 +88,7 @@ class DirectMessage
         $stmt->execute([$contactId, $userId]);
     }
 
+    /** Grava uma mensagem somente se o destinatário continuar visível e for outra conta. */
     public static function create(int $senderId, int $recipientId, string $body): bool
     {
         $stmt = Database::connect()->prepare(

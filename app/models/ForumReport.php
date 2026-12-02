@@ -4,8 +4,10 @@ namespace App\Models;
 
 use PDOException;
 
+/** Registra denúncias e oferece consultas e ações para a caixa de moderação. */
 class ForumReport
 {
+    /** Opções de status aceitas no banco e exibidas nos filtros. */
     public static function statuses(): array
     {
         return [
@@ -15,6 +17,7 @@ class ForumReport
         ];
     }
 
+    /** Motivos padronizados disponíveis nos formulários de denúncia. */
     public static function reportReasons(): array
     {
         return [
@@ -26,6 +29,7 @@ class ForumReport
         ];
     }
 
+    /** Valida existência e autoria antes de registrar denúncia de comentário. */
     public static function reportComment(int $commentId, int $userId, string $reason): string
     {
         $stmt = Database::connect()->prepare(
@@ -46,6 +50,7 @@ class ForumReport
         return self::create($userId, $reason, $commentId, null, null);
     }
 
+    /** Valida existência e autoria antes de registrar denúncia de tópico. */
     public static function reportTopic(int $topicId, int $userId, string $reason): string
     {
         $stmt = Database::connect()->prepare(
@@ -66,6 +71,7 @@ class ForumReport
         return self::create($userId, $reason, null, $topicId, null);
     }
 
+    /** Registra denúncia de perfil somente se o alvo estiver visível e não for o autor. */
     public static function reportProfile(int $profileId, int $userId, string $reason): string
     {
         $stmt = Database::connect()->prepare(
@@ -86,6 +92,7 @@ class ForumReport
         return self::create($userId, $reason, null, null, $profileId);
     }
 
+    /** Devolve o ID do perfil alvo ou null quando a denúncia não aponta para um perfil. */
     public static function reportedProfileId(int $reportId): ?int
     {
         $stmt = Database::connect()->prepare(
@@ -101,6 +108,7 @@ class ForumReport
             : (int) $profileId;
     }
 
+    /** Lista denúncias com dados do alvo, autor, situação e filtro de status. */
     public static function inbox(string $status): array
     {
         $sql =
@@ -175,6 +183,7 @@ class ForumReport
         return $stmt->fetchAll();
     }
 
+    /** Atualiza um status permitido e diferencia registro inexistente de valor inalterado. */
     public static function updateStatus(int $reportId, string $status): bool
     {
         if (!array_key_exists($status, self::statuses())) {
@@ -197,6 +206,7 @@ class ForumReport
         return (bool) $exists->fetchColumn();
     }
 
+    /** Apaga da caixa todas as denúncias que já foram analisadas. */
     public static function clearAnalyzed(): int
     {
         $stmt = Database::connect()->prepare(
@@ -207,6 +217,7 @@ class ForumReport
         return $stmt->rowCount();
     }
 
+    /** Remove logicamente o comentário denunciado e marca a denúncia como analisada. */
     public static function removeReportedComment(int $reportId): bool
     {
         $pdo = Database::connect();
@@ -259,6 +270,7 @@ class ForumReport
         }
     }
 
+    /** Remove logicamente tópico e respostas e registra a análise de forma transacional. */
     public static function removeReportedTopic(int $reportId): bool
     {
         $pdo = Database::connect();
@@ -318,6 +330,7 @@ class ForumReport
         }
     }
 
+    /** Persiste uma denúncia e converte a restrição de duplicidade em resultado explícito. */
     private static function create(
         int $userId,
         string $reason,

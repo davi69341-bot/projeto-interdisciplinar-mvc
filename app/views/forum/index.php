@@ -1,3 +1,4 @@
+<!-- Página do fórum: filtros, listagem paginada, formulário de tópico e orientações. -->
 <div class="forum-page">
     <section class="forum-hero" aria-labelledby="forum-title">
         <div class="forum-hero-copy">
@@ -23,6 +24,7 @@
         </div>
     </section>
 
+    <!-- Categorias e cartões de tópicos formam a área principal de navegação do fórum. -->
     <div class="forum-content-grid">
         <section class="forum-topics" aria-labelledby="topics-title">
             <header class="forum-section-heading">
@@ -33,6 +35,7 @@
                 <span class="forum-topic-count"><?= $totalTopics ?> <?= $totalTopics === 1 ? 'tópico' : 'tópicos' ?></span>
             </header>
 
+            <!-- Os links aplicam um filtro navegável sem depender de JavaScript. -->
             <nav class="forum-category-filters" aria-label="Filtrar tópicos por tema">
                 <a class="forum-category-filter<?= $selectedCategorySlug === '' ? ' is-active' : '' ?>"
                     href="<?= url('forum/index') ?>"<?= $selectedCategorySlug === '' ? ' aria-current="page"' : '' ?>>
@@ -49,6 +52,7 @@
             </nav>
         </section>
 
+        <!-- O botão progressivo usa AJAX quando possível e mantém um link de próxima página como fallback. -->
         <section class="forum-topic-results<?= $hasMoreTopics ? ' forum-topic-results--has-more' : '' ?>"
             aria-label="Conversas da comunidade">
             <div class="forum-topic-list" id="forum-topic-list">
@@ -129,6 +133,7 @@
         </a>
     </div>
 
+    <!-- Publicação autenticada e orientações de segurança para iniciar uma conversa. -->
     <div class="forum-compose-grid">
         <section class="forum-comment-compose forum-topic-compose" id="novo-topico" aria-labelledby="new-topic-title">
             <p class="forum-eyebrow">Sua voz importa</p>
@@ -240,6 +245,7 @@
         </aside>
     </div>
 
+    <!-- Cartões de inspiração são preenchidos pelo controller e apresentados como citações. -->
     <section class="forum-inspiration-section" aria-labelledby="forum-inspiration-title">
         <header class="forum-inspiration-heading">
             <div>

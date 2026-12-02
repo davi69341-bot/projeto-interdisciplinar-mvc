@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+/** Consultas e operações sobre respostas, curtidas e autoria de comentários. */
 class ForumComment
 {
+    /** Lista respostas ativas e sinaliza curtidas e denúncias do visitante atual. */
     public static function all(int $topicId, int $viewerId = 0): array
     {
         $stmt = Database::connect()->prepare(
@@ -37,6 +39,7 @@ class ForumComment
         return $stmt->fetchAll();
     }
 
+    /** Insere uma resposta e devolve o identificador gerado pelo banco. */
     public static function create(int $topicId, int $userId, string $body): int
     {
         $pdo = Database::connect();
@@ -48,6 +51,7 @@ class ForumComment
         return (int) $pdo->lastInsertId();
     }
 
+    /** Localiza o tópico de uma resposta que ainda esteja ativa. */
     public static function topicId(int $commentId): ?int
     {
         $stmt = Database::connect()->prepare(
@@ -61,6 +65,7 @@ class ForumComment
         return $topicId === false ? null : (int) $topicId;
     }
 
+    /** Marca como removida uma resposta ativa pertencente ao usuário. */
     public static function deleteOwned(int $commentId, int $userId): ?int
     {
         $pdo = Database::connect();
@@ -86,6 +91,7 @@ class ForumComment
         return $delete->rowCount() > 0 ? (int) $topicId : null;
     }
 
+    /** Adiciona ou remove o ID do usuário na lista JSON de curtidas da resposta. */
     public static function toggleLike(int $commentId, int $userId): ?bool
     {
         $pdo = Database::connect();
@@ -127,6 +133,7 @@ class ForumComment
         return (bool) $liked->fetchColumn();
     }
 
+    /** Retira de todas as respostas as curtidas deixadas por uma conta excluída. */
     public static function removeLikesByUser(int $userId): void
     {
         $pdo = Database::connect();

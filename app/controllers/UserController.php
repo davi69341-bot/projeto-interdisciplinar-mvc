@@ -9,14 +9,17 @@ use App\Models\ForumReport;
 use App\Models\User;
 use App\Validators\UserValidator;
 
+/** Gerencia perfis, diretório comunitário, mensagens privadas e denúncias de perfil. */
 class UserController extends Controller
 {
+    /** Rótulos legíveis das permissões mostradas nos perfis. */
     private const ROLE_LABELS = [
         'usuaria' => 'Membro da comunidade',
         'moderador' => 'Moderação',
         'admin' => 'Administração',
     ];
 
+    /** Exibe os dados do perfil da pessoa autenticada. */
     public function profile(): void
     {
         $this->requireAuthentication();
@@ -37,6 +40,7 @@ class UserController extends Controller
         ]);
     }
 
+    /** Lista membros e, quando solicitado, prepara a conversa selecionada. */
     public function index(): void
     {
         $viewerId = $this->requireAuthentication();
@@ -81,6 +85,7 @@ class UserController extends Controller
         unset($_SESSION['community_chat_notice']);
     }
 
+    /** Retorna em JSON a conversa escolhida e atualiza seu contador de não lidas. */
     public function conversation(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -138,6 +143,7 @@ class UserController extends Controller
         ]);
     }
 
+    /** Valida o destinatário e registra uma mensagem privada enviada pelo usuário. */
     public function sendMessage(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -187,6 +193,7 @@ class UserController extends Controller
         exit;
     }
 
+    /** Exibe um perfil visível ou um perfil oculto ao próprio usuário/administrador. */
     public function show(string $id = ''): void
     {
         $viewerId = $this->requireAuthentication();
@@ -218,6 +225,7 @@ class UserController extends Controller
         unset($_SESSION['community_report_notice']);
     }
 
+    /** Registra uma denúncia contra um perfil visível na comunidade. */
     public function reportProfile(string $id = ''): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -264,6 +272,7 @@ class UserController extends Controller
         exit;
     }
 
+    /** Exibe o formulário de criação de conta. */
     public function create(): void
     {
         $this->render('users/form', [
@@ -274,6 +283,7 @@ class UserController extends Controller
         ]);
     }
 
+    /** Valida os dados de cadastro, protege a senha e cria a nova conta. */
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -313,6 +323,7 @@ class UserController extends Controller
         exit;
     }
 
+    /** Exibe o formulário de edição após autorizar o usuário solicitante. */
     public function edit(string $id = ''): void
     {
         $actorId = $this->requireAuthentication();
@@ -335,6 +346,7 @@ class UserController extends Controller
         ]);
     }
 
+    /** Valida e salva dados do perfil e imagens opcionais enviadas pelo formulário. */
     public function update(string $id = ''): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -440,6 +452,7 @@ class UserController extends Controller
         exit;
     }
 
+    /** Exclui uma conta autorizada, seus arquivos de perfil e ajusta a sessão ou retorno. */
     public function destroy(string $id = ''): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -512,6 +525,7 @@ class UserController extends Controller
         exit;
     }
 
+    /** Valida o identificador de usuário recebido pela rota. */
     private function parseUserId(string $id): int
     {
         $userId = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -523,6 +537,7 @@ class UserController extends Controller
         return $userId;
     }
 
+    /** Renderiza o fragmento HTML de uma conversa para a resposta assíncrona. */
     private function renderChatConversation(int $viewerId, ?array $chatContact, array $chatMessages): string
     {
         $csrf = $this->csrfToken();
@@ -537,6 +552,7 @@ class UserController extends Controller
         return $html;
     }
 
+    /** Envia uma resposta JSON da API de conversas sem permitir cache. */
     private function respondChatJson(array $payload, int $status = 200): void
     {
         http_response_code($status);
@@ -554,6 +570,7 @@ class UserController extends Controller
         echo $json;
     }
 
+    /** Interrompe a operação quando o solicitante não pode gerenciar o perfil indicado. */
     private function authorizeProfileManagement(int $actorId, int $targetId): void
     {
         if (!User::canManageProfile($actorId, $targetId)) {
@@ -562,7 +579,7 @@ class UserController extends Controller
         }
     }
 
-    // Lê e normaliza os campos do formulário
+    /** Lê e normaliza os campos comuns enviados pelos formulários de perfil. */
     private function userInput(): array
     {
         $submittedFrame = $_POST['profile_frame'] ?? 'classica';
@@ -581,6 +598,7 @@ class UserController extends Controller
         ];
     }
 
+    /** Acrescenta credenciais aos campos comuns usados durante o cadastro. */
     private function registrationInput(): array
     {
         return $this->userInput() + [
@@ -589,6 +607,7 @@ class UserController extends Controller
         ];
     }
 
+    /** Aplica regras de perfil e requisitos de senha antes de criar a conta. */
     private function validateRegistration(array $input): array
     {
         $errors = $this->validateUser($input);
@@ -607,7 +626,7 @@ class UserController extends Controller
         return $errors;
     }
 
-    // Regras do validador + regras que dependem do banco
+    /** Combina validações de formato com a verificação de e-mail já cadastrado. */
     private function validateUser(array $input, ?int $ignoreId = null): array
     {
         $errors = (new UserValidator())->validate($input);
@@ -619,6 +638,7 @@ class UserController extends Controller
         return $errors;
     }
 
+    /** Verifica erro de envio, tamanho e tipo real de uma imagem recebida. */
     private function validateImageUpload(string $field, string $label, int $maxBytes): ?string
     {
         if (!isset($_FILES[$field])) {
@@ -676,6 +696,7 @@ class UserController extends Controller
         return null;
     }
 
+    /** Move uma imagem validada para a pasta pública e devolve seu caminho relativo. */
     private function storeImageUpload(string $field): ?string
     {
         if (!isset($_FILES[$field]) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) {
@@ -711,6 +732,7 @@ class UserController extends Controller
         return 'uploads/profiles/' . $filename;
     }
 
+    /** Remove apenas arquivos armazenados dentro da pasta de imagens de perfil. */
     private function removeStoredImage(?string $relativePath): void
     {
         if ($relativePath === null || strpos($relativePath, 'uploads/profiles/') !== 0) {

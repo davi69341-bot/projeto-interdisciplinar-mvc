@@ -1,8 +1,10 @@
 <?php
+/** Prepara imagens e descrição do perfil público sem expor campos privados. */
 $profilePhoto = userImageAsset($user['profile_photo'] ?? null, 'img/profile-avatar.svg');
 $bannerPhoto = userImageAsset($user['banner_photo'] ?? null, 'img/site/perfil-conversa.jpg');
 $description = trim((string) ($user['description'] ?? ''));
 ?>
+<!-- Perfil da comunidade com controles de gestão e formulário de denúncia quando aplicável. -->
 <div class="community-profile-page">
     <a class="community-profile-back" href="<?= url('user/index') ?>">
         <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar à comunidade

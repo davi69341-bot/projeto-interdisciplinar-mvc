@@ -1,9 +1,13 @@
 <?php
 namespace App\Validators;
 
+/** Valida formato e tamanho dos campos básicos de uma conta. */
 class UserValidator
 {
-    /** @return array<string,string> campo => mensagem de erro */
+    /**
+     * Valida os campos básicos e retorna erros indexados pelo nome do campo.
+     * @return array<string,string> Mensagens de erro indexadas pelo campo.
+     */
     public function validate(array $input): array
     {
         $errors = [];

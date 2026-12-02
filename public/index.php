@@ -1,10 +1,11 @@
 <?php
 declare(strict_types=1);
-// 0) Caminho base: '/projeto_mvc' em subpasta, '' em VirtualHost
+// Ponto de entrada MVC: calcula URLs, carrega classes e despacha a rota solicitada.
+// Calcula o prefixo público para funcionar tanto em subpastas quanto em VirtualHost.
 $base = dirname(dirname($_SERVER['SCRIPT_NAME']));
 define('BASE_URL', rtrim(str_replace('\\', '/', $base), '/'));
 
-// 1) Autoload
+// Carrega automaticamente classes App\... a partir da pasta app/.
 spl_autoload_register(function (string $class) {
     $file = __DIR__ . '/../app/'
         . str_replace(['App\\', '\\'], ['', '/'], $class) . '.php';
@@ -14,13 +15,13 @@ spl_autoload_register(function (string $class) {
 
 require __DIR__ . '/../app/helpers.php';
 
-// 2) Interpretação da URL
+// Interpreta controller, método e parâmetros da URL reescrita.
 $url = explode('/', trim(($_GET['url'] ?? '') ?: 'home/index', '/'));
 $controller = 'App\\Controllers\\' . ucfirst($url[0]) . 'Controller';
 $method = $url[1] ?? 'index';
 $params = array_slice($url, 2);
 
-// 3) Validação e despacho
+// Recusa rotas inexistentes antes de chamar o método do controller.
 if (!class_exists($controller) || !method_exists($controller, $method)) {
     http_response_code(404);
     exit("Página não encontrada");

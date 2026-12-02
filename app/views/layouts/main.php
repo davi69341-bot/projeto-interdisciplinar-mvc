@@ -1,4 +1,5 @@
 <?php
+/** Define variações do layout e dados compartilhados antes de montar a página. */
 $isHome = ($title ?? '') === 'entrenós';
 $isSignup = !empty($isSignup);
 $isLogin = !empty($isLogin);
@@ -64,6 +65,7 @@ $ornamentTheme = $isHome ? 'home'
 <body class="<?= $isProfile ? 'profile-body' : ($usesHomeTheme ? 'home-body' : ($isForum ? 'forum-body' : ($isCommunity ? 'community-body' : 'bg-light'))) ?><?= $isSignup ? ' signup-body' : '' ?><?= $isLogin ? ' login-body' : '' ?>">
     <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
+    <!-- Cabeçalho global com busca e ações diferentes para pessoas autenticadas. -->
     <nav class="navbar site-header home-navbar navbar-light">
         <div class="home-navbar-container site-header-inner">
             <div class="site-brand-group">
@@ -109,6 +111,7 @@ $ornamentTheme = $isHome ? 'home'
         </div>
     </nav>
 
+    <!-- Menu lateral compartilha rotas do site e mostra denúncias apenas a moderação/admin. -->
     <div class="offcanvas offcanvas-start site-dashboard" tabindex="-1" id="site-dashboard"
         aria-labelledby="site-dashboard-title">
         <div class="site-dashboard-header">
@@ -195,6 +198,7 @@ $ornamentTheme = $isHome ? 'home'
         </div>
     </div>
 
+    <!-- A classe principal adapta a largura e o tema à view renderizada. -->
     <main id="conteudo-principal" class="<?= $isAbout ? 'about-main' : ($isProfile ? 'profile-main' : ($isCommunity ? 'community-main' : ($isHome ? 'home-main' : ($isCentral ? 'central-main' : ($isNoticias ? 'noticias-main' : ($isSignup ? 'home-main signup-main' : ($isLogin ? 'login-main' : ($isForum ? 'forum-main' : ($isSettings ? 'settings-main' : 'container py-4'))))))))) ?>">
         <?php if (!$isProfile): ?>
             <div class="site-page-ornaments site-page-ornaments--<?= e($ornamentTheme) ?>" aria-hidden="true">
@@ -210,6 +214,7 @@ $ornamentTheme = $isHome ? 'home'
         <?= $content ?>
     </main>
 
+    <!-- Rodapé global reúne navegação, canais de apoio e aviso de uso do site. -->
     <footer class="home-footer">
         <div class="footer-main">
             <div class="footer-about">

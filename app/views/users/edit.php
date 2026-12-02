@@ -1,4 +1,5 @@
 <?php
+/** Prepara imagens e opções visuais do perfil com valores padrão para campos ausentes. */
 $profilePhoto = userImageAsset($user['profile_photo'] ?? null, 'img/profile-avatar.svg');
 $bannerPhoto = userImageAsset($user['banner_photo'] ?? null, 'img/site/perfil-conversa.jpg');
 $profileFrame = $old['profile_frame'] ?? $user['profile_frame'] ?? 'classica';
@@ -10,6 +11,7 @@ $frameOptions = [
     'lavanda' => 'Lavanda',
 ];
 ?>
+<!-- Formulário de edição do perfil, incluindo imagens, moldura e dados pessoais. -->
 <section class="profile-edit-page" aria-labelledby="profile-edit-title">
     <header class="profile-edit-heading">
         <a class="profile-edit-back"

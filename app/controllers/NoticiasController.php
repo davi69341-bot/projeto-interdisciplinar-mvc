@@ -5,8 +5,10 @@ namespace App\Controllers;
 use App\Models\NoticiaService;
 use RuntimeException;
 
+/** Obtém notícias externas e prepara a página mesmo quando o feed está indisponível. */
 class NoticiasController extends Controller
 {
+    /** Carrega o feed RSS e renderiza resultados ou uma mensagem de indisponibilidade. */
     public function index(): void
     {
         try {

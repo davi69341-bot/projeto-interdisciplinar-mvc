@@ -1,3 +1,4 @@
+<!-- Detalhes do tópico, ações de autoria/denúncia e respostas com seus formulários. -->
 <div class="forum-page forum-topic-page">
     <div class="forum-topic-breadcrumb">
         <a href="<?= url('forum/index') ?>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar aos tópicos</a>
@@ -21,6 +22,7 @@
             </time>
         </div>
         <div class="forum-topic-detail-body"><?= nl2br(e($topic['body'])) ?></div>
+        <!-- Denunciar é reservado a outros usuários; excluir fica disponível ao autor. -->
         <?php if ($isAuthenticated && (int) $topic['author_id'] !== $viewerId): ?>
             <?php if (!empty($topic['reported_by_me'])): ?>
                 <span class="forum-comment-reported forum-topic-report-status">
@@ -77,6 +79,7 @@
         </a>
     </div>
 
+    <!-- Respostas expõem curtidas, denúncia ou exclusão conforme a identidade do visitante. -->
     <section class="forum-comments" id="respostas" aria-labelledby="replies-title">
         <header class="forum-comments-heading">
             <div>
@@ -170,6 +173,7 @@
                 <?php endif; ?>
             </div>
 
+            <!-- O formulário de resposta é substituído por instruções de login para visitantes. -->
             <aside class="forum-comment-compose" id="responder" tabindex="-1"
                 aria-labelledby="reply-compose-title">
                 <p class="forum-eyebrow">Sua voz importa</p>

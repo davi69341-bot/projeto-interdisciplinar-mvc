@@ -1,4 +1,5 @@
 <?php
+/** Cartão reutilizável de tópico; participação anônima não revela iniciais do autor. */
 $authorInitial = empty($topic['anonymous'])
     ? mb_strtoupper(mb_substr(trim((string) $topic['author_name']), 0, 1, 'UTF-8'), 'UTF-8')
     : '';

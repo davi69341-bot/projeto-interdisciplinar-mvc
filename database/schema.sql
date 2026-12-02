@@ -1,9 +1,11 @@
+-- Banco principal da aplicação, com suporte a caracteres Unicode.
 CREATE DATABASE IF NOT EXISTS meu_mvc
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_general_ci;
 
 USE meu_mvc;
 
+-- Contas, papéis, dados do perfil e preferências de visibilidade comunitária.
 CREATE TABLE IF NOT EXISTS usuario (
     id_usuario INT NOT NULL AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -23,6 +25,7 @@ CREATE TABLE IF NOT EXISTS usuario (
         CHECK (perfil IN ('usuaria', 'moderador', 'admin'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Mensagens privadas; lida_em nulo indica que a mensagem ainda não foi lida.
 CREATE TABLE IF NOT EXISTS mensagem_privada (
     id_mensagem INT NOT NULL AUTO_INCREMENT,
     id_remetente INT NOT NULL,
@@ -41,6 +44,7 @@ CREATE TABLE IF NOT EXISTS mensagem_privada (
         ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Temas usados para organizar os tópicos do fórum.
 CREATE TABLE IF NOT EXISTS categoria (
     id_categoria INT NOT NULL AUTO_INCREMENT,
     nome VARCHAR(80) NOT NULL,
@@ -52,6 +56,7 @@ CREATE TABLE IF NOT EXISTS categoria (
     UNIQUE KEY uq_categoria_slug (slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Publicações do fórum; status permite ocultar ou remover sem apagar o registro.
 CREATE TABLE IF NOT EXISTS publicacao (
     id_publicacao INT NOT NULL AUTO_INCREMENT,
     titulo VARCHAR(150) NOT NULL,
@@ -75,6 +80,7 @@ CREATE TABLE IF NOT EXISTS publicacao (
         CHECK (status IN ('ativa', 'oculta', 'removida'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Respostas do fórum; curtidos_por guarda IDs de usuários em um array JSON.
 CREATE TABLE IF NOT EXISTS comentario (
     id_comentario INT NOT NULL AUTO_INCREMENT,
     id_publicacao INT NOT NULL,
@@ -97,6 +103,7 @@ CREATE TABLE IF NOT EXISTS comentario (
         CHECK (status IN ('ativo', 'oculto', 'removido'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Denúncias podem apontar a um único comentário, tópico ou perfil.
 CREATE TABLE IF NOT EXISTS denuncia (
     id_denuncia INT NOT NULL AUTO_INCREMENT,
     motivo VARCHAR(255) NOT NULL,
@@ -135,6 +142,7 @@ CREATE TABLE IF NOT EXISTS denuncia (
         CHECK (status IN ('aberta', 'analisada', 'arquivada'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- Categorias iniciais exibidas nos filtros e formulários do fórum.
 INSERT INTO categoria (id_categoria, nome, descricao, slug, ativa) VALUES
     (1, 'Acolhimento e desabafo', 'Um espaço seguro para falar e ser ouvida.', 'acolhimento', 1),
     (2, 'Direitos e leis', 'Dúvidas sobre Lei Maria da Penha, medidas protetivas e denúncia.', 'direitos', 1),
@@ -177,6 +185,7 @@ ON DUPLICATE KEY UPDATE
     descricao_perfil = VALUES(descricao_perfil),
     visivel_comunidade = VALUES(visivel_comunidade);
 
+-- Tópicos de exemplo inseridos apenas quando ainda não existe o mesmo autor/título.
 INSERT INTO publicacao (titulo, texto, anonima, id_usuario, id_categoria)
 SELECT exemplo.titulo, exemplo.texto, exemplo.anonima, usuario.id_usuario, categoria.id_categoria
 FROM (
@@ -229,6 +238,7 @@ WHERE NOT EXISTS (
       AND existente.titulo = exemplo.titulo
 );
 
+-- Respostas de exemplo inseridas sem repetir o mesmo texto para o autor/tópico.
 INSERT INTO comentario (id_publicacao, texto, id_usuario)
 SELECT publicacao.id_publicacao, exemplo.texto, autor.id_usuario
 FROM (

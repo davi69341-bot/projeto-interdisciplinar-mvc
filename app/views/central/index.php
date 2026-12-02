@@ -1,3 +1,4 @@
+<!-- Central pública com canais oficiais, orientações sobre direitos e serviços de apoio. -->
 <div class="central-page">
     <section class="central-hero" aria-labelledby="central-title">
         <div class="central-hero-copy">

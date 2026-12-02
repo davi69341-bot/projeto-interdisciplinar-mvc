@@ -1,3 +1,4 @@
+<!-- Preferências locais de acessibilidade/tema e controle de privacidade da conta. -->
 <div class="settings-page" data-site-settings>
     <header class="settings-header">
         <p class="settings-eyebrow">Seu espaço, do seu jeito</p>

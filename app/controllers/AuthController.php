@@ -4,14 +4,17 @@ namespace App\Controllers;
 
 use App\Models\User;
 
+/** Gerencia a entrada e a saída de usuários da aplicação. */
 class AuthController extends Controller
 {
+    /** Encaminha a rota-base de autenticação para o formulário de login. */
     public function index(): void
     {
         header('Location: ' . url('auth/login'));
         exit;
     }
 
+    /** Exibe o login e, em POST, valida as credenciais e inicia a sessão do usuário. */
     public function login(): void
     {
         $this->startSession();
@@ -62,6 +65,7 @@ class AuthController extends Controller
         ]);
     }
 
+    /** Encerra a sessão por POST protegido por CSRF e remove o cookie correspondente. */
     public function logout(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

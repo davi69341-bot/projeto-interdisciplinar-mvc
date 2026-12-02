@@ -1,3 +1,4 @@
+# Encaminha as requisições da raiz do projeto para o diretório público.
 RewriteEngine On
 # Não reescreve o que já aponta para public/
 RewriteCond %{REQUEST_URI} !/public/

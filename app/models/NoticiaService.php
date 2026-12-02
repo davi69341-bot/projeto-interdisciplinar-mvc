@@ -6,11 +6,15 @@ use DateTimeImmutable;
 use RuntimeException;
 use SimpleXMLElement;
 
+/** Obtém e normaliza notícias recentes de um feed RSS externo. */
 class NoticiaService
 {
+    /** Endereço HTTPS do feed de notícias consultado pelo serviço. */
     private const FEED_URL = 'https://news.google.com/rss/search?q=viol%C3%AAncia+contra+mulheres+OR+feminic%C3%ADdio+OR+%22viol%C3%AAncia+dom%C3%A9stica%22&hl=pt-BR&gl=BR&ceid=BR:pt-419';
+    /** Limite de itens exibidos na página de notícias. */
     private const MAX_NEWS = 12;
 
+    /** Busca o RSS, valida os links e devolve itens prontos para a view. */
     public static function buscarNoticias(): array
     {
         $curl = curl_init(self::FEED_URL);

@@ -1,3 +1,4 @@
+<!-- Formulário de cadastro; erros e valores anteriores são exibidos junto aos campos. -->
 <section class="signup-page" aria-labelledby="signup-title">
     <div class="signup-intro">
         <div class="signup-intro-art" aria-hidden="true">

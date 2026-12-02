@@ -1,3 +1,4 @@
+<!-- Apresentação institucional do projeto, sua história e integrantes da equipe. -->
 <section class="about-page" aria-labelledby="about-title">
     <header class="about-hero">
         <div class="about-hero-copy">

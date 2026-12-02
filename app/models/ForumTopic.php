@@ -4,8 +4,10 @@ namespace App\Models;
 
 use PDO;
 
+/** Consultas e gravações de categorias e tópicos do fórum. */
 class ForumTopic
 {
+    /** Lista categorias ativas com contagem de tópicos ativos. */
     public static function categories(): array
     {
         return Database::connect()
@@ -27,6 +29,7 @@ class ForumTopic
             ->fetchAll();
     }
 
+    /** Confirma que a categoria existe e pode receber novas publicações. */
     public static function categoryIsActive(int $categoryId): bool
     {
         $stmt = Database::connect()->prepare(
@@ -37,16 +40,19 @@ class ForumTopic
         return (bool) $stmt->fetchColumn();
     }
 
+    /** Retorna tópicos ativos, opcionalmente filtrados por categoria. */
     public static function all(?string $categorySlug = null): array
     {
         return self::query($categorySlug);
     }
 
+    /** Retorna uma página de tópicos aplicando limites positivos à consulta. */
     public static function page(?string $categorySlug, int $limit, int $offset): array
     {
         return self::query($categorySlug, max(1, $limit), max(0, $offset));
     }
 
+    /** Executa a consulta comum da listagem, filtro de categoria e paginação. */
     private static function query(
         ?string $categorySlug,
         ?int $limit = null,
@@ -102,6 +108,7 @@ class ForumTopic
         return $stmt->fetchAll();
     }
 
+    /** Pesquisa títulos, textos e categorias entre tópicos ativos. */
     public static function search(string $query): array
     {
         $term = '%' . $query . '%';
@@ -130,6 +137,7 @@ class ForumTopic
         return $stmt->fetchAll();
     }
 
+    /** Busca um tópico ativo e inclui autoria, respostas e estado de denúncia do visitante. */
     public static function find(int $id, int $viewerId = 0): ?array
     {
         $stmt = Database::connect()->prepare(
@@ -172,6 +180,7 @@ class ForumTopic
         return $stmt->fetch() ?: null;
     }
 
+    /** Remove logicamente um tópico próprio e suas respostas dentro de uma transação. */
     public static function deleteOwned(int $topicId, int $userId): bool
     {
         $pdo = Database::connect();
@@ -207,6 +216,7 @@ class ForumTopic
         }
     }
 
+    /** Cria um tópico e devolve seu identificador. */
     public static function create(
         int $userId,
         int $categoryId,

@@ -4,8 +4,10 @@ namespace App\Controllers;
 
 use App\Models\User;
 
+/** Gerencia preferências da conta armazenadas no servidor, como visibilidade comunitária. */
 class SettingsController extends Controller
 {
+    /** Exibe as configurações e consome a mensagem de retorno da sessão. */
     public function index(): void
     {
         $this->startSession();
@@ -13,6 +15,7 @@ class SettingsController extends Controller
         unset($_SESSION['settings_notice']);
     }
 
+    /** Valida e salva a opção de aparecer ou não no diretório da comunidade. */
     public function visibility(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -47,6 +50,7 @@ class SettingsController extends Controller
         exit;
     }
 
+    /** Prepara os dados de conta necessários para renderizar as configurações. */
     private function renderSettings(?array $notice = null): void
     {
         $userId = (int) ($_SESSION['user_id'] ?? 0);

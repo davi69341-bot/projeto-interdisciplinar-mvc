@@ -1,6 +1,8 @@
+// Preferências de apresentação e acessibilidade persistidas neste navegador.
 var settingsStorageKey = "entrenos.site-preferences";
 var sitePreferencesStorageAvailable = true;
 
+// Valores padrão usados quando ainda não há preferências salvas ou legíveis.
 function defaultSitePreferences() {
   return {
     theme: "system",
@@ -13,6 +15,7 @@ function defaultSitePreferences() {
   };
 }
 
+// Lê, valida e completa os valores armazenados antes de usá-los na interface.
 function readSitePreferences() {
   var defaults = defaultSitePreferences();
   var stored;
@@ -66,6 +69,7 @@ function readSitePreferences() {
   };
 }
 
+// Aplica preferências como atributos no documento para o CSS e Bootstrap consumirem.
 function applySitePreferences(preferences) {
   var root = document.documentElement;
   var prefersDark =
@@ -89,6 +93,7 @@ function applySitePreferences(preferences) {
 var sitePreferences = readSitePreferences();
 applySitePreferences(sitePreferences);
 
+// Mantém o tema sincronizado com o sistema quando essa opção está selecionada.
 if (typeof window.matchMedia === "function") {
   var systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
   var updateSystemTheme = function () {
@@ -105,6 +110,7 @@ if (typeof window.matchMedia === "function") {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Prepara busca de contatos e abertura/fechamento do painel de conversa.
   var communityChatWidget = document.querySelector(".community-chat-widget");
   if (communityChatWidget && communityChatWidget.parentNode !== document.body) {
     document.body.appendChild(communityChatWidget);
@@ -210,6 +216,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Alterna conversas, controla mensagens não lidas e permite ajustar a largura do chat.
   var communityChatConversation = document.querySelector(
     ".community-chat-conversation"
   );
@@ -430,6 +437,7 @@ document.addEventListener("DOMContentLoaded", function () {
     communityChatMessages.scrollTop = communityChatMessages.scrollHeight;
   }
 
+  // Redimensiona o campo de composição de mensagem conforme o texto digitado.
   function resizeCommunityChatComposer(textarea) {
     textarea.style.height = "auto";
     var maxHeight = parseFloat(window.getComputedStyle(textarea).maxHeight);
@@ -448,6 +456,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // Sincroniza o botão de menu com o painel lateral e bloqueia a rolagem de fundo.
   var menuTriggers = document.querySelectorAll(".site-menu-trigger");
   var dashboardMenu = document.querySelector("#site-dashboard");
 
@@ -493,6 +502,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Inicializa os controles de acessibilidade e salva as alterações no navegador.
   var settingsPage = document.querySelector("[data-site-settings]");
   if (settingsPage) {
     var status = settingsPage.querySelector("[data-settings-status]");
@@ -572,6 +582,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Atualiza o indicador de rolagem e revela elementos conforme entram na tela.
   var progressBar = document.createElement("div");
   var progressFrame = false;
 
@@ -645,6 +656,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Faz links de orientação do fórum focarem e rolarem até o campo correspondente.
   document.addEventListener("click", function (event) {
     var link = event.target.closest(
       '.forum-safety-note a[href="#topico-anonimo"], ' +
@@ -678,6 +690,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // Carrega lotes de tópicos via JSON e conserva um link HTML como alternativa.
   var forumLoadMoreButton = document.querySelector("[data-forum-load-more]");
   if (forumLoadMoreButton) {
     var forumTopicList = document.querySelector("#forum-topic-list");
@@ -887,6 +900,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Mantém contadores acessíveis sincronizados com os limites dos campos de texto.
   document
     .querySelectorAll("[data-character-counter]")
     .forEach(function (textarea) {
@@ -927,6 +941,7 @@ document.addEventListener("DOMContentLoaded", function () {
       updateCharacterCount();
     });
 
+  // Validação leve no navegador; o servidor continua responsável pela validação final.
   var form = document.querySelector("form[data-validate]");
   if (form) {
     form.addEventListener("submit", function (ev) {
@@ -939,6 +954,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Mostra prévias locais das imagens selecionadas e libera as URLs temporárias.
   document
     .querySelectorAll("[data-profile-image-input]")
     .forEach(function (input) {
@@ -974,6 +990,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
+  // Atualiza em tempo real a moldura aplicada à prévia do avatar.
   document
     .querySelectorAll('input[name="profile_frame"]')
     .forEach(function (input) {

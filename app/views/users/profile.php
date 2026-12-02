@@ -1,8 +1,10 @@
 <?php
+/** Prepara imagens e descrição para compor o perfil da pessoa autenticada. */
 $profilePhoto = userImageAsset($user['profile_photo'] ?? null, 'img/profile-avatar.svg');
 $bannerPhoto = userImageAsset($user['banner_photo'] ?? null, 'img/site/perfil-conversa.jpg');
 $description = trim((string) ($user['description'] ?? ''));
 ?>
+<!-- Perfil próprio com informações da conta, atalhos comunitários e apoio. -->
 <section class="profile-page" aria-labelledby="profile-name">
     <div class="profile-flora" aria-hidden="true">
         <img class="profile-flower profile-flower-left" src="<?= asset('img/profile-flower.svg') ?>" alt="">

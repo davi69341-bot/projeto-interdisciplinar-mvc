@@ -23,5 +23,6 @@ function asset(string $path): string
 
 function userImageAsset(?string $path, string $fallback): string
 {
+    // Usa a imagem alternativa quando o perfil ainda não tem arquivo próprio.
     return asset($path ?: $fallback);
 }

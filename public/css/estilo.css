@@ -1,3 +1,4 @@
+/* Comportamento compartilhado das barras de rolagem e da base global do documento. */
 html {
   --site-scrollbar-thumb: #6879c8;
   --site-scrollbar-thumb-hover: #2f9b9d;
@@ -59,6 +60,7 @@ html::-webkit-scrollbar-corner,
   }
 }
 
+/* Identidade visual da navegação e das áreas públicas compartilhadas. */
 body {
   min-height: 100vh;
 }
@@ -167,6 +169,7 @@ body {
   cursor: pointer;
 }
 
+/* Cabeçalho, busca global, perfil e navegação lateral do dashboard. */
 .site-header-inner {
   gap: 24px;
 }
@@ -1492,6 +1495,7 @@ html[data-motion="reduced"] :is(
   color: #fff;
 }
 
+/* Composição visual do cadastro e de seus campos responsivos. */
 .signup-main {
   width: min(100% - 48px, 1120px);
 }
@@ -1745,6 +1749,7 @@ html[data-motion="reduced"] :is(
   line-height: 1.45;
 }
 
+/* Composição visual da página de login e dos estados de validação. */
 .login-body {
   background: #f0ecf2;
   color: #302936;
@@ -2141,6 +2146,7 @@ html[data-motion="reduced"] :is(
   }
 }
 
+/* Página do fórum: listagem, filtros, cartões, publicação e conversa. */
 .forum-body {
   --forum-ink: #302833;
   --forum-muted: #786f78;
@@ -4605,6 +4611,7 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Indicador global do avanço de rolagem da página. */
 .scroll-progress {
   position: fixed;
   z-index: 2000;
@@ -4940,6 +4947,7 @@ html.site-motion .support-section.is-visible > h2::after {
   color: #fff;
 }
 
+/* Seções editoriais da página inicial, incluindo manifesto, fórum e FAQ. */
 .home-main {
   width: min(100% - 48px, 1180px);
   padding: 0 0 76px;
@@ -5995,6 +6003,7 @@ html.site-motion .support-section.is-visible > h2::after {
   }
 }
 
+/* Página institucional e cartões da equipe. */
 .about-main {
   width: min(100% - 48px, 1180px);
   margin: 0 auto;
@@ -6498,6 +6507,7 @@ html.site-motion .support-section.is-visible > h2::after {
   }
 }
 
+/* Canais de acolhimento, direitos e serviços especializados. */
 .central-main {
   width: min(100% - 48px, 1060px);
   margin: 0 auto;
@@ -6933,6 +6943,7 @@ html[data-motion="reduced"] .motion-reveal {
   transform: none !important;
 }
 
+/* Preferências de acessibilidade, aparência e privacidade da conta. */
 .settings-main {
   width: min(100% - 32px, 900px);
   margin: 0 auto;
@@ -7490,6 +7501,7 @@ html.site-motion .settings-privacy-save:hover {
   transform: scale(1);
 }
 
+/* Diretório de membros e interface de mensagens privadas. */
 .community-body {
   --community-ink: #332b36;
   --community-muted: #786e7a;
@@ -8606,6 +8618,7 @@ html.site-motion .settings-privacy-save:hover {
   text-underline-offset: 3px;
 }
 
+/* Perfil público da comunidade e ações relacionadas ao perfil denunciado. */
 .community-profile-page {
   max-width: 870px;
   margin: 0 auto;
@@ -9069,6 +9082,7 @@ html.site-motion .settings-privacy-save:hover {
   }
 }
 
+/* Perfil pessoal autenticado, seus dados e atalhos de conta. */
 .profile-body {
   background: #fff9f7;
   color: #382e37;
@@ -9983,6 +9997,7 @@ body {
   }
 }
 
+/* Formulário de edição, prévias de imagem e opções da moldura de perfil. */
 .profile-edit-page {
   max-width: 1120px;
   margin: 0 auto;
@@ -10614,6 +10629,7 @@ body {
   }
 }
 
+/* Página de notícias e cartões alimentados pelo serviço RSS. */
 .noticias-main {
   width: min(100% - 48px, 1180px);
   margin: 0 auto;
@@ -14329,6 +14345,7 @@ html[data-theme="dark"] .home-faq-cta {
   border-color: var(--night-border);
 }
 
+/* Caixa de moderação: filtros, cartões de denúncia e ações por tipo de alvo. */
 .admin-reports-page {
   max-width: 1080px;
   margin: 0 auto;

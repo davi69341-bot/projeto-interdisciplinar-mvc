@@ -1,3 +1,4 @@
+<!-- Formulário de login, mensagens de validação e opções demonstrativas de acesso social. -->
 <section class="login-page" aria-labelledby="login-title">
     <div class="login-intro">
         <p class="login-eyebrow">Que bom ter você de volta</p>

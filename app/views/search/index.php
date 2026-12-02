@@ -1,3 +1,4 @@
+<!-- Resultados de busca de tópicos e, para pessoas autenticadas, perfis da comunidade. -->
 <section class="site-search-page" aria-labelledby="site-search-title">
     <header class="site-search-page-heading">
         <p>ENTRENÓS · BUSCA</p>

@@ -4,8 +4,10 @@ namespace App\Models;
 
 // Database pertence ao mesmo namespace App\Models.
 
+/** Consultas, validações e alterações persistentes de contas e perfis. */
 class User
 {
+    /** Lista perfis visíveis, com busca opcional e ordenação por papel e cadastro. */
     public static function all(?string $search = null): array
     {
         $sql =
@@ -42,6 +44,7 @@ class User
         return $stmt->fetchAll();
     }
 
+    /** Conta os perfis atualmente visíveis no diretório comunitário. */
     public static function communityMemberCount(): int
     {
         return (int) Database::connect()
@@ -49,6 +52,7 @@ class User
             ->fetchColumn();
     }
 
+    /** Busca os dados completos de uma conta para operações autenticadas. */
     public static function find(int $id): ?array
     {
         $stmt = Database::connect()->prepare(
@@ -65,6 +69,7 @@ class User
         return $stmt->fetch() ?: null;
     }
 
+    /** Busca os campos públicos de um perfil sem expor endereço de e-mail ou senha. */
     public static function publicProfile(int $id): ?array
     {
         $stmt = Database::connect()->prepare(
@@ -85,6 +90,7 @@ class User
         return $stmt->fetch() ?: null;
     }
 
+    /** Define se o solicitante pode editar ou excluir o perfil indicado. */
     public static function canManageProfile(int $actorId, int $targetId): bool
     {
         if ($actorId === $targetId) {
@@ -111,6 +117,7 @@ class User
         return false;
     }
 
+    /** Verifica se o e-mail está em uso, ignorando opcionalmente a própria conta. */
     public static function emailExists(string $email, ?int $ignoreId = null): bool
     {
         $sql = 'SELECT 1 FROM usuario WHERE email = ?';
@@ -126,6 +133,7 @@ class User
         return (bool) $stmt->fetchColumn();
     }
 
+    /** Busca os dados mínimos de autenticação associados ao e-mail. */
     public static function findByEmail(string $email): ?array
     {
         $stmt = Database::connect()->prepare(
@@ -139,6 +147,7 @@ class User
         return $stmt->fetch() ?: null;
     }
 
+    /** Cria uma conta com os dados já validados e a senha previamente protegida. */
     public static function create(array $data): int
     {
         $stmt = Database::connect()->prepare(
@@ -154,6 +163,7 @@ class User
         return (int) Database::connect()->lastInsertId();
     }
 
+    /** Atualiza dados de perfil e mantém imagens anteriores quando não há novo envio. */
     public static function update(int $id, array $data): bool
     {
         $stmt = Database::connect()->prepare(
@@ -177,6 +187,7 @@ class User
         ]);
     }
 
+    /** Altera a opção de visibilidade do perfil no diretório da comunidade. */
     public static function updateCommunityVisibility(int $id, bool $visible): bool
     {
         $stmt = Database::connect()->prepare(
@@ -186,6 +197,7 @@ class User
         return $stmt->execute([$visible ? 1 : 0, $id]);
     }
 
+    /** Exclui a conta indicada; relacionamentos dependentes seguem as regras do schema. */
     public static function delete(int $id): bool
     {
         $stmt = Database::connect()->prepare('DELETE FROM usuario WHERE id_usuario = ?');

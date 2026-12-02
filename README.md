@@ -21,16 +21,15 @@ acessível e responsiva.
 
 PHP com arquitetura MVC, HTML, CSS, JavaScript e Bootstrap.
 
-## Atualização do banco de dados
+## Organização do código
 
-Para instalações existentes, execute os scripts na ordem no banco `meu_mvc`:
-
-1. `database/migrations/2026_12_01_topic_denuncias.sql`
-2. `database/migrations/2026_12_01_profile_denuncias.sql`
-
-Eles atualizam a tabela `denuncia` para aceitar tópicos e perfis além de
-comentários. Em instalações novas, o `database/schema.sql` já inclui essa
-estrutura.
+- `public/index.php` é o ponto de entrada: interpreta a rota e chama o controller.
+- `app/controllers/` implementa as ações das páginas e valida o acesso às operações.
+- `app/models/` reúne consultas e gravações no banco; `app/validators/` valida dados de formulário.
+- `app/views/` contém as páginas e componentes HTML, renderizados pelo layout em `layouts/`.
+- `public/css/`, `public/js/` e `public/img/` guardam estilos, interações do navegador e imagens.
+- `database/schema.sql` descreve as tabelas e inclui dados fictícios de demonstração.
+- `config/database.example.php` mostra o formato da configuração de conexão local.
 
 ## Estudantes e principais contribuições
 

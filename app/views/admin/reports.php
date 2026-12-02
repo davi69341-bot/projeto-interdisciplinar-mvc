@@ -1,3 +1,4 @@
+<!-- Caixa de denúncias: apresenta alvos, motivos e ações disponíveis para a equipe. -->
 <section class="admin-reports-page" aria-labelledby="admin-reports-title">
     <header class="admin-reports-header">
         <p class="admin-reports-eyebrow">Painel de moderação</p>
@@ -9,6 +10,7 @@
         <p class="admin-reports-notice" role="status"><?= e($notice['message']) ?></p>
     <?php endif; ?>
 
+    <!-- A mesma caixa pode ser filtrada por status ou mostrar todos os registros. -->
     <nav class="admin-reports-filters" aria-label="Filtrar denúncias">
         <?php foreach (['aberta' => 'Abertas', 'analisada' => 'Analisadas', 'arquivada' => 'Arquivadas', 'todas' => 'Todas'] as $filter => $label): ?>
             <a href="<?= url('admin/reports?status=' . $filter) ?>"
@@ -18,6 +20,7 @@
         <?php endforeach; ?>
     </nav>
 
+    <!-- A ação de limpeza só aparece quando há itens já analisados na caixa. -->
     <?php if ($selectedStatus === 'analisada' && $reports): ?>
         <form class="admin-reports-clear" method="post" action="<?= url('admin/clearAnalyzed') ?>"
             onsubmit="return confirm('Esvaziar a caixa apagando os registros de todas as denúncias analisadas? Os conteúdos removidos não serão restaurados.');">
@@ -35,6 +38,7 @@
             <p>Quando alguém denunciar um perfil, tópico ou comentário, ele aparecerá aqui.</p>
         </div>
     <?php else: ?>
+        <!-- Cada cartão mostra o alvo e limita as ações conforme tipo e situação. -->
         <div class="admin-reports-list">
             <?php foreach ($reports as $report): ?>
                 <article class="admin-report-card">

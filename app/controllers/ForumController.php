@@ -6,15 +6,19 @@ use App\Models\ForumComment;
 use App\Models\ForumReport;
 use App\Models\ForumTopic;
 
+/** Coordena listagem, publicações, interações e denúncias do fórum. */
 class ForumController extends Controller
 {
+    /** Quantidade de tópicos exibidos por página no fórum. */
     private const TOPICS_PER_PAGE = 10;
 
+    /** Renderiza a página inicial do fórum. */
     public function index(): void
     {
         $this->renderForum();
     }
 
+    /** Entrega em JSON a próxima página de tópicos para o carregamento progressivo. */
     public function moreTopics(): void
     {
         $requestedCategory = $_GET['categoria'] ?? '';
@@ -80,6 +84,7 @@ class ForumController extends Controller
         ]);
     }
 
+    /** Busca um tópico ativo e exibe seus detalhes e comentários. */
     public function topic(string $id = ''): void
     {
         $this->startSession();
@@ -95,6 +100,7 @@ class ForumController extends Controller
         $this->renderTopic($topic);
     }
 
+    /** Valida e salva um tópico enviado por um usuário autenticado. */
     public function storeTopic(): void
     {
         $userId = $this->requireAuthenticatedPost();
@@ -153,6 +159,7 @@ class ForumController extends Controller
         exit;
     }
 
+    /** Valida e publica uma resposta no tópico indicado. */
     public function storeComment(string $id = ''): void
     {
         $userId = $this->requireAuthenticatedPost();
@@ -192,6 +199,7 @@ class ForumController extends Controller
         exit;
     }
 
+    /** Alterna a curtida do usuário na resposta e retorna ao ponto da conversa. */
     public function toggleLike(string $id = ''): void
     {
         $userId = $this->requireAuthenticatedPost();
@@ -212,6 +220,7 @@ class ForumController extends Controller
         exit;
     }
 
+    /** Registra uma denúncia válida contra uma resposta, evitando autodenúncia. */
     public function reportComment(string $id = ''): void
     {
         $userId = $this->requireAuthenticatedPost();
@@ -251,6 +260,7 @@ class ForumController extends Controller
         exit;
     }
 
+    /** Registra uma denúncia válida contra um tópico, evitando autodenúncia. */
     public function reportTopic(string $id = ''): void
     {
         $userId = $this->requireAuthenticatedPost();
@@ -285,6 +295,7 @@ class ForumController extends Controller
         exit;
     }
 
+    /** Permite ao autor remover seu tópico e suas respostas. */
     public function deleteTopic(string $id = ''): void
     {
         $userId = $this->requireAuthenticatedPost();
@@ -303,6 +314,7 @@ class ForumController extends Controller
         exit;
     }
 
+    /** Permite ao autor remover sua própria resposta. */
     public function deleteComment(string $id = ''): void
     {
         $userId = $this->requireAuthenticatedPost();
@@ -322,6 +334,7 @@ class ForumController extends Controller
         exit;
     }
 
+    /** Reúne categorias, paginação, tópicos e estado de sessão para a view do fórum. */
     private function renderForum(array $formData = []): void
     {
         $this->startSession();
@@ -375,6 +388,7 @@ class ForumController extends Controller
         unset($_SESSION['forum_notice']);
     }
 
+    /** Soma os tópicos ativos das categorias exibidas no filtro atual. */
     private function topicCount(array $categories, string $selectedCategory): int
     {
         $count = 0;
@@ -387,6 +401,7 @@ class ForumController extends Controller
         return $count;
     }
 
+    /** Monta a URL JSON para buscar uma página adicional de tópicos. */
     private function moreTopicsUrl(string $category, int $page): string
     {
         return url('forum/moreTopics') . '?' . http_build_query([
@@ -395,6 +410,7 @@ class ForumController extends Controller
         ]);
     }
 
+    /** Monta a URL HTML de fallback caso o carregamento dinâmico não esteja disponível. */
     private function forumPageUrl(string $category, int $page): string
     {
         return url('forum/index') . '?' . http_build_query([
@@ -403,6 +419,7 @@ class ForumController extends Controller
         ]);
     }
 
+    /** Renderiza os cartões de tópico reutilizando o partial da view. */
     private function renderTopicCards(array $topics): string
     {
         ob_start();
@@ -418,6 +435,7 @@ class ForumController extends Controller
         return $html;
     }
 
+    /** Envia uma resposta JSON com o status HTTP especificado. */
     private function respondJson(array $payload, int $status = 200): void
     {
         http_response_code($status);
@@ -432,6 +450,7 @@ class ForumController extends Controller
         echo $json;
     }
 
+    /** Fornece cartões de inspiração usados na página principal do fórum. */
     private function forumInspirationalCards(): array
     {
         $cards = [
@@ -494,6 +513,7 @@ class ForumController extends Controller
         return $cards;
     }
 
+    /** Prepara tópico, comentários, dados da sessão e formulários da página de detalhe. */
     private function renderTopic(array $topic, array $formData = []): void
     {
         $this->startSession();
@@ -515,6 +535,7 @@ class ForumController extends Controller
         unset($_SESSION['forum_notice']);
     }
 
+    /** Exige POST, autenticação e token CSRF nas ações que alteram o fórum. */
     private function requireAuthenticatedPost(): int
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -527,6 +548,7 @@ class ForumController extends Controller
         return $userId;
     }
 
+    /** Converte um identificador de rota em inteiro positivo ou encerra com 404. */
     private function parseId(string $id): int
     {
         $parsedId = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
