@@ -104,10 +104,12 @@ CREATE TABLE IF NOT EXISTS denuncia (
     data_denuncia DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     id_comentario INT DEFAULT NULL,
     id_publicacao INT DEFAULT NULL,
+    id_usuario_denunciado INT DEFAULT NULL,
     id_usuario INT NOT NULL,
     PRIMARY KEY (id_denuncia),
     UNIQUE KEY uq_denuncia_comentario_usuario (id_comentario, id_usuario),
     UNIQUE KEY uq_denuncia_publicacao_usuario (id_publicacao, id_usuario),
+    UNIQUE KEY uq_denuncia_perfil_usuario (id_usuario_denunciado, id_usuario),
     KEY fk_denuncia_comentario (id_comentario),
     KEY fk_denuncia_publicacao (id_publicacao),
     KEY fk_denuncia_usuario (id_usuario),
@@ -117,13 +119,17 @@ CREATE TABLE IF NOT EXISTS denuncia (
     CONSTRAINT fk_denuncia_publicacao
         FOREIGN KEY (id_publicacao) REFERENCES publicacao (id_publicacao)
         ON DELETE CASCADE,
+    CONSTRAINT fk_denuncia_usuario_denunciado
+        FOREIGN KEY (id_usuario_denunciado) REFERENCES usuario (id_usuario)
+        ON DELETE CASCADE,
     CONSTRAINT fk_denuncia_usuario
         FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)
         ON DELETE CASCADE,
     CONSTRAINT ck_denuncia_alvo
         CHECK (
-            (id_comentario IS NOT NULL AND id_publicacao IS NULL)
-            OR (id_comentario IS NULL AND id_publicacao IS NOT NULL)
+            (id_comentario IS NOT NULL AND id_publicacao IS NULL AND id_usuario_denunciado IS NULL)
+            OR (id_comentario IS NULL AND id_publicacao IS NOT NULL AND id_usuario_denunciado IS NULL)
+            OR (id_comentario IS NULL AND id_publicacao IS NULL AND id_usuario_denunciado IS NOT NULL)
         ),
     CONSTRAINT ck_denuncia_status
         CHECK (status IN ('aberta', 'analisada', 'arquivada'))

@@ -1,8 +1,8 @@
 <section class="admin-reports-page" aria-labelledby="admin-reports-title">
     <header class="admin-reports-header">
-        <p class="admin-reports-eyebrow">Painel administrativo</p>
+        <p class="admin-reports-eyebrow">Painel de moderação</p>
         <h1 id="admin-reports-title">Caixa de denúncias</h1>
-        <p>Analise as denúncias enviadas pela comunidade sobre tópicos e comentários.</p>
+        <p>Analise as denúncias enviadas pela comunidade sobre perfis, tópicos e comentários.</p>
     </header>
 
     <?php if (!empty($notice)): ?>
@@ -32,7 +32,7 @@
         <div class="admin-reports-empty">
             <i class="bi bi-inbox" aria-hidden="true"></i>
             <h2>Nenhuma denúncia nesta caixa</h2>
-            <p>Quando alguém denunciar um tópico ou comentário, ele aparecerá aqui.</p>
+            <p>Quando alguém denunciar um perfil, tópico ou comentário, ele aparecerá aqui.</p>
         </div>
     <?php else: ?>
         <div class="admin-reports-list">
@@ -41,7 +41,11 @@
                     <header class="admin-report-card-header">
                         <div>
                             <span class="admin-report-type"><?= e($report['target_type']) ?></span>
-                            <h2><?= e($report['topic_title'] ?? 'Tópico indisponível') ?></h2>
+                            <h2>
+                                <?= $report['target_type'] === 'Perfil'
+                                    ? 'Denúncia contra ' . e($report['profile_name'] ?? 'perfil indisponível')
+                                    : e($report['topic_title'] ?? 'Tópico indisponível') ?>
+                            </h2>
                         </div>
                         <span class="admin-report-status admin-report-status--<?= e($report['status']) ?>">
                             <?= e($reportStatuses[$report['status']] ?? $report['status']) ?>
@@ -57,22 +61,43 @@
                             <dt>Enviada por</dt>
                             <dd><?= e(trim($report['reporter_name'] . ' ' . $report['reporter_last_name'])) ?></dd>
                         </div>
-                        <div>
-                            <dt>Autoria do conteúdo</dt>
-                            <dd><?= e($report['target_author'] ?? 'Conta indisponível') ?></dd>
-                        </div>
+                        <?php if ($report['target_type'] !== 'Perfil'): ?>
+                            <div>
+                                <dt>Autoria do conteúdo</dt>
+                                <dd><?= e($report['target_author'] ?? 'Conta indisponível') ?></dd>
+                            </div>
+                        <?php endif; ?>
                         <div>
                             <dt>Data</dt>
                             <dd><time datetime="<?= e($report['created_at']) ?>"><?= e(date('d/m/Y \à\s H:i', strtotime($report['created_at']))) ?></time></dd>
                         </div>
                     </dl>
 
-                    <blockquote class="admin-report-content"><?= nl2br(e($report['target_content'] ?? 'Conteúdo indisponível.')) ?></blockquote>
+                    <?php if ($report['target_type'] === 'Perfil'): ?>
+                        <div class="admin-report-profile-target">
+                            <img src="<?= e(userImageAsset($report['profile_photo'] ?? null, 'img/profile-avatar.svg')) ?>"
+                                alt="Foto de <?= e($report['profile_name'] ?? 'perfil denunciado') ?>">
+                            <div>
+                                <span>Perfil denunciado</span>
+                                <strong><?= e($report['profile_name'] ?? 'Perfil indisponível') ?></strong>
+                            </div>
+                        </div>
+                    <?php else: ?>
+                        <blockquote class="admin-report-content"><?= nl2br(e($report['target_content'] ?? 'Conteúdo indisponível.')) ?></blockquote>
+                    <?php endif; ?>
 
                     <footer class="admin-report-actions">
-                        <a href="<?= url('forum/topic/' . (int) $report['topic_id'] . (!empty($report['comment_id']) ? '#comentario-' . (int) $report['comment_id'] : '')) ?>">
-                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Abrir conteúdo
-                        </a>
+                        <?php if ($report['target_type'] === 'Perfil'): ?>
+                            <?php if (!empty($report['profile_id'])): ?>
+                                <a href="<?= url('user/show/' . (int) $report['profile_id']) ?>">
+                                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Abrir perfil
+                                </a>
+                            <?php endif; ?>
+                        <?php else: ?>
+                            <a href="<?= url('forum/topic/' . (int) $report['topic_id'] . (!empty($report['comment_id']) ? '#comentario-' . (int) $report['comment_id'] : '')) ?>">
+                                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Abrir conteúdo
+                            </a>
+                        <?php endif; ?>
                         <form method="post" action="<?= url('admin/updateReportStatus/' . (int) $report['id']) ?>">
                             <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
                             <input type="hidden" name="filtro" value="<?= e($selectedStatus) ?>">
@@ -117,6 +142,18 @@
                                 <span class="admin-report-removed">
                                     <i class="bi bi-check-circle" aria-hidden="true"></i> Tópico já removido
                                 </span>
+                            <?php endif; ?>
+                        <?php elseif ($report['target_type'] === 'Perfil'): ?>
+                            <?php if ($canDeleteProfiles && !empty($report['profile_id'])): ?>
+                                <form method="post"
+                                    action="<?= url('admin/removeReportedProfile/' . (int) $report['id']) ?>"
+                                    onsubmit="return confirm('Excluir permanentemente este perfil e os dados associados? Esta ação não pode ser desfeita.');">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="filtro" value="<?= e($selectedStatus) ?>">
+                                    <button class="admin-report-remove-button" type="submit">
+                                        <i class="bi bi-person-x" aria-hidden="true"></i> Excluir perfil
+                                    </button>
+                                </form>
                             <?php endif; ?>
                         <?php endif; ?>
                     </footer>

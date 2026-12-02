@@ -43,6 +43,19 @@ abstract class Controller
         return $userId;
     }
 
+    protected function requireModeratorOrAdmin(): int
+    {
+        $userId = $this->requireAuthentication();
+        $user = User::find($userId);
+
+        if (!$user || !in_array($user['role'], ['moderador', 'admin'], true)) {
+            http_response_code(403);
+            exit('Acesso restrito à moderação');
+        }
+
+        return $userId;
+    }
+
     protected function csrfToken(): string
     {
         $this->startSession();

@@ -156,7 +156,9 @@ $chatUnreadCount = array_sum(array_map(
                             . (mb_strlen($description, 'UTF-8') > 100 ? '...' : '')
                         : $communityNotes[$index % count($communityNotes)];
                     ?>
-                    <article class="community-member-card<?= $member['role'] === 'admin' ? ' community-member-card--admin' : '' ?>">
+                    <article class="community-member-card<?= $member['role'] === 'admin'
+                        ? ' community-member-card--admin'
+                        : ($member['role'] === 'moderador' ? ' community-member-card--moderator' : '') ?>">
                         <div class="community-member-cover<?= !empty($member['banner_photo']) ? ' has-photo' : '' ?>">
                             <?php if (!empty($member['banner_photo'])): ?>
                                 <img src="<?= e(asset($member['banner_photo'])) ?>" alt="" aria-hidden="true">
@@ -188,6 +190,10 @@ $chatUnreadCount = array_sum(array_map(
                                 Conhecer perfil <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                             </a>
                             <?php if ((int) $member['id'] !== $viewerId): ?>
+                                <a class="community-member-link community-member-report-link"
+                                    href="<?= url('user/show/' . (int) $member['id'] . '#denunciar-perfil') ?>">
+                                    <i class="bi bi-flag" aria-hidden="true"></i> Denunciar perfil
+                                </a>
                                 <a class="community-member-message"
                                     href="<?= url('user/index?conversa=' . (int) $member['id'] . '#community-chat') ?>">
                                     <i class="bi bi-chat-dots" aria-hidden="true"></i> Mandar mensagem

@@ -107,12 +107,9 @@
                 <figure class="about-member-photo-frame about-member-photo-frame--felipe">
                     <span class="about-member-photo-ornament" aria-hidden="true">✧</span>
                     <div class="about-member-photo-slot">
-                        <div class="about-member-photo-placeholder">
-                            <i class="bi bi-person-bounding-box" aria-hidden="true"></i>
-                            <span>Foto individual<br>proporção vertical</span>
-                        </div>
+                        <img src="<?= asset('img/team/felipe-nunes.png') ?>" alt="Felipe Nunes">
                     </div>
-                    <figcaption class="visually-hidden">Espaço para a foto vertical de Felipe Nunes</figcaption>
+                    <figcaption class="visually-hidden">Foto de Felipe Nunes</figcaption>
                 </figure>
                 <span class="about-member-number" aria-hidden="true">04</span>
                 <p class="about-member-role">Desenvolvimento e integração</p>

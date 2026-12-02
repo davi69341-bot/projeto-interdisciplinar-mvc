@@ -108,7 +108,7 @@ class User
             return true;
         }
 
-        return $roles['actor_role'] === 'moderador';
+        return false;
     }
 
     public static function emailExists(string $email, ?int $ignoreId = null): bool

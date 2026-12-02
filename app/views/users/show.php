@@ -27,7 +27,7 @@ $description = trim((string) ($user['description'] ?? ''));
                 alt="Foto de perfil de <?= e($user['name']) ?>">
             <p class="community-eyebrow">Uma pessoa da nossa rede</p>
             <h1><?= e($user['name']) ?> <?= e($user['last_name']) ?></h1>
-            <p class="community-profile-role">
+            <p class="community-profile-role<?= $user['role'] === 'moderador' ? ' community-profile-role--moderator' : '' ?>">
                 <?php if (in_array($user['role'], ['admin', 'moderador'], true)): ?>
                     <i class="bi bi-shield-heart" aria-hidden="true"></i>
                 <?php else: ?>
@@ -67,6 +67,34 @@ $description = trim((string) ($user['description'] ?? ''));
             <?php endif; ?>
         </div>
     </article>
+
+    <?php if ($isAuthenticated && !$isOwnProfile && $user['community_visible']): ?>
+        <section id="denunciar-perfil" class="community-profile-report" aria-labelledby="community-profile-report-title">
+            <header>
+                <h2 id="community-profile-report-title">Denunciar este perfil</h2>
+                <p>Selecione o motivo que melhor descreve sua preocupação.</p>
+            </header>
+
+            <?php if (!empty($reportNotice)): ?>
+                <p class="community-profile-report-notice community-profile-report-notice--<?= e($reportNotice['type']) ?>"
+                    role="status"><?= e($reportNotice['message']) ?></p>
+            <?php endif; ?>
+
+            <form method="post" action="<?= url('user/reportProfile/' . (int) $user['id']) ?>">
+                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                <label for="community-profile-report-reason">Motivo da denúncia</label>
+                <select id="community-profile-report-reason" name="motivo" required>
+                    <option value="">Selecione um motivo</option>
+                    <?php foreach ($reportReasons as $reason => $label): ?>
+                        <option value="<?= e($reason) ?>"><?= e($label) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <button type="submit">
+                    <i class="bi bi-flag" aria-hidden="true"></i> Enviar denúncia
+                </button>
+            </form>
+        </section>
+    <?php endif; ?>
 
     <p class="community-profile-footer">
         <i class="bi bi-heart" aria-hidden="true"></i>

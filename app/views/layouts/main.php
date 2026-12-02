@@ -11,7 +11,7 @@ $isNoticias = ($title ?? '') === 'Notícias';
 $isSettings = ($title ?? '') === 'Configurações';
 $isAdminReports = ($title ?? '') === 'Denúncias';
 $isAuthenticated = !empty($isAuthenticated);
-$isAdmin = ($headerUser['role'] ?? '') === 'admin';
+$canAccessReports = in_array($headerUser['role'] ?? '', ['moderador', 'admin'], true);
 $headerPhoto = userImageAsset($headerUser['profile_photo'] ?? null, 'img/profile-avatar.svg');
 $headerName = $headerUser['name'] ?? ($_SESSION['user_name'] ?? '');
 $usesHomeTheme = $isHome || $isSignup || $isLogin || $isCentral || $isNoticias || $isAbout;
@@ -139,7 +139,7 @@ $ornamentTheme = $isHome ? 'home'
                 <a class="site-dashboard-link<?= $isForum ? ' is-active' : '' ?>" href="<?= url('forum/index') ?>"<?= $isForum ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-chat-square-heart" aria-hidden="true"></i> Fórum
                 </a>
-                <?php if ($isAdmin): ?>
+                <?php if ($canAccessReports): ?>
                     <a class="site-dashboard-link<?= $isAdminReports ? ' is-active' : '' ?>" href="<?= url('admin/reports') ?>"<?= $isAdminReports ? ' aria-current="page"' : '' ?>>
                         <i class="bi bi-flag" aria-hidden="true"></i> Denúncias
                     </a>

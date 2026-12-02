@@ -77,7 +77,7 @@ $description = trim((string) ($user['description'] ?? ''));
                     </div>
                     <div class="profile-detail">
                         <dt><i class="bi bi-flower2" aria-hidden="true"></i> Participação</dt>
-                        <dd><?= e($roleLabel) ?></dd>
+                        <dd class="<?= $user['role'] === 'moderador' ? 'profile-detail-role--moderator' : '' ?>"><?= e($roleLabel) ?></dd>
                     </div>
                 </dl>
             </section>

@@ -3,12 +3,14 @@
 namespace App\Controllers;
 
 use App\Models\ForumReport;
+use App\Models\User;
 
 class AdminController extends Controller
 {
     public function reports(): void
     {
-        $this->requireAdmin();
+        $viewerId = $this->requireModeratorOrAdmin();
+        $viewer = User::find($viewerId);
         $submittedStatus = $_GET['status'] ?? 'aberta';
         $statuses = ForumReport::statuses();
         $status = is_string($submittedStatus)
@@ -22,6 +24,7 @@ class AdminController extends Controller
             'reports' => ForumReport::inbox($status),
             'reportStatuses' => $statuses,
             'selectedStatus' => $status,
+            'canDeleteProfiles' => ($viewer['role'] ?? '') === 'admin',
             'notice' => $_SESSION['admin_notice'] ?? null,
         ]);
         unset($_SESSION['admin_notice']);
@@ -34,7 +37,7 @@ class AdminController extends Controller
             exit('Método não permitido');
         }
 
-        $this->requireAdmin();
+        $this->requireModeratorOrAdmin();
         $this->checkCsrf();
         $reportId = filter_var(
             $id,
@@ -78,7 +81,7 @@ class AdminController extends Controller
             exit('Método não permitido');
         }
 
-        $this->requireAdmin();
+        $this->requireModeratorOrAdmin();
         $this->checkCsrf();
         $reportId = filter_var(
             $id,
@@ -116,7 +119,7 @@ class AdminController extends Controller
             exit('Método não permitido');
         }
 
-        $this->requireAdmin();
+        $this->requireModeratorOrAdmin();
         $this->checkCsrf();
         $reportId = filter_var(
             $id,
@@ -154,7 +157,7 @@ class AdminController extends Controller
             exit('Método não permitido');
         }
 
-        $this->requireAdmin();
+        $this->requireModeratorOrAdmin();
         $this->checkCsrf();
         $deletedReports = ForumReport::clearAnalyzed();
         $_SESSION['admin_notice'] = [
@@ -165,5 +168,42 @@ class AdminController extends Controller
         ];
         header('Location: ' . url('admin/reports?status=analisada'));
         exit;
+    }
+
+    public function removeReportedProfile(string $id = ''): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido');
+        }
+
+        $this->requireAdmin();
+        $this->checkCsrf();
+        $reportId = filter_var(
+            $id,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+        if ($reportId === false) {
+            http_response_code(404);
+            exit('Denúncia não encontrada');
+        }
+
+        $profileId = ForumReport::reportedProfileId((int) $reportId);
+        if ($profileId === null) {
+            http_response_code(404);
+            exit('Denúncia de perfil não encontrada');
+        }
+
+        $submittedFilter = $_POST['filtro'] ?? 'aberta';
+        $statuses = ForumReport::statuses();
+        $filter = is_string($submittedFilter)
+            && ($submittedFilter === 'todas' || array_key_exists($submittedFilter, $statuses))
+                ? $submittedFilter
+                : 'aberta';
+
+        $_POST['return_to_reports'] = '1';
+        $_POST['report_filter'] = $filter;
+        (new UserController())->destroy((string) $profileId);
     }
 }

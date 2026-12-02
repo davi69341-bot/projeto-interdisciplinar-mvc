@@ -9,8 +9,10 @@ acessível e responsiva.
 
 - Comunidade com diretório de perfis, controles de privacidade e conversas
   privadas.
-- Fórum temático com tópicos, discussões, curtidas, denúncias e carregamento
-  progressivo.
+- Fórum temático com tópicos, discussões, curtidas, denúncias de perfis,
+  tópicos e comentários e carregamento progressivo.
+- Moderadores analisam denúncias e podem remover tópicos e comentários;
+  administradores também podem excluir perfis.
 - Central de acolhimento e página de notícias com conteúdo de fontes externas.
 - Configurações de conta, acessibilidade e aparência, incluindo temas claro e
   escuro.
@@ -21,11 +23,14 @@ PHP com arquitetura MVC, HTML, CSS, JavaScript e Bootstrap.
 
 ## Atualização do banco de dados
 
-Para instalações existentes, execute uma única vez o script
-`database/migrations/2026_12_01_topic_denuncias.sql` no banco `meu_mvc`.
-Ele atualiza a tabela `denuncia` para armazenar denúncias de tópicos além das
-denúncias de comentários. Em instalações novas, o `database/schema.sql` já
-inclui essa estrutura.
+Para instalações existentes, execute os scripts na ordem no banco `meu_mvc`:
+
+1. `database/migrations/2026_12_01_topic_denuncias.sql`
+2. `database/migrations/2026_12_01_profile_denuncias.sql`
+
+Eles atualizam a tabela `denuncia` para aceitar tópicos e perfis além de
+comentários. Em instalações novas, o `database/schema.sql` já inclui essa
+estrutura.
 
 ## Estudantes e principais contribuições
 

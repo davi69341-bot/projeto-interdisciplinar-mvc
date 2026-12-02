@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\Database;
 use App\Models\DirectMessage;
 use App\Models\ForumComment;
+use App\Models\ForumReport;
 use App\Models\User;
 use App\Validators\UserValidator;
 
@@ -211,7 +212,56 @@ class UserController extends Controller
             'canManageProfile' => $canManageProfile,
             'roleLabel' => self::ROLE_LABELS[$user['role']] ?? 'Membro da comunidade',
             'memberSince' => date('d/m/Y', strtotime($user['registered_at'])),
+            'reportReasons' => ForumReport::reportReasons(),
+            'reportNotice' => $_SESSION['community_report_notice'] ?? null,
         ]);
+        unset($_SESSION['community_report_notice']);
+    }
+
+    public function reportProfile(string $id = ''): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido');
+        }
+
+        $userId = $this->requireAuthentication();
+        $this->checkCsrf();
+        $profileId = $this->parseUserId($id);
+        $submittedReason = $_POST['motivo'] ?? null;
+        $reasons = ForumReport::reportReasons();
+
+        if (!is_string($submittedReason) || !array_key_exists($submittedReason, $reasons)) {
+            $_SESSION['community_report_notice'] = [
+                'type' => 'error',
+                'message' => 'Selecione um motivo válido para a denúncia.',
+            ];
+        } else {
+            $result = ForumReport::reportProfile(
+                $profileId,
+                $userId,
+                $reasons[$submittedReason]
+            );
+            $notices = [
+                'reported' => ['success', 'Denúncia enviada para análise.'],
+                'duplicate' => ['warning', 'Você já denunciou este perfil.'],
+                'own' => ['error', 'Não é possível denunciar seu próprio perfil.'],
+            ];
+
+            if ($result === 'missing') {
+                http_response_code(404);
+                exit('Perfil não encontrado');
+            }
+
+            [$type, $message] = $notices[$result];
+            $_SESSION['community_report_notice'] = [
+                'type' => $type,
+                'message' => $message,
+            ];
+        }
+
+        header('Location: ' . url('user/show/' . $profileId . '#denunciar-perfil'));
+        exit;
     }
 
     public function create(): void
@@ -438,6 +488,26 @@ class UserController extends Controller
             exit;
         }
 
+        $actor = User::find($actorId);
+        if (
+            ($_POST['return_to_reports'] ?? '') === '1'
+            && $actor
+            && $actor['role'] === 'admin'
+        ) {
+            $submittedFilter = $_POST['report_filter'] ?? 'aberta';
+            $statuses = ForumReport::statuses();
+            $filter = is_string($submittedFilter)
+                && ($submittedFilter === 'todas' || array_key_exists($submittedFilter, $statuses))
+                    ? $submittedFilter
+                    : 'aberta';
+            $_SESSION['admin_notice'] = [
+                'type' => 'success',
+                'message' => 'Perfil excluído e denúncias vinculadas removidas da caixa.',
+            ];
+            header('Location: ' . url('admin/reports?status=' . rawurlencode($filter)));
+            exit;
+        }
+
         header('Location: ' . url('user/index'));
         exit;
     }
@@ -495,13 +565,16 @@ class UserController extends Controller
     // Lê e normaliza os campos do formulário
     private function userInput(): array
     {
+        $submittedFrame = $_POST['profile_frame'] ?? 'classica';
+        $profileFrame = is_string($submittedFrame) && in_array($submittedFrame, [
+            'classica', 'rosa', 'dourada', 'oceano', 'lavanda'
+        ], true) ? $submittedFrame : 'classica';
+
         return [
             'name' => trim($_POST['name'] ?? ''),
             'last_name' => trim($_POST['last_name'] ?? ''),
             'email' => trim($_POST['email'] ?? ''),
-            'profile_frame' => in_array($_POST['profile_frame'] ?? 'classica', [
-                'classica', 'rosa', 'dourada', 'oceano', 'lavanda'
-            ], true) ? $_POST['profile_frame'] : 'classica',
+            'profile_frame' => $profileFrame,
             'description' => is_string($_POST['description'] ?? null)
                 ? trim($_POST['description'])
                 : '',
