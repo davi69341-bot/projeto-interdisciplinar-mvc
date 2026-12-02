@@ -17,11 +17,7 @@
             <span class="about-photo-frame-corner about-photo-frame-corner--bottom-right" aria-hidden="true">❦</span>
             <div class="about-photo-frame-inner">
                 <div class="about-photo-slot">
-                    <div class="about-photo-placeholder">
-                        <i class="bi bi-image" aria-hidden="true"></i>
-                        <strong>Foto da equipe</strong>
-                        <span>Espaço reservado para a imagem dos quatro integrantes</span>
-                    </div>
+                    <img src="<?= asset('img/team/foto-grupo.png') ?>" alt="Integrantes do projeto entrenós reunidos">
                 </div>
             </div>
             <figcaption>Uma memória em construção · IF Baiano, Guanambi</figcaption>
