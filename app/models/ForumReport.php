@@ -29,6 +29,20 @@ class ForumReport
         ];
     }
 
+    /** Motivos de denúncia específicos para imagens de perfil. */
+    public static function profilePhotoReportReasons(): array
+    {
+        return [
+            'Imagem sexual ou nudez' => 'Imagem sexual ou nudez',
+            'Imagem violenta ou chocante' => 'Imagem violenta ou chocante',
+            'Imagem ofensiva ou discriminatória' => 'Imagem ofensiva ou discriminatória',
+            'Foto de outra pessoa ou identidade falsa' => 'Foto de outra pessoa ou identidade falsa',
+            'Exposição de dados pessoais na imagem' => 'Exposição de dados pessoais na imagem',
+            'Uso de imagem sem consentimento' => 'Uso de imagem sem consentimento',
+            'Outro problema com a imagem' => 'Outro problema com a imagem',
+        ];
+    }
+
     /** Valida existência e autoria antes de registrar denúncia de comentário. */
     public static function reportComment(int $commentId, int $userId, string $reason): string
     {

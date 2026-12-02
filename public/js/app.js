@@ -110,6 +110,133 @@ if (typeof window.matchMedia === "function") {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Mantém a faixa de ações do tópico independente do formulário de edição.
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target || typeof target.closest !== "function") {
+      return;
+    }
+
+    var editToggle = target.closest("[data-forum-topic-edit-toggle]");
+    if (!editToggle) {
+      return;
+    }
+
+    var form = document.getElementById(
+      editToggle.getAttribute("aria-controls")
+    );
+    if (!form) {
+      console.error("O formulário de edição do tópico não foi encontrado.");
+      return;
+    }
+
+    event.preventDefault();
+    var isExpanded = editToggle.getAttribute("aria-expanded") === "true";
+    editToggle.setAttribute("aria-expanded", isExpanded ? "false" : "true");
+    form.hidden = isExpanded;
+
+    if (isExpanded) {
+      editToggle.focus();
+      return;
+    }
+
+    form.scrollIntoView({
+      behavior: sitePreferences.reduceMotion ? "auto" : "smooth",
+      block: "nearest",
+    });
+    var title = form.querySelector('input[name="titulo"]');
+    if (title) {
+      title.focus({ preventScroll: true });
+    }
+  });
+
+  // Atualiza curtidas sem recarregar a página; o POST HTML segue como fallback sem JavaScript.
+  document.addEventListener("submit", function (event) {
+    var target = event.target;
+    if (!target || typeof target.closest !== "function") {
+      return;
+    }
+
+    var likeForm = target.closest("[data-forum-like-form]");
+    if (
+      !likeForm ||
+      typeof window.fetch !== "function" ||
+      typeof window.FormData !== "function"
+    ) {
+      return;
+    }
+
+    var likeButton = likeForm.querySelector(".forum-comment-action");
+    var likeLabel = likeForm.querySelector("[data-forum-like-label]");
+    var likeCount = likeForm.querySelector("[data-forum-like-count]");
+    var likeStatus = likeForm.querySelector("[data-forum-like-status]");
+    if (!likeButton || !likeLabel || !likeCount || !likeStatus) {
+      console.error("O formulário de curtida está incompleto.");
+      return;
+    }
+
+    event.preventDefault();
+    if (likeForm.dataset.likeSubmitting === "true") {
+      return;
+    }
+
+    likeForm.dataset.likeSubmitting = "true";
+    likeForm.setAttribute("aria-busy", "true");
+    likeButton.disabled = true;
+    likeStatus.hidden = true;
+    likeStatus.textContent = "";
+
+    function finishLikeRequest() {
+      likeButton.disabled = false;
+      likeForm.removeAttribute("aria-busy");
+      delete likeForm.dataset.likeSubmitting;
+    }
+
+    window.fetch(likeForm.action, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+      body: new window.FormData(likeForm),
+    })
+      .then(function (response) {
+        return response.json().then(function (payload) {
+          if (!response.ok) {
+            throw new Error(
+              payload && payload.error
+                ? payload.error
+                : "Não foi possível atualizar a curtida."
+            );
+          }
+          if (
+            !payload ||
+            typeof payload.liked !== "boolean" ||
+            !Number.isInteger(payload.likeCount) ||
+            payload.likeCount < 0
+          ) {
+            throw new Error("A resposta da curtida está incompleta.");
+          }
+          return payload;
+        });
+      })
+      .then(function (payload) {
+        likeButton.classList.toggle("is-liked", payload.liked);
+        likeButton.setAttribute(
+          "aria-pressed",
+          payload.liked ? "true" : "false"
+        );
+        likeLabel.textContent = payload.liked ? "Curtido" : "Curtir";
+        likeCount.textContent = String(payload.likeCount);
+        finishLikeRequest();
+      })
+      .catch(function (error) {
+        console.error("Não foi possível atualizar a curtida.", error);
+        likeStatus.textContent =
+          "Não foi possível atualizar a curtida. Tente novamente.";
+        likeStatus.hidden = false;
+        finishLikeRequest();
+      });
+  });
+
   // Prepara busca de contatos e abertura/fechamento do painel de conversa.
   var communityChatWidget = document.querySelector(".community-chat-widget");
   if (communityChatWidget && communityChatWidget.parentNode !== document.body) {

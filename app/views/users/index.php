@@ -189,19 +189,23 @@ $chatUnreadCount = array_sum(array_map(
                                 <i class="bi bi-flower1" aria-hidden="true"></i>
                                 Na comunidade desde <?= e(date('d/m/Y', strtotime($member['registered_at']))) ?>
                             </p>
-                            <a class="community-member-link" href="<?= url('user/show/' . (int) $member['id']) ?>">
-                                Conhecer perfil <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                            </a>
-                            <?php if ((int) $member['id'] !== $viewerId): ?>
-                                <a class="community-member-link community-member-report-link"
-                                    href="<?= url('user/show/' . (int) $member['id'] . '#denunciar-perfil') ?>">
-                                    <i class="bi bi-flag" aria-hidden="true"></i> Denunciar perfil
+                            <div class="community-member-actions">
+                                <a class="community-member-link" href="<?= url('user/show/' . (int) $member['id']) ?>">
+                                    Conhecer perfil <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                                 </a>
-                                <a class="community-member-message"
-                                    href="<?= url('user/index?conversa=' . (int) $member['id'] . '#community-chat') ?>">
-                                    <i class="bi bi-chat-dots" aria-hidden="true"></i> Mandar mensagem
-                                </a>
-                            <?php endif; ?>
+                                <?php if ((int) $member['id'] !== $viewerId): ?>
+                                    <div class="community-member-secondary-actions">
+                                        <a class="community-member-report-link"
+                                            href="<?= url('user/show/' . (int) $member['id'] . '#denunciar-perfil') ?>">
+                                            <i class="bi bi-flag" aria-hidden="true"></i> Denunciar
+                                        </a>
+                                        <a class="community-member-message"
+                                            href="<?= url('user/index?conversa=' . (int) $member['id'] . '#community-chat') ?>">
+                                            <i class="bi bi-chat-dots" aria-hidden="true"></i> Mensagem
+                                        </a>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                         </div>
                     </article>
                 <?php endforeach; ?>

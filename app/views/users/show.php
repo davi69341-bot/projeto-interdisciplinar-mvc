@@ -74,7 +74,7 @@ $description = trim((string) ($user['description'] ?? ''));
         <section id="denunciar-perfil" class="community-profile-report" aria-labelledby="community-profile-report-title">
             <header>
                 <h2 id="community-profile-report-title">Denunciar este perfil</h2>
-                <p>Selecione o motivo que melhor descreve sua preocupação.</p>
+                <p>Selecione o motivo relacionado à foto ou imagem deste perfil.</p>
             </header>
 
             <?php if (!empty($reportNotice)): ?>

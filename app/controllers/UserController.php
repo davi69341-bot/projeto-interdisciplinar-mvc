@@ -219,7 +219,7 @@ class UserController extends Controller
             'canManageProfile' => $canManageProfile,
             'roleLabel' => self::ROLE_LABELS[$user['role']] ?? 'Membro da comunidade',
             'memberSince' => date('d/m/Y', strtotime($user['registered_at'])),
-            'reportReasons' => ForumReport::reportReasons(),
+            'reportReasons' => ForumReport::profilePhotoReportReasons(),
             'reportNotice' => $_SESSION['community_report_notice'] ?? null,
         ]);
         unset($_SESSION['community_report_notice']);
@@ -237,7 +237,7 @@ class UserController extends Controller
         $this->checkCsrf();
         $profileId = $this->parseUserId($id);
         $submittedReason = $_POST['motivo'] ?? null;
-        $reasons = ForumReport::reportReasons();
+        $reasons = ForumReport::profilePhotoReportReasons();
 
         if (!is_string($submittedReason) || !array_key_exists($submittedReason, $reasons)) {
             $_SESSION['community_report_notice'] = [

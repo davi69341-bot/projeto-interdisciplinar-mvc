@@ -11,8 +11,10 @@ acessível e responsiva.
   privadas.
 - Fórum temático com tópicos, discussões, curtidas, denúncias de perfis,
   tópicos e comentários e carregamento progressivo.
-- Moderadores analisam denúncias e podem remover tópicos e comentários;
-  administradores também podem excluir perfis.
+- Autores podem editar seus próprios tópicos e comentários; moderadores e
+  administradores podem editar qualquer conteúdo do fórum. Moderadores analisam
+  denúncias e podem remover tópicos e comentários; administradores também podem
+  excluir perfis.
 - Central de acolhimento e página de notícias com conteúdo de fontes externas.
 - Configurações de conta, acessibilidade e aparência, incluindo temas claro e
   escuro.

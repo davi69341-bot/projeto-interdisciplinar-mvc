@@ -88,12 +88,9 @@
                 <figure class="about-member-photo-frame about-member-photo-frame--davi">
                     <span class="about-member-photo-ornament" aria-hidden="true">✥</span>
                     <div class="about-member-photo-slot">
-                        <div class="about-member-photo-placeholder">
-                            <i class="bi bi-person-bounding-box" aria-hidden="true"></i>
-                            <span>Foto individual<br>proporção vertical</span>
-                        </div>
+                        <img src="<?= asset('img/team/davi-fernandes.png') ?>" alt="Davi Fernandes">
                     </div>
-                    <figcaption class="visually-hidden">Espaço para a foto vertical de Davi Fernandes</figcaption>
+                    <figcaption class="visually-hidden">Foto de Davi Fernandes</figcaption>
                 </figure>
                 <span class="about-member-number" aria-hidden="true">03</span>
                 <p class="about-member-role">Design e acolhimento</p>

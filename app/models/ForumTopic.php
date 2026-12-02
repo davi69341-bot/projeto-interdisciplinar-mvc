@@ -216,6 +216,39 @@ class ForumTopic
         }
     }
 
+    /** Atualiza o título e o texto de um tópico ativo, respeitando autoria ou moderação. */
+    public static function update(
+        int $topicId,
+        int $userId,
+        bool $canEditAny,
+        string $title,
+        string $body
+    ): bool {
+        $stmt = Database::connect()->prepare(
+            "UPDATE publicacao
+             SET titulo = ?, texto = ?, data_atualizacao = CURRENT_TIMESTAMP
+             WHERE id_publicacao = ?
+               AND status = 'ativa'
+               AND (id_usuario = ? OR ? = 1)"
+        );
+        $stmt->execute([$title, $body, $topicId, $userId, $canEditAny ? 1 : 0]);
+
+        if ($stmt->rowCount() > 0) {
+            return true;
+        }
+
+        $stillEditable = Database::connect()->prepare(
+            "SELECT 1
+             FROM publicacao
+             WHERE id_publicacao = ?
+               AND status = 'ativa'
+               AND (id_usuario = ? OR ? = 1)"
+        );
+        $stillEditable->execute([$topicId, $userId, $canEditAny ? 1 : 0]);
+
+        return (bool) $stillEditable->fetchColumn();
+    }
+
     /** Cria um tópico e devolve seu identificador. */
     public static function create(
         int $userId,

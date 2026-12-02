@@ -65,6 +65,55 @@ class ForumComment
         return $topicId === false ? null : (int) $topicId;
     }
 
+    /** Busca uma resposta ativa incluindo autoria e tópico associado. */
+    public static function find(int $commentId): ?array
+    {
+        $stmt = Database::connect()->prepare(
+            "SELECT id_comentario AS id,
+                    id_publicacao AS topic_id,
+                    texto AS body,
+                    id_usuario AS user_id
+             FROM comentario
+             WHERE id_comentario = ? AND status = 'ativo'"
+        );
+        $stmt->execute([$commentId]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    /** Atualiza o texto de uma resposta ativa, respeitando autoria ou moderação. */
+    public static function update(
+        int $commentId,
+        int $userId,
+        bool $canEditAny,
+        string $body
+    ): bool {
+        $pdo = Database::connect();
+        $stmt = $pdo->prepare(
+            "UPDATE comentario
+             SET texto = ?
+             WHERE id_comentario = ?
+               AND status = 'ativo'
+               AND (id_usuario = ? OR ? = 1)"
+        );
+        $stmt->execute([$body, $commentId, $userId, $canEditAny ? 1 : 0]);
+
+        if ($stmt->rowCount() > 0) {
+            return true;
+        }
+
+        $stillEditable = $pdo->prepare(
+            "SELECT 1
+             FROM comentario
+             WHERE id_comentario = ?
+               AND status = 'ativo'
+               AND (id_usuario = ? OR ? = 1)"
+        );
+        $stillEditable->execute([$commentId, $userId, $canEditAny ? 1 : 0]);
+
+        return (bool) $stillEditable->fetchColumn();
+    }
+
     /** Marca como removida uma resposta ativa pertencente ao usuário. */
     public static function deleteOwned(int $commentId, int $userId): ?int
     {
@@ -92,7 +141,7 @@ class ForumComment
     }
 
     /** Adiciona ou remove o ID do usuário na lista JSON de curtidas da resposta. */
-    public static function toggleLike(int $commentId, int $userId): ?bool
+    public static function toggleLike(int $commentId, int $userId): ?array
     {
         $pdo = Database::connect();
         $exists = $pdo->prepare(
@@ -124,13 +173,22 @@ class ForumComment
                         COALESCE(curtidos_por, JSON_ARRAY()),
                         JSON_QUOTE(?),
                         '$'
-                    )
+                    ) AS liked,
+                    COALESCE(JSON_LENGTH(curtidos_por), 0) AS like_count
              FROM comentario
              WHERE id_comentario = ?"
         );
         $liked->execute([$userId, $commentId]);
+        $state = $liked->fetch();
 
-        return (bool) $liked->fetchColumn();
+        if (!$state) {
+            return null;
+        }
+
+        return [
+            'liked' => (bool) $state['liked'],
+            'like_count' => (int) $state['like_count'],
+        ];
     }
 
     /** Retira de todas as respostas as curtidas deixadas por uma conta excluída. */

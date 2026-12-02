@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\ForumComment;
 use App\Models\ForumReport;
 use App\Models\ForumTopic;
+use App\Models\User;
 
 /** Coordena listagem, publicações, interações e denúncias do fórum. */
 class ForumController extends Controller
@@ -199,22 +200,163 @@ class ForumController extends Controller
         exit;
     }
 
-    /** Alterna a curtida do usuário na resposta e retorna ao ponto da conversa. */
-    public function toggleLike(string $id = ''): void
+    /** Atualiza um tópico se o solicitante for seu autor ou fizer parte da moderação. */
+    public function updateTopic(string $id = ''): void
+    {
+        $userId = $this->requireAuthenticatedPost();
+        $topicId = $this->parseId($id);
+        $topic = ForumTopic::find($topicId, $userId);
+
+        if (!$topic) {
+            http_response_code(404);
+            exit('Tópico não encontrado');
+        }
+
+        $canEditAny = $this->canEditAnyContent($userId);
+        if ((int) $topic['author_id'] !== $userId && !$canEditAny) {
+            http_response_code(403);
+            exit('Você não tem permissão para editar este tópico');
+        }
+
+        $input = [
+            'title' => trim(is_string($_POST['titulo'] ?? null) ? $_POST['titulo'] : ''),
+            'body' => trim(is_string($_POST['texto'] ?? null) ? $_POST['texto'] : ''),
+        ];
+        $errors = [];
+
+        if ($input['title'] === '') {
+            $errors['title'] = 'Escreva um título para o tópico.';
+        } elseif (mb_strlen($input['title'], 'UTF-8') > 150) {
+            $errors['title'] = 'O título deve ter no máximo 150 caracteres.';
+        }
+
+        if ($input['body'] === '') {
+            $errors['body'] = 'Conte um pouco mais sobre sua pergunta.';
+        } elseif (mb_strlen($input['body'], 'UTF-8') > 5000) {
+            $errors['body'] = 'O texto deve ter no máximo 5.000 caracteres.';
+        }
+
+        if ($errors) {
+            http_response_code(422);
+            $this->renderTopic($topic, [
+                'editingTopic' => true,
+                'topicEditErrors' => $errors,
+                'oldTopicEdit' => $input,
+            ]);
+            return;
+        }
+
+        if (!ForumTopic::update(
+            $topicId,
+            $userId,
+            $canEditAny,
+            $input['title'],
+            $input['body']
+        )) {
+            http_response_code(404);
+            exit('Tópico não encontrado');
+        }
+
+        $_SESSION['forum_notice'] = [
+            'type' => 'success',
+            'message' => 'Tópico atualizado.',
+        ];
+        header('Location: ' . url('forum/topic/' . $topicId));
+        exit;
+    }
+
+    /** Atualiza uma resposta se o solicitante for seu autor ou fizer parte da moderação. */
+    public function updateComment(string $id = ''): void
     {
         $userId = $this->requireAuthenticatedPost();
         $commentId = $this->parseId($id);
-        $liked = ForumComment::toggleLike($commentId, $userId);
-        $topicId = ForumComment::topicId($commentId);
+        $comment = ForumComment::find($commentId);
 
-        if ($liked === null || $topicId === null) {
+        if (!$comment) {
+            http_response_code(404);
+            exit('Resposta não encontrada');
+        }
+
+        $canEditAny = $this->canEditAnyContent($userId);
+        if ((int) $comment['user_id'] !== $userId && !$canEditAny) {
+            http_response_code(403);
+            exit('Você não tem permissão para editar esta resposta');
+        }
+
+        $topic = ForumTopic::find((int) $comment['topic_id'], $userId);
+        if (!$topic) {
+            http_response_code(404);
+            exit('Tópico não encontrado');
+        }
+
+        $submittedBody = $_POST['comentario'] ?? null;
+        $body = is_string($submittedBody) ? trim($submittedBody) : '';
+        $errors = [];
+
+        if ($body === '') {
+            $errors['body'] = 'Escreva o texto da resposta.';
+        } elseif (mb_strlen($body, 'UTF-8') > 2000) {
+            $errors['body'] = 'A resposta deve ter no máximo 2.000 caracteres.';
+        }
+
+        if ($errors) {
+            http_response_code(422);
+            $this->renderTopic($topic, [
+                'editingCommentId' => $commentId,
+                'commentEditErrors' => $errors,
+                'oldCommentEdit' => $body,
+            ]);
+            return;
+        }
+
+        if (!ForumComment::update($commentId, $userId, $canEditAny, $body)) {
             http_response_code(404);
             exit('Resposta não encontrada');
         }
 
         $_SESSION['forum_notice'] = [
             'type' => 'success',
-            'message' => $liked ? 'Você curtiu esta resposta.' : 'Curtida removida.',
+            'message' => 'Resposta atualizada.',
+        ];
+        header('Location: ' . url('forum/topic/' . (int) $comment['topic_id'] . '#comentario-' . $commentId));
+        exit;
+    }
+
+    /** Alterna a curtida do usuário na resposta e retorna ao ponto da conversa. */
+    public function toggleLike(string $id = ''): void
+    {
+        $userId = $this->requireAuthenticatedPost();
+        $commentId = $this->parseId($id);
+        $state = ForumComment::toggleLike($commentId, $userId);
+        $topicId = ForumComment::topicId($commentId);
+        $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
+        $wantsJson = is_string($accept) && strpos($accept, 'application/json') !== false;
+        if ($wantsJson) {
+            header('Content-Type: application/json; charset=utf-8');
+            header('Cache-Control: no-store');
+        }
+
+        if ($state === null || $topicId === null) {
+            if ($wantsJson) {
+                $this->respondJson(['error' => 'Resposta não encontrada'], 404);
+                return;
+            }
+
+            http_response_code(404);
+            exit('Resposta não encontrada');
+        }
+
+        if ($wantsJson) {
+            $this->respondJson([
+                'liked' => $state['liked'],
+                'likeCount' => $state['like_count'],
+            ]);
+            return;
+        }
+
+        $_SESSION['forum_notice'] = [
+            'type' => 'success',
+            'message' => $state['liked'] ? 'Você curtiu esta resposta.' : 'Curtida removida.',
         ];
         header('Location: ' . url('forum/topic/' . $topicId . '#comentario-' . $commentId));
         exit;
@@ -518,6 +660,7 @@ class ForumController extends Controller
     {
         $this->startSession();
         $viewerId = (int) ($_SESSION['user_id'] ?? 0);
+        $viewer = $viewerId > 0 ? User::find($viewerId) : null;
 
         $this->render('forum/topic', array_merge([
             'title' => $topic['title'],
@@ -526,13 +669,28 @@ class ForumController extends Controller
             'comments' => ForumComment::all((int) $topic['id'], $viewerId),
             'isAuthenticated' => $viewerId > 0,
             'viewerId' => $viewerId,
+            'canModerate' => in_array($viewer['role'] ?? '', ['moderador', 'admin'], true),
             'userName' => $_SESSION['user_name'] ?? '',
             'notice' => $_SESSION['forum_notice'] ?? null,
             'commentErrors' => [],
+            'editingTopic' => false,
+            'topicEditErrors' => [],
+            'oldTopicEdit' => [],
+            'editingCommentId' => 0,
+            'commentEditErrors' => [],
+            'oldCommentEdit' => '',
             'oldComment' => '',
             'reportReasons' => ForumReport::reportReasons(),
         ], $formData));
         unset($_SESSION['forum_notice']);
+    }
+
+    /** Confirma se a conta atual tem papel de moderador ou administrador. */
+    private function canEditAnyContent(int $userId): bool
+    {
+        $user = User::find($userId);
+
+        return in_array($user['role'] ?? '', ['moderador', 'admin'], true);
     }
 
     /** Exige POST, autenticação e token CSRF nas ações que alteram o fórum. */

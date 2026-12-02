@@ -22,39 +22,84 @@
             </time>
         </div>
         <div class="forum-topic-detail-body"><?= nl2br(e($topic['body'])) ?></div>
-        <!-- Denunciar é reservado a outros usuários; excluir fica disponível ao autor. -->
-        <?php if ($isAuthenticated && (int) $topic['author_id'] !== $viewerId): ?>
-            <?php if (!empty($topic['reported_by_me'])): ?>
-                <span class="forum-comment-reported forum-topic-report-status">
-                    <i class="bi bi-flag-fill" aria-hidden="true"></i> Denúncia do tópico enviada
-                </span>
-            <?php else: ?>
-                <details class="forum-comment-report forum-topic-report">
-                    <summary><i class="bi bi-flag" aria-hidden="true"></i> Denunciar tópico</summary>
-                    <form method="post" action="<?= url('forum/reportTopic/' . (int) $topic['id']) ?>">
+        <?php if ($isAuthenticated): ?>
+            <div class="forum-topic-actions">
+                <?php if ((int) $topic['author_id'] === $viewerId || $canModerate): ?>
+                    <a class="forum-content-edit-button forum-topic-edit-toggle"
+                        href="#editar-topico-form-<?= (int) $topic['id'] ?>"
+                        data-forum-topic-edit-toggle
+                        aria-controls="editar-topico-form-<?= (int) $topic['id'] ?>"
+                        aria-expanded="<?= $editingTopic ? 'true' : 'false' ?>">
+                        <i class="bi bi-pencil" aria-hidden="true"></i> Editar tópico
+                    </a>
+                <?php endif; ?>
+
+                <?php if ((int) $topic['author_id'] !== $viewerId): ?>
+                    <?php if (!empty($topic['reported_by_me'])): ?>
+                        <span class="forum-comment-reported forum-topic-report-status">
+                            <i class="bi bi-flag-fill" aria-hidden="true"></i> Denúncia do tópico enviada
+                        </span>
+                    <?php else: ?>
+                        <details class="forum-comment-report forum-topic-report">
+                            <summary class="forum-topic-report-button">
+                                <i class="bi bi-flag" aria-hidden="true"></i> Denunciar tópico
+                            </summary>
+                            <form method="post" action="<?= url('forum/reportTopic/' . (int) $topic['id']) ?>">
+                                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                <label class="visually-hidden" for="motivo-topico">Motivo da denúncia</label>
+                                <select id="motivo-topico" name="motivo" required>
+                                    <option value="">Selecione um motivo</option>
+                                    <?php foreach ($reportReasons as $reason => $label): ?>
+                                        <option value="<?= e($reason) ?>"><?= e($label) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <button type="submit">Enviar denúncia</button>
+                            </form>
+                        </details>
+                    <?php endif; ?>
+                <?php endif; ?>
+
+                <?php if ((int) $topic['author_id'] === $viewerId): ?>
+                    <form class="forum-topic-delete"
+                        method="post"
+                        action="<?= url('forum/deleteTopic/' . (int) $topic['id']) ?>"
+                        onsubmit="return confirm('Deseja excluir este tópico? Esta ação não pode ser desfeita.');">
                         <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                        <label class="visually-hidden" for="motivo-topico">Motivo da denúncia</label>
-                        <select id="motivo-topico" name="motivo" required>
-                            <option value="">Selecione um motivo</option>
-                            <?php foreach ($reportReasons as $reason => $label): ?>
-                                <option value="<?= e($reason) ?>"><?= e($label) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                        <button type="submit">Enviar denúncia</button>
+                        <button type="submit">
+                            <i class="bi bi-trash3" aria-hidden="true"></i> Excluir tópico
+                        </button>
                     </form>
-                </details>
-            <?php endif; ?>
+                <?php endif; ?>
+            </div>
         <?php endif; ?>
-        <?php if ($isAuthenticated && (int) $topic['author_id'] === $viewerId): ?>
-            <form class="forum-topic-delete"
+        <?php if ($isAuthenticated && ((int) $topic['author_id'] === $viewerId || $canModerate)): ?>
+            <form id="editar-topico-form-<?= (int) $topic['id'] ?>"
+                class="forum-content-edit-form forum-topic-edit-form"
                 method="post"
-                action="<?= url('forum/deleteTopic/' . (int) $topic['id']) ?>"
-                onsubmit="return confirm('Deseja excluir este tópico? Esta ação não pode ser desfeita.');">
+                action="<?= url('forum/updateTopic/' . (int) $topic['id']) ?>"
+                <?= $editingTopic ? '' : 'hidden' ?>>
                 <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                <button type="submit">
-                    <i class="bi bi-trash3" aria-hidden="true"></i> Excluir tópico
+                <?php if (!empty($topicEditErrors)): ?>
+                    <div class="forum-form-errors" role="alert">
+                        <?php foreach ($topicEditErrors as $error): ?>
+                            <p><?= e($error) ?></p>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+                <label for="editar-topico-titulo">Título</label>
+                <input id="editar-topico-titulo" name="titulo" type="text" maxlength="150" required
+                    value="<?= e($oldTopicEdit['title'] ?? $topic['title']) ?>">
+                <label for="editar-topico-texto">Texto</label>
+                <textarea id="editar-topico-texto" name="texto" rows="5" maxlength="5000" required><?= e($oldTopicEdit['body'] ?? $topic['body']) ?></textarea>
+                <button class="forum-content-edit-submit" type="submit">
+                    Salvar alterações <i class="bi bi-check2" aria-hidden="true"></i>
                 </button>
             </form>
+            <noscript>
+                <style>
+                    .forum-topic-edit-form[hidden] { display: grid !important; }
+                </style>
+            </noscript>
         <?php endif; ?>
     </article>
 
@@ -110,15 +155,18 @@
                                 <p><?= nl2br(e($comment['body'])) ?></p>
                                 <div class="forum-comment-actions">
                                     <?php if ($isAuthenticated): ?>
-                                        <form method="post" action="<?= url('forum/toggleLike/' . (int) $comment['id']) ?>">
+                                        <form method="post" action="<?= url('forum/toggleLike/' . (int) $comment['id']) ?>"
+                                            data-forum-like-form>
                                             <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
                                             <button class="forum-comment-action<?= !empty($comment['liked_by_me']) ? ' is-liked' : '' ?>"
                                                 type="submit"
                                                 aria-pressed="<?= !empty($comment['liked_by_me']) ? 'true' : 'false' ?>">
                                                 <i class="bi bi-heart-fill" aria-hidden="true"></i>
-                                                <span><?= !empty($comment['liked_by_me']) ? 'Curtido' : 'Curtir' ?></span>
-                                                <span class="forum-comment-action-count"><?= (int) $comment['like_count'] ?></span>
+                                                <span data-forum-like-label><?= !empty($comment['liked_by_me']) ? 'Curtido' : 'Curtir' ?></span>
+                                                <span class="forum-comment-action-count" data-forum-like-count><?= (int) $comment['like_count'] ?></span>
                                             </button>
+                                            <span class="forum-comment-like-status" data-forum-like-status
+                                                role="status" aria-live="polite" hidden></span>
                                         </form>
                                     <?php else: ?>
                                         <a class="forum-comment-action" href="<?= url('auth/login') ?>">
@@ -126,6 +174,38 @@
                                             <span>Curtir</span>
                                             <span class="forum-comment-action-count"><?= (int) $comment['like_count'] ?></span>
                                         </a>
+                                    <?php endif; ?>
+
+                                    <?php if ($isAuthenticated && ((int) $comment['user_id'] === $viewerId || $canModerate)): ?>
+                                        <div class="forum-comment-edit">
+                                            <details class="forum-content-edit forum-comment-edit-toggle"
+                                                <?= (int) $editingCommentId === (int) $comment['id'] ? 'open' : '' ?>>
+                                                <summary class="forum-content-edit-button">
+                                                    <i class="bi bi-pencil" aria-hidden="true"></i> Editar
+                                                </summary>
+                                            </details>
+                                            <form class="forum-content-edit-form forum-comment-edit-form" method="post"
+                                                action="<?= url('forum/updateComment/' . (int) $comment['id']) ?>">
+                                                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                                <?php if ((int) $editingCommentId === (int) $comment['id'] && !empty($commentEditErrors)): ?>
+                                                    <div class="forum-form-errors" role="alert">
+                                                        <?php foreach ($commentEditErrors as $error): ?>
+                                                            <p><?= e($error) ?></p>
+                                                        <?php endforeach; ?>
+                                                    </div>
+                                                <?php endif; ?>
+                                                <label for="editar-comentario-<?= (int) $comment['id'] ?>">Texto da resposta</label>
+                                                <textarea id="editar-comentario-<?= (int) $comment['id'] ?>"
+                                                    name="comentario" rows="4" maxlength="2000" required><?= e(
+                                                        (int) $editingCommentId === (int) $comment['id']
+                                                            ? $oldCommentEdit
+                                                            : $comment['body']
+                                                    ) ?></textarea>
+                                                <button class="forum-content-edit-submit" type="submit">
+                                                    Salvar alterações <i class="bi bi-check2" aria-hidden="true"></i>
+                                                </button>
+                                            </form>
+                                        </div>
                                     <?php endif; ?>
 
                                     <?php if ($isAuthenticated && (int) $comment['user_id'] === $viewerId): ?>
