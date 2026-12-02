@@ -37,8 +37,8 @@ PHP com arquitetura MVC, HTML, CSS, JavaScript e Bootstrap.
 
 | Estudante | Principais contribuições |
 | --- | --- |
-| Luiz Felipe | Fórum com categorias, tópicos, comentários, curtidas e denúncias; diretório da comunidade, edição de perfis e controles de privacidade. |
-| Lázaro Rodrigues | Página de notícias integrada a fontes RSS e aprimoramentos na navegação, no cabeçalho e no painel lateral. |
-| Davi Fernandes (Dreamer) | Organização e integração de funcionalidades da aplicação, aprimoramentos de perfis e comunidade e evolução do bate-papo para trocar conversas sem recarregar a página. |
-| Felipe Nunes | Implementação inicial das mensagens privadas e contribuições à identidade visual, temas, animações e responsividade do site. |
+| Luiz Felipe | Desenvolveu funcionalidades centrais do fórum — categorias, tópicos, comentários e curtidas — e da comunidade, incluindo diretório de membros, edição de perfis e controles de privacidade. |
+| Lázaro Rodrigues | Criou a página de notícias integrada a feeds RSS e contribuiu para a navegação, o cabeçalho e o painel lateral do site. |
+| Davi Fernandes (Dreamer) | Integração e evolução da aplicação; edição de tópicos e comentários; denúncias de conteúdos e perfis e caixa de moderação com permissões para moderadores e administradores; melhorias de acessibilidade, perfis e comunidade; bate-papo atualizado sem recarregar a página e com painel redimensionável. |
+| Felipe Nunes | Implementou a base das mensagens privadas e contribuiu para a identidade visual, os temas claro e escuro, as animações e a responsividade do site. |
 
